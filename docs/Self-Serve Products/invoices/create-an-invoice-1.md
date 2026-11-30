@@ -130,10 +130,6 @@ Create a professional, GST-compliant <Anchor target="_blank" href="https://docs.
         <Image src="https://files.readme.io/f8da5af5d58d23013867e996844bb8c99c21b7fdf220573341a0f2d0f952d79b-Screenshot_2026-10-05_at_10.25.02_AM.png" align="center" caption="Shipping Address" border={true} />
 
       </Tab>
-
-      <Tab title="New Tab">
-
-      </Tab>
     </Tabs>
   </Callout>
 </Accordion>
