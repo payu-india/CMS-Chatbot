@@ -31,7 +31,7 @@ next:
   fontWeight="bold"
 />
 
-## How Does Invoices Simplify My Business?
+## How Do Invoices Simplify My Business?
 
 <Accordion title="Professional GST-compliant invoices in minutes">
   Create an itemised invoice with your business name, customer details, line items, and applicable GST from the Dashboard. PayU calculates CGST, SGST, IGST, and cess automatically based on the GST rate and state you set. No accounting software or spreadsheet needed.
@@ -100,7 +100,6 @@ next:
 | Track which invoices are paid, pending, or overdue                   |                                               ✅                                              |
 | Send a simple payment request without line items                     |           ⚠️ Use [Payment Links](https://docs.payu.in/docs/payment-links-overview)           |
 | Add a pay button to my website                                       |          ⚠️ Use [Payment Buttons](https://docs.payu.in/docs/payment-button-overview)         |
-| Collect payments from many customers at once                         |         ⚠️ Use [Bulk Payment Links](https://docs.payu.in/docs/payment-links-overview)        |
 | Set up recurring auto-debit or subscriptions                         |           ⚠️ Use [Recurring Payments](https://docs.payu.in/docs/recurring-payments)          |
 | Full custom checkout experience                                      | ⚠️ Use [Merchant Hosted Checkout](https://docs.payu.in/docs/custom-checkout-merchant-hosted) |
 
@@ -108,6 +107,8 @@ next:
   ### **Not Sure Which PayU Solution Is Right For You?**
 
   Tell us what you want to achieve and how you plan to accept payments. We will recommend the best PayU solution for your needs.
+
+  <br />
 
   <Anchor target="_blank" href="https://docs.payu.in/docs/start-here#find-the-right-product-for-you">Find the Right Product for You</Anchor> →
 </Callout>
@@ -126,7 +127,7 @@ next:
   </Card>
 
   <Card title="SMEs and Traders" icon="fa-boxes-stacked">
-    Raise invoices for goods with HSN codes assigned per line item. PayU automatically splits the tax into CGST and SGST for intra-state sales, or IGST for inter-state — based on the states your and your customer's GSTINs are registered in. Every invoice is GST-compliant and downloadable the moment it is created.
+    Raise invoices for goods with HSN codes assigned per line item. PayU automatically splits the tax into CGST and SGST for intra-state sales, or IGST for inter-state — based on the GST registration states of your business and your customer. Every invoice is GST-compliant and downloadable the moment it is created.
   </Card>
 
   <Card title="Training Institutes" icon="fa-graduation-cap">
@@ -140,29 +141,17 @@ next:
 
 ***
 
-## What All I Need to Get Started?
+## What Do I Need to Get Started?
 
-You don't need a developer or any coding experience to get started.<br />
+You don't need a developer or any coding experience to get started.
 
-You'll need:<br />
+<br />
 
-<Columns layout="fixed">
-  <Column>
-    **A PayU merchant account:** <Anchor target="_blank" href="https://onboarding.payu.in/app/account/signup">Sign up here</Anchor> if you do not have one.
-  </Column>
-</Columns>
+You'll need:
 
-<Columns layout="fixed">
-  <Column>
-    **Your customer's contact details:** Name and email address or mobile number to send the invoice to.
-  </Column>
-</Columns>
-
-<Columns layout="fixed">
-  <Column>
-    **Your item or service details:** Name, rate, and any applicable tax details (GST rate, HSN/SAC code).
-  </Column>
-</Columns>
+- **A PayU merchant account:** <Anchor target="_blank" href="https://onboarding.payu.in/app/account/signup">Sign up here</Anchor> if you do not have one.
+- **Your customer's contact details:** Name and email address or mobile number to send the invoice to.
+- **Your item or service details:** Name, rate, and any applicable tax details (GST rate, HSN/SAC code)
 
 ***
 
