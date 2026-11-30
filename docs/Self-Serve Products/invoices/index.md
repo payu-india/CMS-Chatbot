@@ -253,7 +253,7 @@ Once invoices are sent:
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="doc:create-an-invoice" icon="far fa-file-invoice">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice-1" icon="far fa-file-invoice" target="_blank">
     Step-by-step guide to creating and sending your first invoice.
   </Card>
 
@@ -261,7 +261,7 @@ Once invoices are sent:
     Build your product and service catalog with rates and GST details.
   </Card>
 
-  <Card title="Manage Invoices" href="doc:manage-invoices" icon="fa-list-check">
+  <Card title="Manage Invoices" href="https://docs.payu.in/docs/manage-invoices" icon="fa-list-check" target="_blank">
     View, filter, track, and download your invoice records.
   </Card>
 
