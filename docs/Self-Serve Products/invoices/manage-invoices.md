@@ -132,9 +132,9 @@ You can perform the following actions after an invoice is created:<br />
   <Image src="https://files.readme.io/6d4dd564b8ec47078d78a226479264b617c5b0327f9f3349529ab92760c3e32e-Screenshot_2026-10-05_at_12.20.34_PM.png" align="center" caption="Edit an invoice" border={true} />
 
 
-  3. You can only add or update these information of an invoice:
+  3. You can only add or update this information of an invoice:
      1. **Due Date:&#x20;**&#x43;hange the due date if required
-     2. Add **Notes&#x20;**&#x61;nd **TERMS AND CONDITIONS&#x20;**&#x64;isplayed at the bottom of the page. You should click **Save&#x20;**&#x64;isplayed next to the respoective sections headings to save the changes.
+     2. Add **Notes&#x20;**&#x61;nd **TERMS AND CONDITIONS&#x20;**&#x64;isplayed at the bottom of the page. You should click **Save&#x20;**&#x64;isplayed next to the respective section headings to save the changes.
 
         <Image src="https://files.readme.io/23dfa5ee4dde79210d3f0e30e76a199aae38bc3b52700797435738f986b51d38-Screenshot_2026-10-05_at_12.27.05_PM.png" align="center" caption="Add Notes and Terms and Conditions" border={true} />
 
@@ -205,16 +205,14 @@ You can perform the following actions after an invoice is created:<br />
 <Accordion title="Steps to Deactivate an Invoice" icon="far fa-ban">
   Deactivating an invoice marks it as void. The customer can no longer pay it.
 
-  To deactivater an invoice:
+  To deactivate an invoice:
 
   1. Log in to the <Anchor target="_blank" href="https://onboarding.payu.in/">PayU Dashboard</Anchor> and click **Invoices** under **Payment Tools**.
-
 
      <Image src="https://files.readme.io/062dfc9778dc06bf9f02a84c4dd4388a14c8596e9341a21a263f40d603416ff6-image.png" align="center" caption="Access invoices" border={true} />
 
 
   2. Click the deactivate icon against the required invoice.
-
 
      <Image src="https://files.readme.io/a564b37e68dc153f44991c77cc23d9b36090f9ff5014760e2ddd8a8a90402069-Screenshot_2026-10-05_at_1.40.33_PM.png" align="center" caption="Deactivate an invoice" border={true} />
 
@@ -253,8 +251,7 @@ You can search for an invoice with these options:
 <Accordion title="Search by Invoice Number or Title" icon="far fa-magnifying-glass">
   Use the **Search** field at the top of the Invoices list to find a specific invoice by its number or title. Type any part of the invoice number or title and the list filters in real time.
 
-
-  <Image src="https://files.readme.io/ed92abe072724f0d80c3cfc617383a819b971b4481142f2cd3385eb6f5dd4eb4-Screenshot_2026-10-05_at_1.59.21_PM.png" align="center" caption="Seacrh by invoice number or title" border={true} />
+  <Image src="https://files.readme.io/ed92abe072724f0d80c3cfc617383a819b971b4481142f2cd3385eb6f5dd4eb4-Screenshot_2026-10-05_at_1.59.21_PM.png" align="center" caption="Search by invoice number or title" border={true} />
 
 </Accordion>
 
@@ -262,7 +259,6 @@ You can search for an invoice with these options:
   To filter invoices by their payment status:
 
   1. Log in to the <Anchor target="_blank" href="https://onboarding.payu.in/">PayU Dashboard</Anchor> and click **Invoices** under **Payment Tools**.
-
 
      <Image src="https://files.readme.io/40e3b71d01f845e1c95f7ddf0aa7a449270abf0371502cfcb163c23fb5d55384-image.png" align="center" caption="Access invoices" border={true} />
 
@@ -272,12 +268,11 @@ You can search for an invoice with these options:
   | Status          | What it means                                           |
   | --------------- | ------------------------------------------------------- |
   | **Draft**       | Saved but not sent to the customer yet                  |
-  | **Actice**      | Sent to the customer and active                         |
+  | **Active**      | Sent to the customer and active                         |
   | **Deactivated** | Manually deactivated. This invoice is no longer payable |
   | **Expired**     | The invoice is expired                                  |
 
   3. Click **Apply** to filter the list.
-
 
      <Image src="https://files.readme.io/70ea76ae12ebd5bfec0e865064274a8b476c8855d17fd46b160ff79389e80193-Screenshot_2026-10-05_at_2.03.47_PM.png" align="center" caption="Filter the list of invoices" border={true} />
 
@@ -359,6 +354,6 @@ You can search for an invoice with these options:
   </Card>
 
   <Card title="Invoice FAQs" href="doc:invoice-faqs" icon="fa-circle-question">
-    Common questions about PayU Invoices.Manage Invoices
+    Common questions about PayU Invoices.
   </Card>
 </Cards>
