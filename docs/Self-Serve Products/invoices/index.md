@@ -91,17 +91,17 @@ next:
 
 ## Is Invoicing Right for Me?
 
-| I want to…                                                           |                                            Works?                                            |
-| -------------------------------------------------------------------- | :------------------------------------------------------------------------------------------: |
-| Send a formal itemized invoice to a client or customer               |                                               ✅                                              |
-| Include GST automatically with the correct CGST, SGST, or IGST split |                                               ✅                                              |
-| Set a due date and let customers pay directly from the invoice       |                                               ✅                                              |
-| Collect a partial payment and let the customer pay the balance later |                                               ✅                                              |
-| Track which invoices are paid, pending, or overdue                   |                                               ✅                                              |
-| Send a simple payment request without line items                     |           ⚠️ Use [Payment Links](https://docs.payu.in/docs/payment-links-overview)           |
-| Add a pay button to my website                                       |          ⚠️ Use [Payment Buttons](https://docs.payu.in/docs/payment-button-overview)         |
-| Set up recurring auto-debit or subscriptions                         |           ⚠️ Use [Recurring Payments](https://docs.payu.in/docs/recurring-payments)          |
-| Full custom checkout experience                                      | ⚠️ Use [Merchant Hosted Checkout](https://docs.payu.in/docs/custom-checkout-merchant-hosted) |
+| I want to…                                                           |                                                                  Works?                                                                 |
+| -------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------: |
+| Send a formal itemized invoice to a client or customer               |                                                                    ✅                                                                    |
+| Include GST automatically with the correct CGST, SGST, or IGST split |                                                                    ✅                                                                    |
+| Set a due date and let customers pay directly from the invoice       |                                                                    ✅                                                                    |
+| Collect a partial payment and let the customer pay the balance later |                                                                    ✅                                                                    |
+| Track which invoices are paid, pending, or overdue                   |                                                                    ✅                                                                    |
+| Send a simple payment request without line items                     |                   ⚠️ Use <Anchor target="_blank" href="https://docs.payu.in/docs/payment-links">Payment Links</Anchor>                  |
+| Add a pay button to my website                                       |                 ⚠️ Use <Anchor target="_blank" href="https://docs.payu.in/docs/payment-button">Payment Buttons</Anchor>                 |
+| Set up recurring auto-debit or subscriptions                         | ⚠️ Use <Anchor target="_blank" href="https://docs.payu.in/docs/introduction-recurring-payments-integration">Recurring Payments</Anchor> |
+| Full custom checkout experience                                      |    ⚠️ Use <Anchor target="_blank" href="https://docs.payu.in/docs/custom-checkout-merchant-hosted">Merchant Hosted Checkout</Anchor>    |
 
 <Callout icon="far fa-face-thinking" theme="warn">
   ### **Not Sure Which PayU Solution Is Right For You?**
