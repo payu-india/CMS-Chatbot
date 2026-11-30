@@ -226,31 +226,31 @@ After your customer receives the invoice and completes a payment:<br />
 
 ## What Do I Do If Something Goes Wrong?
 
-| Issue                                                    | Recommended Fix                                                                                                                                         |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Customer says they did not receive the invoice           | Ask the customer to check their spam folder. If not received, resend it from the Dashboard. To resend, find the invoice, open it, and click **Resend**. |
-| Wrong item, amount, or due date on the invoice           | Invoices cannot be edited after they are sent. Cancel the invoice and create a new one with the correct details.                                        |
-| Customer paid but the invoice is still showing as unpaid | Wait a few minutes and refresh. If it does not update after 30 minutes, see [Invoice Troubleshooting](doc:invoice-troubleshooting).                     |
-| GST not showing on the invoice                           | Enable GST in the **Settings** panel when creating the invoice, and make sure tax details are set for each item in the Item Catalog.                    |
-| Customer cannot complete the payment                     | Ask what error they saw. See [Invoice Troubleshooting](doc:invoice-troubleshooting) for common payment issues.                                          |
+| Issue                                                    | Recommended Fix                                                                                                                                                                                        |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Customer says they did not receive the invoice           | Ask the customer to check their spam folder. If not received, resend it from the Dashboard. To resend, find the invoice, open it, and click **Resend**.                                                |
+| Wrong item, amount, or due date on the invoice           | Invoices cannot be edited after they are sent. Cancel the invoice and create a new one with the correct details.                                                                                       |
+| Customer paid but the invoice is still showing as unpaid | Wait a few minutes and refresh. If it does not update after 30 minutes, see <Anchor target="_blank" href="https://docs.payu.in/docs/invoices-errors-troubleshooting">Invoice Troubleshooting</Anchor>. |
+| GST not showing on the invoice                           | Enable GST in the **Settings** panel when creating the invoice, and make sure tax details are set for each item in the Item Catalog.                                                                   |
+| Customer cannot complete the payment                     | Ask what error they saw. See <Anchor target="_blank" href="https://docs.payu.in/docs/invoices-errors-troubleshooting">Invoice Troubleshooting</Anchor> for common payment issues.                      |
 
 ***
 
 ## What If My Customer Wants the Money Back?
 
-<Cards>
-  <Card title="Refunds" href="doc:introduction-refunds" icon="fad fa-arrow-rotate-left">
-    Return all or part of a payment to your customer — directly from the PayU Dashboard.
-  </Card>
+<Tabs>
+  <Tab title="Refunds">
+    Use <Anchor target="_blank" href="https://docs.payu.in/docs/introduction-refunds">PayU refunds</Anchor> to initiate. Issue a partial or full refund to a customer directly from the Dashboard or via the Refunds API
+  </Tab>
 
-  <Card title="Settlements" href="doc:split-settlments" icon="fad fa-building-columns">
-    Find out when your money will reach your bank account and see your settlement history.
-  </Card>
+  <Tab title="Settlements">
+    You are waiting for the amount to reach your account. <Anchor target="_blank" href="https://docs.payu.in/docs/priority-settlements">PayU settlements</Anchor> can help you find out when the amount will be settled.
+  </Tab>
 
-  <Card title="Disputes and Chargebacks" href="doc:chargeback" icon="fad fa-shield-halved">
-    Handle cases where a customer has raised a complaint with their bank about a payment.
-  </Card>
-</Cards>
+  <Tab title="Disputes and Chargebacks">
+    Respond to customer [disputes and chargebacks](https://docs.payu.in/docs/chargeback) raised through their bank. Track status and submit evidence from the Dashboard.
+  </Tab>
+</Tabs>
 
 ***
 
