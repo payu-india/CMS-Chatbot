@@ -169,7 +169,7 @@ Here is how it works:
 
 <Columns layout="fixed">
   <Column>
-    **Need detailed steps?** See [Create an Invoice →](doc:create-an-invoice)
+    **Need detailed steps?** See <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">Create an Invoice →</Anchor>
   </Column>
 </Columns>
 
