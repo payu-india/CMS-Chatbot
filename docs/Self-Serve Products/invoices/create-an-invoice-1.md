@@ -27,6 +27,18 @@ next:
     - slug: invoices
       title: Invoices
       type: basic
+    - slug: manage-invoices
+      title: Manage Invoices
+      type: basic
+    - slug: manage-invoices-items
+      title: Manage Invoice Items
+      type: basic
+    - slug: manage-invoice-customers
+      title: Manage Customers
+      type: basic
+    - slug: payment-button-errors-troubleshooting
+      title: Errors and Troubleshooting
+      type: basic
 ---
 <Banner
   isInline={true}
