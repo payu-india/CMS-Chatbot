@@ -41,7 +41,7 @@ Create a professional, GST-compliant <Anchor target="_blank" href="https://docs.
 
 ***
 
-## What All I Need?
+## What Do I Need?
 
 <Cards>
   <Card title="A PayU Merchant Account" icon="far fa-table-cells-column-unlock">
@@ -81,11 +81,10 @@ Create a professional, GST-compliant <Anchor target="_blank" href="https://docs.
 
   The **Create New Invoice** page opens.
 
-
   <Image src="https://files.readme.io/e4fb62f4da41f7913d72ed32ad292fa6b317d6ae078e01920c67cfdbe63bf542-Screenshot_2025-06-02_at_7.43.06_PM.png" align="center" caption="Create New Invoice" border={true} />
 
 
-  Fill in the these invoice details:
+  Fill in these invoice details:
 
   | Field             | What To Enter                                                                      |
   | ----------------- | ---------------------------------------------------------------------------------- |
@@ -121,14 +120,12 @@ Create a professional, GST-compliant <Anchor target="_blank" href="https://docs.
         - **State**
         - **Country**
 
-
         <Image src="https://files.readme.io/a4e68c9994e4b7d785548e45dc1f4362d1079136a4a0bc0fa7eb7043ee359e07-Screenshot_2026-10-05_at_10.22.26_AM.png" align="center" caption="Billing Address" border={true} />
 
       </Tab>
 
       <Tab title="Shipping Address (optional)">
-        **Use same as Billing Address:&#x20;**&#x53;elect this checkbox if your shiping address is as same as billing address. If not you can provide the shipping address.
-
+        **Use same as Billing Address:&#x20;**&#x53;elect this checkbox if your shipping address is the same as the billing address. If not you can provide the shipping address.
 
         <Image src="https://files.readme.io/f8da5af5d58d23013867e996844bb8c99c21b7fdf220573341a0f2d0f952d79b-Screenshot_2026-10-05_at_10.25.02_AM.png" align="center" caption="Shipping Address" border={true} />
 
@@ -142,8 +139,7 @@ Create a professional, GST-compliant <Anchor target="_blank" href="https://docs.
 </Accordion>
 
 <Accordion title="4. Add line items" icon="far fa-list-check">
-  1. Slect items from the **Enter Item Name** drop-down or click **Create New Item** to add the first product or service to the invoice.
-
+  1. Select items from the **Enter Item Name** drop-down or click **Create New Item** to add the first product or service to the invoice.
 
   <Image src="https://files.readme.io/3daf144fb955f8a78881701fc5da7331a02f3d8a3ceba2320c1e99ef698c198d-Screenshot_2025-06-02_at_7.47.23_PM.png" border={true} />
 
@@ -174,14 +170,9 @@ Create a professional, GST-compliant <Anchor target="_blank" href="https://docs.
 
         ![](https://files.readme.io/d5259d5575d3ed2467c1afd6380ce2dd20f20643a72286fc2091fc2563a7d812-Screenshot_2026-10-05_at_10.41.36_AM.png)
     </Tab>
-
-    <Tab title="New Tab">
-
-    </Tab>
   </Tabs>
 
   2. The item's rate is filled in automatically. You can adjust the quantity if needed. The total **Amount** updates automatically.
-
 
      <Image src="https://files.readme.io/2371fd7b8f51d252e05f5f9ffe3feff781f3a2e91f1383dd90117b384b9f582d-Screenshot_2026-10-05_at_10.46.29_AM.png" align="center" caption="Line Items" border={true} />
 
