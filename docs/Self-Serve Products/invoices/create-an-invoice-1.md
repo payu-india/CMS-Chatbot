@@ -1,15 +1,17 @@
 ---
 title: Create an Invoice
 excerpt: >-
-  Create a GST-compliant invoice in the PayU Dashboard, add your line items, and
-  send it to your customer — all in a few minutes. No developer needed.
+  Step-by-step guide to creating and sending a GST-compliant invoice in the PayU
+  Dashboard. Add line items, enable GST, set a due date, and send by email or
+  SMS.
 deprecated: false
 hidden: true
 metadata:
   title: Create a PayU Invoice | Developer Docs
   description: >-
-    Create a GST-compliant invoice in the PayU Dashboard. Add line items, set a
-    due date, enable GST, and send to your customer via email or SMS.
+    Step-by-step guide to creating and sending a GST-compliant invoice in the
+    PayU Dashboard. Add line items, enable GST, set a due date, and send by
+    email or SMS.
   keywords:
     - create invoice payu
     - payu gst invoice
