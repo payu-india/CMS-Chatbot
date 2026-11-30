@@ -43,6 +43,9 @@ next:
     - slug: invoice-faqs
       title: FAQs (Frequently Asked Questions)
       type: basic
+    - slug: invoices-workflow
+      title: How Invoices Works
+      type: basic
 ---
 <Banner
   isInline={true}
