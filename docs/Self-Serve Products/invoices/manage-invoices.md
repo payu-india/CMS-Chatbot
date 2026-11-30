@@ -34,7 +34,7 @@ next:
 ---
 <Banner
   isInline={true}
-  message="Integration effort: No code or website developer required"
+  message="Integration effort: No developer required"
   color="#15C614"
   textColor="#ffffff"
   fontSize="14px"
@@ -341,15 +341,15 @@ You can search for an invoice with these options:
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="doc:create-an-invoice" icon="far fa-file-invoice">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice-1" icon="far fa-file-invoice" target="_blank">
     Create and send a new GST-compliant invoice to your customer.
   </Card>
 
-  <Card title="Manage Invoice Items" href="doc:manage-invoice-items" icon="fa-box-open">
+  <Card title="Manage Invoice Items" href="https://docs.payu.in/docs/manage-invoices-items" icon="fa-box-open" target="_blank">
     Add, edit, and manage the products and services in your item catalog.
   </Card>
 
-  <Card title="Invoice Troubleshooting" href="doc:invoice-troubleshooting" icon="fa-wrench">
+  <Card title="Invoice Troubleshooting" href="https://docs.payu.in/docs/invoices-errors-troubleshooting" icon="fa-wrench" target="_blank">
     Fix issues with invoices not being received, payments not going through, or status not updating.
   </Card>
 
