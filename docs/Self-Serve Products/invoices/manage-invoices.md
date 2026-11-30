@@ -353,7 +353,7 @@ You can search for an invoice with these options:
     Fix issues with invoices not being received, payments not going through, or status not updating.
   </Card>
 
-  <Card title="Invoice FAQs" href="doc:invoice-faqs" icon="fa-circle-question">
+  <Card title="Invoice FAQs" href="https://docs.payu.in/docs/invoice-faqs" icon="fa-circle-question" target="_blank">
     Common questions about PayU Invoices.
   </Card>
 </Cards>
