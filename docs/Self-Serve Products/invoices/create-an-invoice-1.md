@@ -36,7 +36,7 @@ next:
     - slug: manage-invoice-customers
       title: Manage Customers
       type: basic
-    - slug: payment-links-errors-and-troubleshooting
+    - slug: invoices-errors-troubleshooting
       title: Errors and Troubleshooting
       type: basic
 ---
