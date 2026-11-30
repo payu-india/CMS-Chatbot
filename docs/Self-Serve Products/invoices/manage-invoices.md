@@ -31,6 +31,15 @@ next:
     - slug: create-an-invoice-1
       title: Create an Invoice
       type: basic
+    - slug: manage-invoices-items
+      title: Manage Invoice Items
+      type: basic
+    - slug: manage-invoice-customers
+      title: Manage Customers
+      type: basic
+    - slug: invoices-errors-troubleshooting
+      title: Errors and Troubleshooting
+      type: basic
 ---
 <Banner
   isInline={true}
