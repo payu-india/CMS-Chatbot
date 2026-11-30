@@ -257,7 +257,7 @@ Once invoices are sent:
     Step-by-step guide to creating and sending your first invoice.
   </Card>
 
-  <Card title="Manage Invoice Items" href="doc:manage-invoice-items" icon="fa-box-open">
+  <Card title="Manage Invoice Items" href="https://docs.payu.in/docs/manage-invoices-items" icon="fa-box-open" target="_blank">
     Build your product and service catalog with rates and GST details.
   </Card>
 
@@ -265,7 +265,7 @@ Once invoices are sent:
     View, filter, track, and download your invoice records.
   </Card>
 
-  <Card title="Invoice FAQs" href="doc:invoice-faqs" icon="fa-circle-question">
+  <Card title="Invoice FAQs" href="https://docs.payu.in/docs/invoice-faqs" icon="fa-circle-question" target="_blank">
     Common questions about PayU Invoices.
   </Card>
 </Cards>
