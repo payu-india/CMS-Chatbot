@@ -45,11 +45,7 @@ Create a professional, GST-compliant <Anchor target="_blank" href="https://docs.
 
 <Cards>
   <Card title="A PayU Merchant Account" icon="far fa-table-cells-column-unlock">
-    <Columns layout="fixed">
-      <Column>
-        <Anchor target="_blank" href="https://onboarding.payu.in/app/account/signup">Set up your account</Anchor> if you have not already done so.
-      </Column>
-    </Columns>
+    <Anchor target="_blank" href="https://onboarding.payu.in/app/account/signup">Set up your account</Anchor> if you have not already done so.
   </Card>
 
   <Card title="Your Customer's Contact Details" icon="far fa-address-card">
