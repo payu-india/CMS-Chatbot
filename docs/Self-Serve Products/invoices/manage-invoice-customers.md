@@ -181,9 +181,11 @@ You can perform the following actions:
 
      <Image src="https://files.readme.io/0c40e803847d5cf9d0937144dfdf8727e0695a53c800e03c280d41fce8cf6862-image.png" align="center" caption="Access customers under invoices" border={true} />
 
-  2. Find the customer you want to delete and click the delete icone in the **Actions** column.
+
+  2. Find the customer you want to delete and click the delete icon in the **Actions** column.
 
      <Image src="https://files.readme.io/f70422fc4c23431c15ef9ee2fca9ae736f92264bba950f94ebf0b50faf326ed0-Screenshot_2026-10-05_at_3.40.31_PM.png" align="center" caption="Delete a customer" border={true} />
+
 
   3. Click **Yes, Delete** in the pop-up menu.
 
