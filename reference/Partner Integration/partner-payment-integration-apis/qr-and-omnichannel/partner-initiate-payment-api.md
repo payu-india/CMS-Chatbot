@@ -1,122 +1,332 @@
 ---
-title: Initiate payment API [New]
-deprecated: false
+updatedAt: 2026-12-01T09:45:00.000Z
 hidden: true
-link:
-  new_tab: false
-metadata:
-  robots: index
 ---
-POST /partner/initiatePayment. Headers required by PartnerController are X-PayU-Reseller-UUID, X-Partner-Token, and Authorization. extractAccountId requires accountId (merchant key, or a numeric merchant id). PartnerService reads txnId, amount, and callBackActions.successAction and failureAction when they are present, and does not reject the call when they are absent. The body is forwarded to Core Payments POST /v2/payments.
+
+# Initiate an Omnichannel Payment
+
+Initiate an omnichannel payment. Required headers are X-PayU-Reseller-UUID, X-Partner-Token, and Authorization. accountId is required and is the merchant key or a numeric merchant id. txnId, amount, and callBackActions successAction and failureAction are read when present and are not rejected when absent. The body is forwarded to Core Payments POST /v2/payments.
+
+Use this endpoint to initiate an omnichannel payment. The body is forwarded to Core Payments POST /v2/payments.
+
+<Cards>
+  <Card title="Method">
+    POST
+  </Card>
+
+  <Card title="Endpoint">
+    /partner/initiatePayment
+  </Card>
+</Cards>
+
+***
 
 ## Environment
 
-| Environment    | Method | URL |
-| :------------- | :----- | :-- |
-| **Test**       | `POST` | `https://test-partnerapilayer.payu.in/apilayer/partner/initiatePayment` |
-| **Production** | `POST` | `https://api.payu.in/partner/initiatePayment` |
+| **Environment**        | **URL** |
+| :--------------------- | :------ |
+| Test Environment       | `https://test-partnerapilayer.payu.in/apilayer/partner/initiatePayment` |
+| Production Environment | `https://api.payu.in/partner/initiatePayment` |
 
-## Request parameters
+***
 
-### Request headers
+## Sample Request
 
-| **Parameter** | **Description** | **Example** |
-| :------------ | :-------------- | :---------- |
-| Content-Type<br />**mandatory** | `String` Send the body as `application/json`. | application/json |
-| X-PayU-Reseller-UUID<br />**mandatory** | `String` X-PayU-Reseller-UUID | YOUR_RESELLER_UUID |
-| X-Partner-Token<br />**mandatory** | `String` Partner access token. The Partner QR guides send this as `Bearer <token>`. | Bearer YOUR_ACCESS_TOKEN |
-| Authorization<br />**mandatory** | `String` HMAC value. Partner QR guides use `hmac username="<client_id>", algorithm="sha512", headers="date", signature="<signature>"`. | Bearer YOUR_ACCESS_TOKEN |
-| date<br />**optional** | `String` GMT timestamp used by the Partner QR HMAC examples. | Wed, 25 Nov 2026 06:00:00 GMT |
+<Tabs>
+  <Tab title="Request Payload">
+    ```curl
+    curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/initiatePayment' \
+    --header 'Content-Type: application/json' \
+    --header 'X-PayU-Reseller-UUID: 11ed-933c-ece48d50-a41d-023f883eb17c' \
+    --header 'X-Partner-Token: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123' \
+    --header 'Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123' \
+    --data-raw '{
+      "accountId": "smsPlusDemo",
+      "txnId": "PARTNER_TXN_001",
+      "amount": "1000.00",
+      "currency": "INR",
+      "order": {
+        "productInfo": "Product purchase",
+        "paymentChargeSpecification": {
+          "price": 100000
+        }
+      },
+      "additionalInfo": {
+        "txnFlow": "nonseamless",
+        "createOrder": "true"
+      },
+      "callBackActions": {
+        "successAction": "https://merchant.example.com/success",
+        "failureAction": "https://merchant.example.com/failure",
+        "cancelAction": "https://merchant.example.com/cancel",
+        "returnAction": "https://merchant.example.com/return"
+      },
+      "billingDetails": {
+        "firstName": "John",
+        "phone": "9999999999",
+        "email": "customer@example.com",
+        "address1": "123 Main Street",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "country": "India",
+        "zipCode": "400001"
+      }
+    }'
+    ```
+    ```java
+    import java.net.URI;
+    import java.net.http.HttpClient;
+    import java.net.http.HttpRequest;
+    import java.net.http.HttpResponse;
 
-### Request body
-
-| **Parameter** | **Description** | **Example** |
-| :------------ | :-------------- | :---------- |
-| accountId<br />**mandatory** | `String` Merchant key, or a numeric merchant id. Required by extractAccountId. | YOUR_MERCHANT_KEY |
-| txnId<br />**optional** | `String` TxnId | PARTNER_TXN_001 |
-| amount<br />**optional** | `Integer` Amount in paise on the Partner QR page (10000 = ₹100.00). | 1000.00 |
-| currency<br />**optional** | `String` Currency | INR |
-| order<br />**optional** | `Object` Order | {"productInfo": "Product purchase", "paymentChargeSpecification": {"price": 100000}} |
-| order.productInfo<br />**optional** | `String` ProductInfo | Product purchase |
-| order.paymentChargeSpecification | `Object` Order.paymentChargeSpecification | {"price": 100000} |
-| order.paymentChargeSpecification.price<br />**optional** | `Integer` Price | 100000 |
-| additionalInfo<br />**optional** | `Object` AdditionalInfo | {"txnFlow": "nonseamless", "createOrder": "true"} |
-| additionalInfo.txnFlow<br />**optional** | `String` TxnFlow | nonseamless |
-| additionalInfo.createOrder<br />**optional** | `String` CreateOrder | true |
-| callBackActions<br />**optional** | `Object` CallBackActions | {"successAction": "https://merchant.example.com/success", "failureAction": "https://merchant.example.com/failure", "cancelAction": "https://merchant.example.com/cancel", "returnAction": "https://merchant.example.com/return"} |
-| callBackActions.successAction<br />**optional** | `String` SuccessAction | https://merchant.example.com/success |
-| callBackActions.failureAction<br />**optional** | `String` FailureAction | https://merchant.example.com/failure |
-| callBackActions.cancelAction<br />**optional** | `String` CancelAction | https://merchant.example.com/cancel |
-| callBackActions.returnAction<br />**optional** | `String` ReturnAction | https://merchant.example.com/return |
-| billingDetails<br />**optional** | `Object` BillingDetails | {"firstName": "John", "phone": "9999999999", "email": "customer@example.com", "address1": "123 Main Street", "city": "Mumbai", "state": "Maharashtra", "country": "India", "zipCode": "400001"} |
-| billingDetails.firstName<br />**optional** | `String` FirstName | John |
-| billingDetails.phone<br />**optional** | `String` Phone | 9999999999 |
-| billingDetails.email<br />**optional** | `String` Email | customer@example.com |
-| billingDetails.address1<br />**optional** | `String` Address1 | 123 Main Street |
-| billingDetails.city<br />**optional** | `String` City | Mumbai |
-| billingDetails.state<br />**optional** | `String` State | Maharashtra |
-| billingDetails.country<br />**optional** | `String` Country | India |
-| billingDetails.zipCode<br />**optional** | `String` ZipCode | 400001 |
-
-## Sample request
-
-```curl
-curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/initiatePayment' \
---header 'Content-Type: application/json' \
---header 'X-PayU-Reseller-UUID: YOUR_RESELLER_UUID' \
---header 'X-Partner-Token: Bearer YOUR_ACCESS_TOKEN' \
---header 'Authorization: Bearer YOUR_ACCESS_TOKEN' \
---data '{
-  "accountId": "YOUR_MERCHANT_KEY",
-  "txnId": "PARTNER_TXN_001",
-  "amount": "1000.00",
-  "currency": "INR",
-  "order": {
-    "productInfo": "Product purchase",
-    "paymentChargeSpecification": {
-      "price": 100000
+    public class PartnerRequest {
+      public static void main(String[] args) throws Exception {
+        String body = "{\"accountId\": \"smsPlusDemo\", \"txnId\": \"PARTNER_TXN_001\", \"amount\": \"1000.00\", \"currency\": \"INR\", \"order\": {\"productInfo\": \"Product purchase\", \"paymentChargeSpecification\": {\"price\": 100000}}, \"additionalInfo\": {\"txnFlow\": \"nonseamless\", \"createOrder\": \"true\"}, \"callBackActions\": {\"successAction\": \"https://merchant.example.com/success\", \"failureAction\": \"https://merchant.example.com/failure\", \"cancelAction\": \"https://merchant.example.com/cancel\", \"returnAction\": \"https://merchant.example.com/return\"}, \"billingDetails\": {\"firstName\": \"John\", \"phone\": \"9999999999\", \"email\": \"customer@example.com\", \"address1\": \"123 Main Street\", \"city\": \"Mumbai\", \"state\": \"Maharashtra\", \"country\": \"India\", \"zipCode\": \"400001\"}}";
+        HttpRequest request = HttpRequest.newBuilder()
+            .uri(URI.create("https://test-partnerapilayer.payu.in/apilayer/partner/initiatePayment"))
+            .header("Content-Type", "application/json")
+            .header("X-PayU-Reseller-UUID", "11ed-933c-ece48d50-a41d-023f883eb17c")
+            .header("X-Partner-Token", "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123")
+            .header("Authorization", "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123")
+            .method("POST", HttpRequest.BodyPublishers.ofString(body))
+            .build();
+        HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.body());
+      }
     }
-  },
-  "additionalInfo": {
-    "txnFlow": "nonseamless",
-    "createOrder": "true"
-  },
-  "callBackActions": {
-    "successAction": "https://merchant.example.com/success",
-    "failureAction": "https://merchant.example.com/failure",
-    "cancelAction": "https://merchant.example.com/cancel",
-    "returnAction": "https://merchant.example.com/return"
-  },
-  "billingDetails": {
-    "firstName": "John",
-    "phone": "9999999999",
-    "email": "customer@example.com",
-    "address1": "123 Main Street",
-    "city": "Mumbai",
-    "state": "Maharashtra",
-    "country": "India",
-    "zipCode": "400001"
-  }
-}'
-```
+    ```
+    ```python
+    import requests
 
-## Response parameters
+    url = "https://test-partnerapilayer.payu.in/apilayer/partner/initiatePayment"
+    headers = {
+        "Content-Type": "application/json",
+        "X-PayU-Reseller-UUID": "11ed-933c-ece48d50-a41d-023f883eb17c",
+        "X-Partner-Token": "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123",
+        "Authorization": "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123"
+    }
+    payload = {
+        "accountId": "smsPlusDemo",
+        "txnId": "PARTNER_TXN_001",
+        "amount": "1000.00",
+        "currency": "INR",
+        "order": {
+            "productInfo": "Product purchase",
+            "paymentChargeSpecification": {
+                "price": 100000
+            }
+        },
+        "additionalInfo": {
+            "txnFlow": "nonseamless",
+            "createOrder": "true"
+        },
+        "callBackActions": {
+            "successAction": "https://merchant.example.com/success",
+            "failureAction": "https://merchant.example.com/failure",
+            "cancelAction": "https://merchant.example.com/cancel",
+            "returnAction": "https://merchant.example.com/return"
+        },
+        "billingDetails": {
+            "firstName": "John",
+            "phone": "9999999999",
+            "email": "customer@example.com",
+            "address1": "123 Main Street",
+            "city": "Mumbai",
+            "state": "Maharashtra",
+            "country": "India",
+            "zipCode": "400001"
+        }
+    }
 
-| HTTP status | Description |
-| :---------- | :---------- |
+    response = requests.request("POST", url, headers=headers, json=payload)
+    print(response.text)
+    ```
+    ```php
+    <?php
+    $curl = curl_init();
+    curl_setopt_array($curl, [
+      CURLOPT_URL => "https://test-partnerapilayer.payu.in/apilayer/partner/initiatePayment",
+      CURLOPT_CUSTOMREQUEST => "POST",
+      CURLOPT_POSTFIELDS => "{\"accountId\": \"smsPlusDemo\", \"txnId\": \"PARTNER_TXN_001\", \"amount\": \"1000.00\", \"currency\": \"INR\", \"order\": {\"productInfo\": \"Product purchase\", \"paymentChargeSpecification\": {\"price\": 100000}}, \"additionalInfo\": {\"txnFlow\": \"nonseamless\", \"createOrder\": \"true\"}, \"callBackActions\": {\"successAction\": \"https://merchant.example.com/success\", \"failureAction\": \"https://merchant.example.com/failure\", \"cancelAction\": \"https://merchant.example.com/cancel\", \"returnAction\": \"https://merchant.example.com/return\"}, \"billingDetails\": {\"firstName\": \"John\", \"phone\": \"9999999999\", \"email\": \"customer@example.com\", \"address1\": \"123 Main Street\", \"city\": \"Mumbai\", \"state\": \"Maharashtra\", \"country\": \"India\", \"zipCode\": \"400001\"}}",
+      CURLOPT_HTTPHEADER => ["Content-Type: application/json", "X-PayU-Reseller-UUID: 11ed-933c-ece48d50-a41d-023f883eb17c", "X-Partner-Token: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123", "Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123"],
+      CURLOPT_RETURNTRANSFER => true,
+    ]);
+    echo curl_exec($curl);
+    curl_close($curl);
+    ```
+    ```javascript
+    const response = await fetch("https://test-partnerapilayer.payu.in/apilayer/partner/initiatePayment", {
+      method: "POST",
+      headers: {
+      "Content-Type": "application/json",
+      "X-PayU-Reseller-UUID": "11ed-933c-ece48d50-a41d-023f883eb17c",
+      "X-Partner-Token": "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123",
+      "Authorization": "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123"
+    },
+      body: JSON.stringify({
+      "accountId": "smsPlusDemo",
+      "txnId": "PARTNER_TXN_001",
+      "amount": "1000.00",
+      "currency": "INR",
+      "order": {
+        "productInfo": "Product purchase",
+        "paymentChargeSpecification": {
+          "price": 100000
+        }
+      },
+      "additionalInfo": {
+        "txnFlow": "nonseamless",
+        "createOrder": "true"
+      },
+      "callBackActions": {
+        "successAction": "https://merchant.example.com/success",
+        "failureAction": "https://merchant.example.com/failure",
+        "cancelAction": "https://merchant.example.com/cancel",
+        "returnAction": "https://merchant.example.com/return"
+      },
+      "billingDetails": {
+        "firstName": "John",
+        "phone": "9999999999",
+        "email": "customer@example.com",
+        "address1": "123 Main Street",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "country": "India",
+        "zipCode": "400001"
+      }
+    })
+    });
+    console.log(await response.text());
+    ```
+    ```csharp
+    using var client = new HttpClient();
+    var request = new HttpRequestMessage(HttpMethod.Post, "https://test-partnerapilayer.payu.in/apilayer/partner/initiatePayment");
+    request.Headers.TryAddWithoutValidation("X-PayU-Reseller-UUID", "11ed-933c-ece48d50-a41d-023f883eb17c");
+    request.Headers.TryAddWithoutValidation("X-Partner-Token", "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123");
+    request.Headers.TryAddWithoutValidation("Authorization", "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123");
+    request.Content = new StringContent("{\"accountId\": \"smsPlusDemo\", \"txnId\": \"PARTNER_TXN_001\", \"amount\": \"1000.00\", \"currency\": \"INR\", \"order\": {\"productInfo\": \"Product purchase\", \"paymentChargeSpecification\": {\"price\": 100000}}, \"additionalInfo\": {\"txnFlow\": \"nonseamless\", \"createOrder\": \"true\"}, \"callBackActions\": {\"successAction\": \"https://merchant.example.com/success\", \"failureAction\": \"https://merchant.example.com/failure\", \"cancelAction\": \"https://merchant.example.com/cancel\", \"returnAction\": \"https://merchant.example.com/return\"}, \"billingDetails\": {\"firstName\": \"John\", \"phone\": \"9999999999\", \"email\": \"customer@example.com\", \"address1\": \"123 Main Street\", \"city\": \"Mumbai\", \"state\": \"Maharashtra\", \"country\": \"India\", \"zipCode\": \"400001\"}}", System.Text.Encoding.UTF8, "application/json");
+    var response = await client.SendAsync(request);
+    Console.WriteLine(await response.Content.ReadAsStringAsync());
+    ```
+    ```ruby
+    require "net/http"
+    require "json"
+    uri = URI("https://test-partnerapilayer.payu.in/apilayer/partner/initiatePayment")
+    request = Net::HTTP::Post.new(uri)
+    request["Content-Type"] = "application/json"
+    request["X-PayU-Reseller-UUID"] = "11ed-933c-ece48d50-a41d-023f883eb17c"
+    request["X-Partner-Token"] = "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123"
+    request["Authorization"] = "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123"
+    request.body = {"accountId": "smsPlusDemo", "txnId": "PARTNER_TXN_001", "amount": "1000.00", "currency": "INR", "order": {"productInfo": "Product purchase", "paymentChargeSpecification": {"price": 100000}}, "additionalInfo": {"txnFlow": "nonseamless", "createOrder": "true"}, "callBackActions": {"successAction": "https://merchant.example.com/success", "failureAction": "https://merchant.example.com/failure", "cancelAction": "https://merchant.example.com/cancel", "returnAction": "https://merchant.example.com/return"}, "billingDetails": {"firstName": "John", "phone": "9999999999", "email": "customer@example.com", "address1": "123 Main Street", "city": "Mumbai", "state": "Maharashtra", "country": "India", "zipCode": "400001"}}.to_json
+    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == "https") { |http| http.request(request) }
+    puts response.body
+    ```
+  </Tab>
+
+  <Tab title="Parameters and Description">
+    <Callout icon="fad fa-table" theme="success">
+      ### **Mandatory Parameters**
+
+      Parameters marked with <RequiredStar /> are mandatory.
+    </Callout>
+
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+| <RequiredStar param="Content-Type" /> | `string` Send the body as `application/json`. |
+| <RequiredStar param="X-PayU-Reseller-UUID" /> | `string` X-PayU-Reseller-UUID. |
+| <RequiredStar param="X-Partner-Token" /> | `string` Partner access token. The Partner QR guides send this as `Bearer <token>`. |
+| <RequiredStar param="Authorization" /> | `string` HMAC value. Partner QR guides use `hmac username="<client_id>", algorithm="sha512", headers="date", signature="<signature>"`. |
+| `date` | `string` GMT timestamp used by the Partner QR HMAC examples. |
+| <RequiredStar param="accountId" /> | `string` Merchant key, or a numeric merchant id. Required by extractAccountId. |
+| `txnId` | `string` TxnId. |
+| `amount` | `integer` Amount in paise on the Partner QR page (10000 = ₹100.00). |
+| `currency` | `string` Currency. |
+| `order` | `JSON` Order. Parameter descriptions are explained in the [`order` Object Parameters](https://docs.payu.in/reference/partner-initiate-payment-api#order-object-parameters) section. |
+| `additionalInfo` | `JSON` AdditionalInfo. Parameter descriptions are explained in the [`additionalInfo` Object Parameters](https://docs.payu.in/reference/partner-initiate-payment-api#additionalinfo-object-parameters) section. |
+| `callBackActions` | `JSON` CallBackActions. Parameter descriptions are explained in the [`callBackActions` Object Parameters](https://docs.payu.in/reference/partner-initiate-payment-api#callbackactions-object-parameters) section. |
+| `billingDetails` | `JSON` BillingDetails. Parameter descriptions are explained in the [`billingDetails` Object Parameters](https://docs.payu.in/reference/partner-initiate-payment-api#billingdetails-object-parameters) section. |
+
+### `order` Object
+
+| **Parameter** | **Description** |
+| :------------ | :-------------- |
+| `productInfo` | `string` ProductInfo. |
+| `paymentChargeSpecification` | `JSON` Order.paymentChargeSpecification. Parameter descriptions are explained in the [`paymentChargeSpecification` Object Parameters](https://docs.payu.in/reference/partner-initiate-payment-api#order-paymentchargespecification-object-parameters) section. |
+
+### `order.paymentChargeSpecification` Object
+
+| **Parameter** | **Description** |
+| :------------ | :-------------- |
+| `price` | `integer` Price. |
+
+### `additionalInfo` Object
+
+| **Parameter** | **Description** |
+| :------------ | :-------------- |
+| `txnFlow` | `string` TxnFlow. |
+| `createOrder` | `string` CreateOrder. |
+
+### `callBackActions` Object
+
+| **Parameter** | **Description** |
+| :------------ | :-------------- |
+| `successAction` | `string` SuccessAction. |
+| `failureAction` | `string` FailureAction. |
+| `cancelAction` | `string` CancelAction. |
+| `returnAction` | `string` ReturnAction. |
+
+### `billingDetails` Object
+
+| **Parameter** | **Description** |
+| :------------ | :-------------- |
+| `firstName` | `string` FirstName. |
+| `phone` | `string` Phone. |
+| `email` | `string` Email. |
+| `address1` | `string` Address1. |
+| `city` | `string` City. |
+| `state` | `string` State. |
+| `country` | `string` Country. |
+| `zipCode` | `string` ZipCode. |
+  </Tab>
+</Tabs>
+
+***
+
+## Sample Response
+
+<Tabs>
+  <Tab title="Response Payload">
+    ```json Error Response
+    {
+      "error": "accountId is required in request body"
+    }
+    ```
+  </Tab>
+
+  <Tab title="Parameters and Description">
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
 | `200` | Core Payments V2 response, passed through. The Partner QR guide returns mihpayId for the next QR call. |
 | `400` | accountId is missing or the JSON is invalid. |
 
-## Sample response
 
-### HTTP 200
+  </Tab>
+</Tabs>
 
-Core Payments V2 response, passed through. The Partner QR guide returns mihpayId for the next QR call.
+***
 
-### HTTP 400 — error
+## Errors
 
-```json
-{
-  "error": "accountId is required in request body"
-}
-```
+Below are the failure scenarios.
+
+<Accordion title="accountId is missing or the JSON is invalid" icon="fa-bug">
+  ```json Error Response
+    {
+      "error": "accountId is required in request body"
+    }
+    ```
+
+  **Reason:** accountId is missing or the JSON is invalid.
+
+  **Recommended Fix:** accountId is missing or the JSON is invalid.
+</Accordion>

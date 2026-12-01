@@ -1,77 +1,208 @@
 ---
-title: Get eligible EMI bins API [New]
-deprecated: false
+updatedAt: 2026-12-01T09:45:00.000Z
 hidden: true
-link:
-  new_tab: false
-metadata:
-  robots: index
 ---
-PartnerService.getEligibleBins requires merchant_id, type, and var2. pg and offer_type are not read by this method. The map is forwarded to the eligible-bins service.
+
+# Get Eligible EMI Bins
+
+Get eligible EMI bins for a merchant. merchant_id, type, and var2 are required. pg and offer_type are not read. The request is forwarded to the eligible-bins service.
+
+Use this endpoint to get eligible EMI bins for a merchant.
+
+<Cards>
+  <Card title="Method">
+    POST
+  </Card>
+
+  <Card title="Endpoint">
+    /partner/getEligibleBins
+  </Card>
+</Cards>
+
+***
 
 ## Environment
 
-| Environment    | Method | URL |
-| :------------- | :----- | :-- |
-| **Test**       | `POST` | `https://test-partnerapilayer.payu.in/apilayer/partner/getEligibleBins` |
-| **Production** | `POST` | `https://api.payu.in/partner/getEligibleBins` |
+| **Environment**        | **URL** |
+| :--------------------- | :------ |
+| Test Environment       | `https://test-partnerapilayer.payu.in/apilayer/partner/getEligibleBins` |
+| Production Environment | `https://api.payu.in/partner/getEligibleBins` |
 
-## Request parameters
+***
 
-### Request headers
+## Sample Request
 
-| **Parameter** | **Description** | **Example** |
-| :------------ | :-------------- | :---------- |
-| Content-Type<br />**mandatory** | `String` Send the body as `application/json`. | application/json |
-| Authorization<br />**mandatory** | `String` Partner access token. Send as Authorization Bearer token. | Bearer YOUR_ACCESS_TOKEN |
+<Tabs>
+  <Tab title="Request Payload">
+    ```curl
+    curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/getEligibleBins' \
+    --header 'Content-Type: application/json' \
+    --header 'Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123' \
+    --data-raw '{
+      "merchant_id": "8739528",
+      "type": "bin",
+      "var2": "EMI"
+    }'
+    ```
+    ```java
+    import java.net.URI;
+    import java.net.http.HttpClient;
+    import java.net.http.HttpRequest;
+    import java.net.http.HttpResponse;
 
-### Request body
+    public class PartnerRequest {
+      public static void main(String[] args) throws Exception {
+        String body = "{\"merchant_id\": \"8739528\", \"type\": \"bin\", \"var2\": \"EMI\"}";
+        HttpRequest request = HttpRequest.newBuilder()
+            .uri(URI.create("https://test-partnerapilayer.payu.in/apilayer/partner/getEligibleBins"))
+            .header("Content-Type", "application/json")
+            .header("Authorization", "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123")
+            .method("POST", HttpRequest.BodyPublishers.ofString(body))
+            .build();
+        HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.body());
+      }
+    }
+    ```
+    ```python
+    import requests
 
-| **Parameter** | **Description** | **Example** |
-| :------------ | :-------------- | :---------- |
-| merchant_id<br />**mandatory** | `String` Digits only. | 8739528 |
-| type<br />**mandatory** | `String` Required by PartnerService. Forwarded to the eligible-bins service. | bin |
-| var2<br />**mandatory** | `String` Required by PartnerService. Forwarded to the eligible-bins service. | EMI |
+    url = "https://test-partnerapilayer.payu.in/apilayer/partner/getEligibleBins"
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123"
+    }
+    payload = {
+        "merchant_id": "8739528",
+        "type": "bin",
+        "var2": "EMI"
+    }
 
-## Sample request
+    response = requests.request("POST", url, headers=headers, json=payload)
+    print(response.text)
+    ```
+    ```php
+    <?php
+    $curl = curl_init();
+    curl_setopt_array($curl, [
+      CURLOPT_URL => "https://test-partnerapilayer.payu.in/apilayer/partner/getEligibleBins",
+      CURLOPT_CUSTOMREQUEST => "POST",
+      CURLOPT_POSTFIELDS => "{\"merchant_id\": \"8739528\", \"type\": \"bin\", \"var2\": \"EMI\"}",
+      CURLOPT_HTTPHEADER => ["Content-Type: application/json", "Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123"],
+      CURLOPT_RETURNTRANSFER => true,
+    ]);
+    echo curl_exec($curl);
+    curl_close($curl);
+    ```
+    ```javascript
+    const response = await fetch("https://test-partnerapilayer.payu.in/apilayer/partner/getEligibleBins", {
+      method: "POST",
+      headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123"
+    },
+      body: JSON.stringify({
+      "merchant_id": "8739528",
+      "type": "bin",
+      "var2": "EMI"
+    })
+    });
+    console.log(await response.text());
+    ```
+    ```csharp
+    using var client = new HttpClient();
+    var request = new HttpRequestMessage(HttpMethod.Post, "https://test-partnerapilayer.payu.in/apilayer/partner/getEligibleBins");
+    request.Headers.TryAddWithoutValidation("Authorization", "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123");
+    request.Content = new StringContent("{\"merchant_id\": \"8739528\", \"type\": \"bin\", \"var2\": \"EMI\"}", System.Text.Encoding.UTF8, "application/json");
+    var response = await client.SendAsync(request);
+    Console.WriteLine(await response.Content.ReadAsStringAsync());
+    ```
+    ```ruby
+    require "net/http"
+    require "json"
+    uri = URI("https://test-partnerapilayer.payu.in/apilayer/partner/getEligibleBins")
+    request = Net::HTTP::Post.new(uri)
+    request["Content-Type"] = "application/json"
+    request["Authorization"] = "Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123"
+    request.body = {"merchant_id": "8739528", "type": "bin", "var2": "EMI"}.to_json
+    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == "https") { |http| http.request(request) }
+    puts response.body
+    ```
+  </Tab>
 
-```curl
-curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/getEligibleBins' \
---header 'Content-Type: application/json' \
---header 'Authorization: Bearer YOUR_ACCESS_TOKEN' \
---data '{
-  "merchant_id": "8739528",
-  "type": "bin",
-  "var2": "EMI"
-}'
-```
+  <Tab title="Parameters and Description">
+    <Callout icon="fad fa-table" theme="success">
+      ### **Mandatory Parameters**
 
-## Response parameters
+      Parameters marked with <RequiredStar /> are mandatory.
+    </Callout>
 
-| HTTP status | Description |
-| :---------- | :---------- |
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+| <RequiredStar param="Content-Type" /> | `string` Send the body as `application/json`. |
+| <RequiredStar param="Authorization" /> | `string` Partner access token. Send as Authorization Bearer token. |
+| <RequiredStar param="merchant_id" /> | `string` Digits only. |
+| <RequiredStar param="type" /> | `string` Required by PartnerService. Forwarded to the eligible-bins service. |
+| <RequiredStar param="var2" /> | `string` Required by PartnerService. Forwarded to the eligible-bins service. |
+
+
+  </Tab>
+</Tabs>
+
+***
+
+## Sample Response
+
+<Tabs>
+  <Tab title="Response Payload">
+    ```json Error Response
+    {
+      "error": "merchant_id, type and var2 param are mandatory params"
+    }
+    ```
+    ```json Error Response
+    {
+      "error": "Invalid Auth token"
+    }
+    ```
+  </Tab>
+
+  <Tab title="Parameters and Description">
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
 | `200` | Eligible-bins service JSON, passed through. |
 | `400` | merchant_id, type, or var2 is missing. |
 | `401` | Invalid bearer token. |
 
-## Sample response
 
-### HTTP 200
+  </Tab>
+</Tabs>
 
-Eligible-bins service JSON, passed through.
+***
 
-### HTTP 400 — error
+## Errors
 
-```json
-{
-  "error": "merchant_id, type and var2 param are mandatory params"
-}
-```
+Below are the failure scenarios.
 
-### HTTP 401 — error
+<Accordion title="merchant_id, type, or var2 is missing" icon="fa-bug">
+  ```json Error Response
+    {
+      "error": "merchant_id, type and var2 param are mandatory params"
+    }
+    ```
 
-```json
-{
-  "error": "Invalid Auth token"
-}
-```
+  **Reason:** merchant_id, type, or var2 is missing.
+
+  **Recommended Fix:** merchant_id, type, or var2 is missing.
+</Accordion>
+<Accordion title="Invalid bearer token" icon="fa-bug">
+  ```json Error Response
+    {
+      "error": "Invalid Auth token"
+    }
+    ```
+
+  **Reason:** Invalid bearer token.
+
+  **Recommended Fix:** Invalid bearer token.
+</Accordion>
