@@ -60,7 +60,7 @@ Your customer directory is a reusable list of the people and businesses you <Anc
 <Callout icon="📘" theme="info">
   ### **New to Invoices?**
 
-  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">Create an Invoice</Anchor>
+  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">Create an Invoice</Anchor>
 </Callout>
 
 ***
