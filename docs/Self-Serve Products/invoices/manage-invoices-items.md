@@ -120,7 +120,7 @@ You can perform the following actions:
 
   6. Click **Save** to save the tax details.
      <Callout icon="📘" theme="info">
-       ### **Tips:**
+       ### Tips:
 
        You can choose to skip this step and add these details later.
      </Callout>
@@ -137,12 +137,10 @@ You can perform the following actions:
 
   1. Log in to the <Anchor target="_blank" href="https://onboarding.payu.in/">PayU Dashboard</Anchor> and go to **Payment Tools → Invoices → Items**.
 
-
      <Image src="https://files.readme.io/a2ea6afb2fdf3c21f19368281176f8ab2ed3b9b973b7e878f6b5eea8c677e804-image.png" align="center" caption="Access invoice items" border={true} />
 
 
   2. Find the item you want to update and click the edit icon in the **Actions** column.
-
 
   <Image src="https://files.readme.io/2233d746b18292f5b3494252f563a9e2da15d4da491127c00d25467b599d23df-Screenshot_2026-10-05_at_2.56.08_PM.png" align="center" caption="Edit an item" border={true} />
 
@@ -151,7 +149,6 @@ You can perform the following actions:
 
   3. Update the **Item Name**, **Rate**, or **Item Description** as needed.
 
-
   <Image src="https://files.readme.io/353b75654a9e586d4380cb15bc660d71049bb62f1c7a0edea839094937dfadc4-Screenshot_2025-06-02_at_7.54.18_PM.png" border={true} />
 
 
@@ -159,7 +156,7 @@ You can perform the following actions:
   5. Click **Save** to save the changes.
 
   <Callout icon="📘" theme="info">
-    ### **Tips:**
+    ### Tips:
 
     Editing an item updates the catalog for future invoices. It does not change any invoices that have already been created or sent.
   </Callout>
