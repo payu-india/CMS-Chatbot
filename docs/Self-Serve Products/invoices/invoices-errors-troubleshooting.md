@@ -9,8 +9,9 @@ hidden: true
 metadata:
   title: Invoice Troubleshooting | PayU Developer Docs
   description: >-
-    Fix PayU Invoice issues — invoice not received, payment failing, GST not
-    calculating, invoice status not updating, and wrong invoice details.
+    Fix common PayU Invoice issues — invoice not delivered, payment page not
+    loading, GST not showing, failed payments, and status not updating after
+    payment.
   keywords:
     - payu invoice not received
     - payu invoice payment not working
