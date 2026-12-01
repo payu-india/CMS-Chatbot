@@ -56,6 +56,12 @@ next:
 
 Your item catalog is a reusable library of the products and services you bill for in an <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">invoice</Anchor>. Add items here once with their rates and tax details and you can quickly select them when creating any invoice.
 
+<Callout icon="📘" theme="info">
+  ### **Invoices**
+
+  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">Create an Invoice</Anchor>
+</Callout>
+
 ***
 
 ## How Do I Access My Item Catalog?
