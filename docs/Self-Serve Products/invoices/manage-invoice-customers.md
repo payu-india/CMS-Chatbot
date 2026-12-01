@@ -144,7 +144,7 @@ You can perform the following actions:
 
 ***
 
-### Edit customer Details
+### Edit Customer Details
 
 <Accordion title="Steps to Edit Customer Details" icon="far fa-pen-to-square">
   To update a customer's details:
