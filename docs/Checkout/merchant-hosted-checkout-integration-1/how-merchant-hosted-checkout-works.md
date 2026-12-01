@@ -20,7 +20,7 @@ This section details the architectural transaction lifecycle and sequence workfl
 
 ## Architecture & Sequence Flow
 
-```
+```mermaid
 Customer Browser / App            Merchant Server                      PayU Gateway                       Bank ACS / UPI App
        │                                │                                   │                                     │
        │─── 1. Selects Payment Method ─▶│                                   │                                     │
