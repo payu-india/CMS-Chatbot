@@ -59,7 +59,7 @@ Your item catalog is a reusable library of the products and services you bill fo
 <Callout icon="📘" theme="info">
   ### **New to Invoices?**
 
-  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">Create an Invoice</Anchor>
+  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">Create an Invoice</Anchor>
 </Callout>
 
 ***
