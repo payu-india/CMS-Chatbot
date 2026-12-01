@@ -203,19 +203,19 @@ You can perform the following actions:
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="doc:create-an-invoice" icon="far fa-file-invoice">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice-1" icon="far fa-file-invoice" target="_blank">
     Create and send an invoice to a customer from your directory.
   </Card>
 
-  <Card title="Manage Invoice Items" href="doc:manage-invoice-items" icon="fa-box-open">
+  <Card title="Manage Invoice Items" href="https://docs.payu.in/docs/manage-invoices-items" icon="fa-box-open" target="_blank">
     Build your product and service catalog with rates and GST details.
   </Card>
 
-  <Card title="Manage Invoices" href="doc:manage-invoices" icon="fa-list-check">
+  <Card title="Manage Invoices" href="https://docs.payu.in/docs/manage-invoices" icon="fa-list-check" target="_blank">
     View, resend, cancel, and download your invoice records.
   </Card>
 
-  <Card title="Invoice FAQs" href="doc:invoice-faqs" icon="fa-circle-question">
+  <Card title="Invoice FAQs" href="https://docs.payu.in/docs/invoice-faqs" icon="fa-circle-question" target="_blank">
     Common questions about PayU Invoices.
   </Card>
 </Cards>
