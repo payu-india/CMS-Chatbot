@@ -4,7 +4,7 @@ excerpt: >-
   Create GST-compliant invoices, send them to customers, and collect payment
   through PayU — all from the Dashboard. No developer needed.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: PayU Invoices — Overview | Developer Docs
   description: >-
