@@ -50,7 +50,7 @@ Understand the complete end-to-end flow of how PayU Invoices works — from crea
 <Callout icon="📘" theme="info">
   ### **New to Invoices?**
 
-  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">Create an Invoice</Anchor>
+  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">Create an Invoice</Anchor>
 </Callout>
 
 ***
@@ -60,7 +60,7 @@ Understand the complete end-to-end flow of how PayU Invoices works — from crea
 The steps below give a detailed view of the lifecycle of a PayU Invoice.
 
 <Accordion title="Step 1: Create a PayU Merchant Account" icon="far fa-user">
-  <Anchor target="_blank" href="https://onboarding.payu.in/app/account/signup">Sign up</Anchor> for a PayU merchant account and complete KYC verification. Once your account is approved, you can start <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">creating invoices</Anchor> immediately from the Dashboard.<br />
+  <Anchor target="_blank" href="https://onboarding.payu.in/app/account/signup">Sign up</Anchor> for a PayU merchant account and complete KYC verification. Once your account is approved, you can start <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">creating invoices</Anchor> immediately from the Dashboard.<br />
 
   <Callout icon="💡" theme="info">
     ### **Tips:**
@@ -79,7 +79,7 @@ The steps below give a detailed view of the lifecycle of a PayU Invoice.
 
     You can save the invoice as a draft and send it later, or send it right away.
 
-    - <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">Create an Invoice</Anchor>
+    - <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">Create an Invoice</Anchor>
   </Callout>
 </Accordion>
 
@@ -127,7 +127,7 @@ The steps below give a detailed view of the lifecycle of a PayU Invoice.
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice-1" icon="far fa-file-invoice" target="_blank">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice" icon="far fa-file-invoice" target="_blank">
     Create your first invoice and send it to your customer in minutes.
   </Card>
 
