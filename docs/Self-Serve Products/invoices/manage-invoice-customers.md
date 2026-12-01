@@ -174,7 +174,7 @@ You can perform the following actions:
 
 ### Delete a Customer
 
-<Accordion title="Delete a Customer" icon="far fa-trash">
+<Accordion title="Steps to Delete a Customer" icon="far fa-trash">
   To remove a customer from your directory:
 
   1. Log in to the <Anchor target="_blank" href="https://onboarding.payu.in/">PayU Dashboard</Anchor> and go to **Payment Tools → Invoices → Customers**.
