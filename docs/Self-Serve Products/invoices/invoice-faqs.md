@@ -298,3 +298,21 @@ next:
 
   You can view the settlement status, track each UTR, and download reports from the **Settlements** section of your PayU Dashboard.
 </Accordion>
+
+***
+
+## Next Steps
+
+<Cards>
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice-1" icon="far fa-file-invoice" target="_blank">
+    Step-by-step guide to creating and sending your first invoice.
+  </Card>
+
+  <Card title="Manage Invoices" href="https://docs.payu.in/docs/manage-invoices" icon="far fa-list-check" target="_blank">
+    View, resend, deactivate, and download your invoice records.
+  </Card>
+
+  <Card title="Troubleshooting" href="doc:invoice-troubleshooting" icon="far fa-wrench">
+    Fix common issues — invoice not delivered, GST not showing, or payment failing.
+  </Card>
+</Cards>
