@@ -41,6 +41,9 @@ next:
     - slug: invoices-errors-troubleshooting
       title: Errors and Troubleshooting
       type: basic
+    - slug: invoice-faqs
+      title: FAQs (Frequently Asked Questions)
+      type: basic
 ---
 Understand the complete end-to-end flow of how PayU Invoices works — from creating your account to receiving funds in your bank account.
 
