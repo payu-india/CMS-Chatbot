@@ -1,7 +1,7 @@
 ---
 title: Errors and Troubleshooting
 excerpt: >-
-  Fix common PayU Invoice issues — invoice not delivered, payment page not
+  Fix common PayU Invoice issues such as invoice not delivered, payment page not
   loading, GST not showing, failed payments, and status not updating after
   payment.
 deprecated: false
