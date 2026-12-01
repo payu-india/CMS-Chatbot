@@ -1,15 +1,15 @@
 ---
 title: How Invoices Works
 excerpt: >-
-  Understand the complete end-to-end lifecycle of a PayU Invoice — from creating
-  your account to receiving funds in your bank account.
+  Step-by-step walkthrough of the PayU Invoice lifecycle like account setup,
+  invoice creation, sending, customer payment, and settlement.
 deprecated: false
 hidden: true
 metadata:
   title: How Invoices Works | PayU Developer Docs
   description: >-
-    End-to-end lifecycle of a PayU Invoice — account setup, item catalog,
-    invoice creation, sending to customer, payment, and fund settlement.
+    Step-by-step walkthrough of the PayU Invoice lifecycle such as account
+    setup, invoice creation, sending, customer payment, and settlement.
   keywords:
     - how payu invoices works
     - payu invoice lifecycle
