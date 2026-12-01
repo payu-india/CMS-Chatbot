@@ -312,7 +312,7 @@ next:
     View, resend, deactivate, and download your invoice records.
   </Card>
 
-  <Card title="Troubleshooting" href="doc:invoice-troubleshooting" icon="far fa-wrench">
+  <Card title="Troubleshooting" href="https://docs.payu.in/docs/invoices-errors-troubleshooting" icon="far fa-wrench" target="_blank">
     Fix common issues — invoice not delivered, GST not showing, or payment failing.
   </Card>
 </Cards>
