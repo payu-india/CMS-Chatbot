@@ -186,19 +186,19 @@ You can perform the following actions:
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="doc:create-an-invoice" icon="far fa-file-invoice">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice-1" icon="far fa-file-invoice" target="_blank">
     Create and send an invoice using items from your catalog.
   </Card>
 
-  <Card title="Manage Invoices" href="doc:manage-invoices" icon="fa-list-check">
+  <Card title="Manage Invoices" href="https://docs.payu.in/docs/manage-invoices" icon="fa-list-check" target="_blank">
     View, resend, cancel, and download your invoice records.
   </Card>
 
-  <Card title="Invoice Troubleshooting" href="doc:invoice-troubleshooting" icon="fa-wrench">
+  <Card title="Invoice Troubleshooting" href="https://docs.payu.in/docs/invoices-errors-troubleshooting" icon="fa-wrench" target="_blank">
     Fix issues with invoices not being received or payments not going through.
   </Card>
 
-  <Card title="Invoice FAQs" href="doc:invoice-faqs" icon="fa-circle-question">
+  <Card title="Invoice FAQs" href="https://docs.payu.in/docs/invoice-faqs" icon="fa-circle-question" target="_blank">
     Common questions about PayU Invoices.
   </Card>
 </Cards>
