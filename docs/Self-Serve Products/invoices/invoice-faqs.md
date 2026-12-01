@@ -1,8 +1,8 @@
 ---
 title: FAQs (Frequently Asked Questions)
 excerpt: >-
-  Answers to common questions about PayU Invoices — creation, GST, sending,
-  editing, payments, and managing your invoices.
+  Common questions about PayU Invoices — how they work, GST setup, partial
+  payments, editing, refunds, webhooks, and settlement timing.
 deprecated: false
 hidden: true
 link:
@@ -10,8 +10,8 @@ link:
 metadata:
   title: Invoice FAQs | PayU Developer Docs
   description: >-
-    Answers to common PayU Invoice questions — creating invoices, GST setup,
-    sending to customers, editing after sending, partial payments, and more.
+    Common questions about PayU Invoices — how they work, GST setup, partial
+    payments, editing, refunds, webhooks, and settlement timing.
   keywords:
     - payu invoice faq
     - payu gst invoice questions
