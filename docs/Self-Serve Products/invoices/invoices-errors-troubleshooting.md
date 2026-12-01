@@ -51,7 +51,7 @@ Something not working after creating and sending your <Anchor target="_blank" hr
 <Callout icon="📘" theme="info">
   ### **New to Invoices?**
 
-  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">Create an Invoice</Anchor>
+  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">Create an Invoice</Anchor>
 </Callout>
 
 ***
@@ -61,7 +61,7 @@ Something not working after creating and sending your <Anchor target="_blank" hr
 <Accordion title="Invoice Not Arriving by Email or SMS" icon="far fa-envelope-open">
   Check these in order:
 
-  1. **Confirm the customer's contact details are correct:&#x20;**&#x4F;pen the invoice in your Dashboard and check the email address and mobile number under **Billed To**. A single typo will prevent delivery. If the details are wrong, <Anchor target="_blank" href="https://docs.payu.in/docs/manage-invoices#deactivate-an-invoice">deactivate</Anchor> the invoice, <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">create a new</Anchor> one with the correct contact, and resend.
+  1. **Confirm the customer's contact details are correct:&#x20;**&#x4F;pen the invoice in your Dashboard and check the email address and mobile number under **Billed To**. A single typo will prevent delivery. If the details are wrong, <Anchor target="_blank" href="https://docs.payu.in/docs/manage-invoices#deactivate-an-invoice">deactivate</Anchor> the invoice, <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">create a new</Anchor> one with the correct contact, and resend.
 
   2. **Ask the customer to check their spam or junk folder:&#x20;**&#x49;nvoice emails can sometimes be filtered by email providers, especially for first-time senders. Ask your customer to mark PayU as a trusted sender.
 
@@ -110,7 +110,7 @@ Something not working after creating and sending your <Anchor target="_blank" hr
 <Accordion title="GST Amount Is Zero or Not Appearing" icon="far fa-receipt">
   Check the following:
 
-  1. **Make sure GST was enabled when creating the invoice:** GST is not turned on by default. Switch on **Enable GST** in the **Settings** panel when <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">creating the invoice</Anchor>. Since you cannot enable GST after the invoice is sent, <Anchor target="_blank" href="https://docs.payu.in/docs/manage-invoices#deactivate-an-invoice">deactivate</Anchor> it and create a new one with GST turned on.
+  1. **Make sure GST was enabled when creating the invoice:** GST is not turned on by default. Switch on **Enable GST** in the **Settings** panel when <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">creating the invoice</Anchor>. Since you cannot enable GST after the invoice is sent, <Anchor target="_blank" href="https://docs.payu.in/docs/manage-invoices#deactivate-an-invoice">deactivate</Anchor> it and create a new one with GST turned on.
 
   2. **Check that tax details are set for each item in the catalog:** GST is calculated from the tax details on each item such as GST rate, inter-state or intra-state rate, and cess. If these are blank for an item, no GST will appear for that line.
 
@@ -154,7 +154,7 @@ Something not working after creating and sending your <Anchor target="_blank" hr
 <Accordion title="Wrong Amount, Item, Due Date, or Customer on the Invoice" icon="far fa-pen-to-square">
   These invoice details cannot be changed after they are sent.
 
-  **What to do:** <Anchor target="_blank" href="https://docs.payu.in/docs/manage-invoices#deactivate-an-invoice">Deactivate</Anchor> the incorrect invoice from the Dashboard, then <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">create a new invoice</Anchor> with the correct details and send it to your customer. Let your customer know the original invoice has been deactivated and to use the new one for payment.
+  **What to do:** <Anchor target="_blank" href="https://docs.payu.in/docs/manage-invoices#deactivate-an-invoice">Deactivate</Anchor> the incorrect invoice from the Dashboard, then <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">create a new invoice</Anchor> with the correct details and send it to your customer. Let your customer know the original invoice has been deactivated and to use the new one for payment.
 
   <Callout icon="📘" theme="info">
     ### **Tips:**
@@ -183,7 +183,7 @@ Contact PayU Support via the Dashboard **Help** section, or email `support@payu.
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice-1" icon="far fa-file-invoice" target="_blank">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice" icon="far fa-file-invoice" target="_blank">
     Create a new invoice and send it to your customer.
   </Card>
 
