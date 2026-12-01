@@ -116,3 +116,21 @@ The steps below give a detailed view of the lifecycle of a PayU Invoice.
     - <Anchor target="_blank" href="doc:chargeback">Disputes and Chargebacks</Anchor>
   </Callout>
 </Accordion>
+
+***
+
+## Next Steps
+
+<Cards>
+  <Card title="Create an Invoice" href="doc:create-an-invoice" icon="far fa-file-invoice">
+    Create your first invoice and send it to your customer in minutes.
+  </Card>
+
+  <Card title="Manage Invoices" href="doc:manage-invoices" icon="far fa-list-check">
+    View, resend, deactivate, and download your invoice records from the Dashboard.
+  </Card>
+
+  <Card title="Invoice FAQs" href="doc:invoice-faqs" icon="far fa-circle-question">
+    Common questions about PayU Invoices — GST, partial payments, editing, and settlement.
+  </Card>
+</Cards>
