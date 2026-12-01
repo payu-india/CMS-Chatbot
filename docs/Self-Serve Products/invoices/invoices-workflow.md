@@ -130,7 +130,7 @@ The steps below give a detailed view of the lifecycle of a PayU Invoice.
     View, resend, deactivate, and download your invoice records from the Dashboard.
   </Card>
 
-  <Card title="Invoice FAQs" href="doc:invoice-faqs" icon="far fa-circle-question">
+  <Card title="Invoice FAQs" href="https://docs.payu.in/docs/invoice-faqs" icon="far fa-circle-question" target="_blank">
     Common questions about PayU Invoices — GST, partial payments, editing, and settlement.
   </Card>
 </Cards>
