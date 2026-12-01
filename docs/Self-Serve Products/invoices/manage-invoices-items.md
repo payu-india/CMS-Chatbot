@@ -38,7 +38,7 @@ next:
     - slug: invoices-errors-troubleshooting
       title: Errors and Troubleshooting
       type: basic
-    - slug: payment-button-faqs
+    - slug: invoice-faqs
       title: FAQs (Frequently Asked Questions)
       type: basic
 ---
