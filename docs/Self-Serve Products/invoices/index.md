@@ -80,7 +80,7 @@ next:
     z-index: 1;
   }
   </style>
-  <button onclick="window.open('https://docs.payu.in/docs/create-an-invoice-1', '_blank')"
+  <button onclick="window.open('https://docs.payu.in/docs/create-an-invoice', '_blank')"
           class="inv-btn"
           data-tooltip="Click to see steps to create your first invoice.">
     Create your first invoice →
@@ -169,7 +169,7 @@ Here is how it works:
 
 <Columns layout="fixed">
   <Column>
-    **Need detailed steps?** See <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">Create an Invoice →</Anchor>
+    **Need detailed steps?** See <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">Create an Invoice →</Anchor>
   </Column>
 </Columns>
 
@@ -253,7 +253,7 @@ Once invoices are sent:
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice-1" icon="far fa-file-invoice" target="_blank">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice" icon="far fa-file-invoice" target="_blank">
     Step-by-step guide to creating and sending your first invoice.
   </Card>
 
