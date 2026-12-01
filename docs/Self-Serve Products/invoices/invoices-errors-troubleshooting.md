@@ -42,6 +42,9 @@ next:
     - slug: invoice-faqs
       title: FAQs (Frequently Asked Questions)
       type: basic
+    - slug: invoices-workflow
+      title: How Invoices Works
+      type: basic
 ---
 Something not working after creating and sending your <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">Invoice</Anchor>? Go through the most common issues — invoice not reaching the customer, payment page not loading, GST not appearing, and status not updating after payment.
 
