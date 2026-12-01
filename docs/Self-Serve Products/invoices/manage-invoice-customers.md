@@ -102,6 +102,7 @@ You can perform the following actions:
 
      <Image src="https://files.readme.io/8da3a92473104698182d0649b84a9b2eb8cb2e0c4e55923ad88015efdcb6344b-image.png" align="center" caption="Access customers under invoices" border={true} />
 
+
   2. Click **New Customer** at the top-right corner.
 
   The **Add Customer** panel opens.
@@ -114,7 +115,6 @@ You can perform the following actions:
   | **Email**          | Their email address used to send invoices                                     |
   | **Contact Number** | Their mobile number used to send invoices via SMS                             |
   | **GSTIN**          | Their GST Identification Number (optional, but required for B2B GST invoices) |
-
 
   <Image src="https://files.readme.io/dee5d8ae60ef68986e18cdb8bad2a0677449be5b45431202a1a05ab12720f73a-Screenshot_2025-06-02_at_7.56.19_PM.png" align="center" caption="Add basic details" border={true} />
 
@@ -145,7 +145,7 @@ You can perform the following actions:
 
   8. Click **Save**.
 
-  The customer is now available in the **Billed To** drop-down when <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">creating any invoice</Anchor>.
+  The customer is now available in the **Billed To** drop-down when <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">creating any invoice</Anchor>.
 </Accordion>
 
 ***
@@ -209,7 +209,7 @@ You can perform the following actions:
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice-1" icon="far fa-file-invoice" target="_blank">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice" icon="far fa-file-invoice" target="_blank">
     Create and send an invoice to a customer from your directory.
   </Card>
 
