@@ -51,7 +51,7 @@ next:
 1. #### What is a PayU Invoice and how does it work?
 
 <Accordion title="Answer" icon="fab fa-adn">
-  A <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">PayU Invoice</Anchor> is a professional, GST-compliant billing document you <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">create</Anchor> in the PayU Dashboard and send to your customer. The customer receives it by email or SMS, opens it, and pays through PayU's secure checkout page. The invoice shows an itemized breakdown with GST, the due date, and a pay-now button.
+  A <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">PayU Invoice</Anchor> is a professional, GST-compliant billing document you <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">create</Anchor> in the PayU Dashboard and send to your customer. The customer receives it by email or SMS, opens it, and pays through PayU's secure checkout page. The invoice shows an itemized breakdown with GST, the due date, and a pay-now button.
 </Accordion>
 
 ***
@@ -59,7 +59,7 @@ next:
 2. #### Do I need a developer or any code to use PayU Invoices?
 
 <Accordion title="Answer" icon="fab fa-adn">
-  No. <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">PayU Invoices</Anchor> are managed entirely from the Dashboard. You <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">create the invoice</Anchor>, add your items, and click **Send Invoice**, PayU handles the delivery and payment page.
+  No. <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">PayU Invoices</Anchor> are managed entirely from the Dashboard. You <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">create the invoice</Anchor>, add your items, and click **Send Invoice**, PayU handles the delivery and payment page.
 </Accordion>
 
 ***
@@ -122,7 +122,7 @@ next:
 2. #### Do I need to set up my items before creating an invoice?
 
 <Accordion title="Answer" icon="fab fa-adn">
-  No. You can create a new item directly from the **Enter Item Name** field while <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">creating an invoice</Anchor>. You can reuse the same items with rates and tax details already filled in across all future invoices.
+  No. You can create a new item directly from the **Enter Item Name** field while <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">creating an invoice</Anchor>. You can reuse the same items with rates and tax details already filled in across all future invoices.
 </Accordion>
 
 ***
@@ -132,7 +132,7 @@ next:
 <Accordion title="Answer" icon="fab fa-adn">
   GST on an invoice requires two things:<br />
 
-  1. **Enable GST** in the **Settings** panel when <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">creating the invoice</Anchor>.
+  1. **Enable GST** in the **Settings** panel when <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">creating the invoice</Anchor>.
   2. **Add tax details to each item** in the Item Catalog — GST rate, inter-state tax (IGST) or intra-state tax (CGST + SGST), cess, and HSN/SAC code.<br />
 
   When both are set, the invoice calculates and shows the GST breakdown automatically.
@@ -143,7 +143,7 @@ next:
 4. #### Can I let my customer pay in installments?
 
 <Accordion title="Answer" icon="fab fa-adn">
-  Yes. When <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">creating the invoice</Anchor>, switch on **Enable Partial Payments** in the **Settings** panel. Your customer can then choose how much to pay when they open the invoice. The outstanding balance is tracked in the Dashboard. The invoice updates to **Paid** only when the full amount is received.
+  Yes. When <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">creating the invoice</Anchor>, switch on **Enable Partial Payments** in the **Settings** panel. Your customer can then choose how much to pay when they open the invoice. The outstanding balance is tracked in the Dashboard. The invoice updates to **Paid** only when the full amount is received.
 </Accordion>
 
 ***
@@ -151,7 +151,7 @@ next:
 5. #### Can I edit an invoice after I send it?
 
 <Accordion title="Answer" icon="fab fa-adn">
-  Yes. You can change the due date, add notes, and add terms and conditions after sending. For anything else such as the amount, line items, or customer details, <Anchor target="_blank" href="https://docs.payu.in/docs/manage-invoices#deactivate-an-invoice">deactivate</Anchor> the original invoice and <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">create a new one</Anchor> with the correct information.
+  Yes. You can change the due date, add notes, and add terms and conditions after sending. For anything else such as the amount, line items, or customer details, <Anchor target="_blank" href="https://docs.payu.in/docs/manage-invoices#deactivate-an-invoice">deactivate</Anchor> the original invoice and <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">create a new one</Anchor> with the correct information.
 </Accordion>
 
 ***
@@ -159,7 +159,7 @@ next:
 6. #### Can I save an invoice and send it later?
 
 <Accordion title="Answer" icon="fab fa-adn">
-  Yes. When <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">creating an invoice</Anchor>, click **Save** instead of **Send Invoice**. The invoice is saved as a **Draft** and will not be sent to the customer. You can open it from the Invoices list at any time and click **Send Invoice** when you are ready.
+  Yes. When <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">creating an invoice</Anchor>, click **Save** instead of **Send Invoice**. The invoice is saved as a **Draft** and will not be sent to the customer. You can open it from the Invoices list at any time and click **Send Invoice** when you are ready.
 </Accordion>
 
 ***
@@ -218,7 +218,7 @@ next:
 
 ***
 
-5. #### What webhook events does PayU send for invoices? <Badge type="success">New</Badge>
+5. #### What webhook events does PayU send for invoices?
 
 <Accordion title="Answer" icon="fab fa-adn">
   PayU sends three dedicated webhook events for invoices:<br />
@@ -304,7 +304,7 @@ next:
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice-1" icon="far fa-file-invoice" target="_blank">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice" icon="far fa-file-invoice" target="_blank">
     Step-by-step guide to creating and sending your first invoice.
   </Card>
 
