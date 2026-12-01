@@ -104,7 +104,7 @@ Something not working after creating and sending your <Anchor target="_blank" hr
 <Accordion title="GST Amount Is Zero or Not Appearing" icon="far fa-receipt">
   Check the following:
 
-  1. **Make sure GST was enabled when creating the invoice:** GST is not turned on by default. Switch on **Enable GST** in the **Settings** panel when <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">creating the invoice</Anchor>. Since you cannot enable GST after the invoice is sent, deactivate it and create a new one with GST turned on.
+  1. **Make sure GST was enabled when creating the invoice:** GST is not turned on by default. Switch on **Enable GST** in the **Settings** panel when <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">creating the invoice</Anchor>. Since you cannot enable GST after the invoice is sent, <Anchor target="_blank" href="https://docs.payu.in/docs/manage-invoices#deactivate-an-invoice">deactivate</Anchor> it and create a new one with GST turned on.
 
   2. **Check that tax details are set for each item in the catalog:** GST is calculated from the tax details on each item such as GST rate, inter-state or intra-state rate, and cess. If these are blank for an item, no GST will appear for that line.
 
