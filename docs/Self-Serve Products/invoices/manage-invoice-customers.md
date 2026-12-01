@@ -42,6 +42,9 @@ next:
     - slug: invoice-faqs
       title: FAQs (Frequently Asked Questions)
       type: basic
+    - slug: invoices-workflow
+      title: How Invoices Works
+      type: basic
 ---
 Your customer directory is a reusable list of the people and businesses you bill an <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">invoice</Anchor>. Add customers here once — with their contact details, GSTIN, and billing address — and you can quickly select them from the **Billed To** field when creating any invoice.
 
