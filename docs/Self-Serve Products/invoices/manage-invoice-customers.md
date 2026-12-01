@@ -81,7 +81,7 @@ Use the **Search** field at the top to find a specific customer by name or email
 
 ## What Can I Do With Customers?
 
-You can perfrom the following actions:
+You can perform the following actions:
 
 - Create a new customer
 - Edit customer details
