@@ -5,7 +5,7 @@ excerpt: >-
   contact details, GSTIN, and billing address once and select them instantly
   when creating any invoice.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: Manage Customers — PayU Invoice Customer Directory | Developer Docs
   description: >-

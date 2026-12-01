@@ -5,7 +5,7 @@ excerpt: >-
   resend, duplicate, deactivate, filter by status or date, and download CSV or
   XLSX reports.
 deprecated: false
-hidden: true
+hidden: false
 link:
   new_tab: false
 metadata:

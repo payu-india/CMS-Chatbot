@@ -4,7 +4,7 @@ excerpt: >-
   Common questions about PayU Invoices — how they work, GST setup, partial
   payments, editing, refunds, webhooks, and settlement timing.
 deprecated: false
-hidden: true
+hidden: false
 link:
   new_tab: false
 metadata:

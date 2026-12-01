@@ -5,7 +5,7 @@ excerpt: >-
   with rates, HSN/SAC codes, and GST details once and reuse them on every
   invoice.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: Manage Invoice Items — PayU Item Catalog | Developer Docs
   description: >-

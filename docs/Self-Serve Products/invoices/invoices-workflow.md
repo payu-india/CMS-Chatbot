@@ -4,7 +4,7 @@ excerpt: >-
   Step-by-step walkthrough of the PayU Invoice lifecycle like account setup,
   invoice creation, sending, customer payment, and settlement.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: How Invoices Works | PayU Developer Docs
   description: >-

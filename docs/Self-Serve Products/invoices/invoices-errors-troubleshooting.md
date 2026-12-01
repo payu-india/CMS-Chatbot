@@ -5,7 +5,7 @@ excerpt: >-
   loading, GST not showing, failed payments, and status not updating after
   payment.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: Invoice Troubleshooting | PayU Developer Docs
   description: >-

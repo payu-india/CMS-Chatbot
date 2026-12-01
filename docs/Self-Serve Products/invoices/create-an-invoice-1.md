@@ -5,7 +5,7 @@ excerpt: >-
   Dashboard. Add line items, enable GST, set a due date, and send by email or
   SMS.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: Create a PayU Invoice | Developer Docs
   description: >-
