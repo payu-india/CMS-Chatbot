@@ -1,8 +1,8 @@
 ---
 title: Manage Invoice Items
 excerpt: >-
-  Build and manage your product and service catalog in PayU — add items with
-  rates and GST details so you can quickly add them to any invoice.
+  Build and manage your PayU invoice item catalog. Add products and services
+  with rates, HSN/SAC codes, and GST details once — reuse them on every invoice.
 deprecated: false
 hidden: true
 metadata:
