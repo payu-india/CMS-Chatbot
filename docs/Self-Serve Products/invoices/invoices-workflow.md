@@ -1,5 +1,5 @@
 ---
-title: How Invoices Works
+title: How Invoices Work
 excerpt: >-
   Step-by-step walkthrough of the PayU Invoice lifecycle like account setup,
   invoice creation, sending, customer payment, and settlement.
