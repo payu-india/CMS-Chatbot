@@ -47,6 +47,12 @@ next:
 ---
 Understand the complete end-to-end flow of how PayU Invoices works — from creating your account to receiving funds in your bank account.
 
+<Callout icon="📘" theme="info">
+  ### **New to Invoices?**
+
+  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">Create an Invoice</Anchor>
+</Callout>
+
 ***
 
 ## Workflow
