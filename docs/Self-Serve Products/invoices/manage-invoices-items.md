@@ -131,7 +131,7 @@ You can perform the following actions:
        You can choose to skip this step and add these details later.
      </Callout>
 
-  The item is now available in the **Enter Item Name** drop-down when <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">creating any invoice</Anchor>.
+  The item is now available in the **Enter Item Name** drop-down when <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">creating any invoice</Anchor>.
 </Accordion>
 
 ***
