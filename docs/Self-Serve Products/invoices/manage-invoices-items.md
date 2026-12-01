@@ -156,6 +156,10 @@ You can perform the following actions:
   </Callout>
 </Accordion>
 
+***
+
+### Delete an Item
+
 <Accordion title="Delete an Item" icon="far fa-trash">
   To remove an item from your catalog:
 
