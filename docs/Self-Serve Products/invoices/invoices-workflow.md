@@ -122,11 +122,11 @@ The steps below give a detailed view of the lifecycle of a PayU Invoice.
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="doc:create-an-invoice" icon="far fa-file-invoice">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice-1" icon="far fa-file-invoice" target="_blank">
     Create your first invoice and send it to your customer in minutes.
   </Card>
 
-  <Card title="Manage Invoices" href="doc:manage-invoices" icon="far fa-list-check">
+  <Card title="Manage Invoices" href="https://docs.payu.in/docs/manage-invoices" icon="far fa-list-check" target="_blank">
     View, resend, deactivate, and download your invoice records from the Dashboard.
   </Card>
 
