@@ -1,7 +1,7 @@
 ---
 title: Manage Invoices
 excerpt: >-
-  Manage your PayU Invoices from the Dashboard — view details, edit due dates,
+  Manage your PayU Invoices from the Dashboard. View details, edit due dates,
   resend, duplicate, deactivate, filter by status or date, and download CSV or
   XLSX reports.
 deprecated: false
@@ -61,7 +61,7 @@ You can view and manage all your <Anchor target="_blank" href="https://docs.payu
 <Callout icon="📘" theme="info">
   ### **New to Invoices?**
 
-  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">Create an Invoice</Anchor>
+  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">Create an Invoice</Anchor>
 </Callout>
 
 ***
@@ -362,7 +362,7 @@ You can search for an invoice with these options:
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice-1" icon="far fa-file-invoice" target="_blank">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice" icon="far fa-file-invoice" target="_blank">
     Create and send a new GST-compliant invoice to your customer.
   </Card>
 
