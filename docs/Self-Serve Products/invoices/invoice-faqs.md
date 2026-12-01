@@ -151,7 +151,7 @@ next:
 5. #### Can I edit an invoice after I send it?
 
 <Accordion title="Answer" icon="fab fa-adn">
-  Yes. You can only change the due date, add notes and terms and conditions. If you need to correct anything other than these details such as the amount, line items, due date, or customer details, <Anchor target="_blank" href="https://docs.payu.in/docs/manage-invoices#deactivate-an-invoice">deactivate</Anchor> the original invoice and <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">create a new</Anchor> one with the correct information.
+  Yes. You can change the due date, add notes, and add terms and conditions after sending. For anything else such as the amount, line items, or customer details, <Anchor target="_blank" href="https://docs.payu.in/docs/manage-invoices#deactivate-an-invoice">deactivate</Anchor> the original invoice and <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">create a new one</Anchor> with the correct information.
 </Accordion>
 
 ***
