@@ -33,6 +33,15 @@ next:
       title: Manage Invoices
       type: basic
 ---
+<Banner
+  isInline={true}
+  message="Integration effort: No developer required"
+  color="#15C614"
+  textColor="#ffffff"
+  fontSize="14px"
+  fontWeight="bold"
+/>
+
 Your item catalog is a reusable library of the products and services you bill for in an <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">invoice</Anchor>. Add items here once with their rates and tax details and you can quickly select them when creating any invoice.
 
 ***
