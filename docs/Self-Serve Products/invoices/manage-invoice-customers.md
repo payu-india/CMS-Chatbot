@@ -153,11 +153,14 @@ You can perform the following actions:
 
      <Image src="https://files.readme.io/e526f369ab650ab8b72d495d8d89cef913c2b4fafef8f4932a72dbe21bdf66a1-image.png" align="center" caption="Access customers under invoices" border={true} />
 
+
   2. Find the customer you want to update and click the edit icon in the **Actions** column.
 
-     <Image src="https://files.readme.io/09d8187cef231b1f42e328991009655774d8da803c93d51e9155449cf11f27b9-Screenshot_2026-10-05_at_3.35.38_PM.png" align="center" caption="Edit customer detials" border={true} />
+     <Image src="https://files.readme.io/09d8187cef231b1f42e328991009655774d8da803c93d51e9155449cf11f27b9-Screenshot_2026-10-05_at_3.35.38_PM.png" align="center" caption="Edit customer details" border={true} />
+
 
   3. Update the relevant fields such as basic details, billing address, or shipping address.
+
   4. Click **Save** to apply the changes.
 
   <Callout icon="📘" theme="info">
