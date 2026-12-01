@@ -46,6 +46,15 @@ next:
       title: How Invoices Works
       type: basic
 ---
+<Banner
+  isInline={true}
+  message="Integration effort: No developer required"
+  color="#15C614"
+  textColor="#ffffff"
+  fontSize="14px"
+  fontWeight="bold"
+/>
+
 Your customer directory is a reusable list of the people and businesses you bill an <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">invoice</Anchor>. Add customers here once — with their contact details, GSTIN, and billing address — and you can quickly select them from the **Billed To** field when creating any invoice.
 
 ***
