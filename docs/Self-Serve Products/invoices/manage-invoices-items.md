@@ -73,7 +73,6 @@ You can perform the following actions:
 
   1. Log in to the <Anchor target="_blank" href="https://onboarding.payu.in/">PayU Dashboard</Anchor> and go to **Payment Tools → Invoices → Items**.
 
-
      <Image src="https://files.readme.io/94dfa65d0a446791a15b16e521d968d5ffe489bd2a57fb8ee68836ae4e0eafd8-Screenshot_2026-10-05_at_2.47.50_PM.png" align="center" caption="Access invoice items" border={true} />
 
 
@@ -83,12 +82,11 @@ You can perform the following actions:
 
   3. Fill in the basic details:
 
-  | Field                            | What to enter                                                                           |
-  | -------------------------------- | --------------------------------------------------------------------------------------- |
-  | **Item Name**                    | The name of the product or service. For example, "Website Design" or "Monthly Retainer" |
-  | **Rate**                         | The price per unit in rupees                                                            |
-  | **Item Description (optional )** | A short description of what the item is (optional but useful for the customer)          |
-
+  | Field                           | What to enter                                                                           |
+  | ------------------------------- | --------------------------------------------------------------------------------------- |
+  | **Item Name**                   | The name of the product or service. For example, "Website Design" or "Monthly Retainer" |
+  | **Rate**                        | The price per unit in rupees                                                            |
+  | **Item Description (optional)** | A short description of what the item is (optional but useful for the customer)          |
 
   <Image src="https://files.readme.io/035c4754ff78e35b7b83189255b7466927c3d3a09b26460b7606ed9f98808fc8-Screenshot_2025-06-02_at_7.53.17_PM.png" align="center" caption="Item basic details" border={true} />
 
@@ -104,7 +102,6 @@ You can perform the following actions:
   | **Cess**                          | Additional cess percentage if applicable                                                                      |
   | **HSN / SAC Code**                | The Harmonised System of Nomenclature (goods) or Service Accounting Code (services) for this item             |
   | **Tax Inclusive / Exclusive**     | Whether the rate you entered already includes tax (inclusive) or whether tax will be added on top (exclusive) |
-
 
   <Image src="https://files.readme.io/340f21aba87184dad28da9f4893ebc6f3042c95b438d9b453d41d0c737febe22-Screenshot_2026-10-05_at_2.52.55_PM.png" align="center" caption="Item tax details" border={true} />
 
@@ -165,12 +162,10 @@ You can perform the following actions:
 
   1. Log in to the <Anchor target="_blank" href="https://onboarding.payu.in/">PayU Dashboard</Anchor> and go to **Payment Tools → Invoices → Items**.
 
-
-     <Image src="https://files.readme.io/0c73be528be5f1125184abccdad445a78f934b98d19f3deab510312624efa903-image.png" align="center" caption="Access invouce items" border={true} />
+     <Image src="https://files.readme.io/0c73be528be5f1125184abccdad445a78f934b98d19f3deab510312624efa903-image.png" align="center" caption="Access invoice items" border={true} />
 
 
   2. Find the item you want to delete and click the delete icon in the **Actions** column.
-
 
      <Image src="https://files.readme.io/a243c92fc31cc9ee8b6f6cdea692bd566b1efd96168e4f9f1aa9ae4499c637b2-Screenshot_2026-10-05_at_3.12.12_PM.png" align="center" caption="Delete an item" border={true} />
 
