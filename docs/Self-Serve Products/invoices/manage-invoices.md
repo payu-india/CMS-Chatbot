@@ -59,7 +59,7 @@ next:
 You can view and manage all your <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">invoices</Anchor> from the PayU Dashboard after they are created and sent.
 
 <Callout icon="📘" theme="info">
-  ### **Invoices**
+  ### **New to Invoices?**
 
   Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">Create an Invoice</Anchor>
 </Callout>
