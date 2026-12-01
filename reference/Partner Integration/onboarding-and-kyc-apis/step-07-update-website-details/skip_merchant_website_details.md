@@ -37,22 +37,21 @@ When you skip the Website, your account will only be eligible to collect payment
     --header 'Authorization: Bearer {{access_token}}' \
     --form 'merchant[integration_type]="tools"' \
 
-  ```
+````
 
 
 ## Sample Response
 
 ### Success scenario
 
-  ```json
-  {
-    "merchant": {
-      "mid": 760070201,
-      "integration_type":"tools"
-    }
+```json
+{
+  "merchant": {
+    "mid": 760070201,
+    "integration_type":"Tools"
   }
-  ```
-
+}
+````
 
 ### Failure scenario
   - **401 Unauthorized** — Token invalid or expired; call Step 00 again
