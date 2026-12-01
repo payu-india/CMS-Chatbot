@@ -55,7 +55,7 @@ next:
   fontWeight="bold"
 />
 
-Your customer directory is a reusable list of the people and businesses you invoice. Add a customer once with their contact details, GSTIN, and billing address and select them from the Billed To field when creating any invoice.
+Your customer directory is a reusable list of the people and businesses you <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">invoice</Anchor>. Add a customer once with their contact details, GSTIN, and billing address and select them from the Billed To field when creating any invoice.
 
 ***
 
