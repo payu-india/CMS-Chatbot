@@ -24,7 +24,7 @@ next:
 ---
 <Banner
   isInline={true}
-  message="Integration effort: developer required"
+  message="Integration effort: No developer required"
   color="#15C614"
   textColor="#ffffff"
   fontSize="14px"
