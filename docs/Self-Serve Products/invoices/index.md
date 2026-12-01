@@ -224,29 +224,10 @@ When your customer receives the invoice:
 
 Once invoices are sent:
 
-<Columns layout="fixed">
-  <Column>
-    **Track all invoices such as Paid**, **Sent**, **Overdue**, or **Draft in one place** from **Payment Tools → Invoices** in your Dashboard.
-  </Column>
-</Columns>
-
-<Columns layout="fixed">
-  <Column>
-    **Search and filter** by invoice number, title, status, or date range to find any invoice quickly.
-  </Column>
-</Columns>
-
-<Columns layout="fixed">
-  <Column>
-    **Download records**. Export invoice data or transaction data in CSV or Excel format for your accounts.
-  </Column>
-</Columns>
-
-<Columns layout="fixed">
-  <Column>
-    **Cancel an invoice** at any time if it was sent by mistake or is no longer needed.
-  </Column>
-</Columns>
+- **Track all invoices such as Paid**, **Sent**, **Overdue**, or **Draft in one place** from **Payment Tools → Invoices** in your Dashboard.
+- **Search and filter** by invoice number, title, status, or date range to find any invoice quickly.
+- **Download records**. Export invoice data or transaction data in CSV or Excel format for your accounts.
+- **Cancel an invoice** at any time if it was sent by mistake or is no longer needed.
 
 ***
 
