@@ -1,16 +1,17 @@
 ---
 title: Manage Customers
 excerpt: >-
-  Build and manage your customer directory in PayU — add customers with their
-  contact details and billing address so you can quickly bill them on any
-  invoice.
+  Build and manage your PayU invoice customer directory. Add customers with
+  contact details, GSTIN, and billing address once and select them instantly
+  when creating any invoice.
 deprecated: false
 hidden: true
 metadata:
   title: Manage Customers — PayU Invoice Customer Directory | Developer Docs
   description: >-
-    Add, edit, and manage customers in PayU's Invoice section. Store customer
-    name, email, GSTIN, billing and shipping address for fast invoice creation.
+    Build and manage your PayU invoice customer directory. Add customers with
+    contact details, GSTIN, and billing address once and select them instantly
+    when creating any invoice.
   keywords:
     - payu invoice customers
     - add customer payu invoice
@@ -34,6 +35,9 @@ next:
       type: basic
     - slug: manage-invoices-items
       title: Manage Invoice Items
+      type: basic
+    - slug: invoices-errors-troubleshooting
+      title: Errors and Troubleshooting
       type: basic
 ---
 Your customer directory is a reusable list of the people and businesses you bill an <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">invoice</Anchor>. Add customers here once — with their contact details, GSTIN, and billing address — and you can quickly select them from the **Billed To** field when creating any invoice.
