@@ -21,29 +21,38 @@ This section details the architectural transaction lifecycle and sequence workfl
 ## Architecture & Sequence Flow
 
 ```mermaid
-Customer Browser / App            Merchant Server                      PayU Gateway                       Bank ACS / UPI App
-       │                                │                                   │                                     │
-       │─── 1. Selects Payment Method ─▶│                                   │                                     │
-       │    (Enters Payment Data)       │                                   │                                     │
-       │                                │─── 2. Compute SHA-512 Hash ──────▶│                                     │
-       │                                │    (key|txnid|amount|...|salt)    │                                     │
-       │◀── 3. Return Hash & Params ────│                                   │                                     │
-       │                                                                    │                                     │
-       │─── 4. Auto-submit Form POST to PayU _payment ─────────────────────▶│                                     │
-       │    (Target: <redacted URL>)                         │                                     │
-       │                                                                    │─── 5. Route to Bank/ACS ───────────▶│
-       │◀── 6. Redirect to Bank OTP / ACS Authentication Screen ───────────┴─────────────────────────────────────┤
-       │                                                                   │                                      │
-       │─── 7. Customer submits OTP / Approves UPI Intent ─────────────────┼─────────────────────────────────────▶│
-       │                                                                   │◀── 8. Bank Auth Success/Fail ────────│
-       │                                                                    │                                     │
-       │◀── 9. Browser POST redirect to Merchant surl/furl ─────────────────│                                     │
-       │                                                                    │─── 10. Server-to-Server Webhook ───▶│ (Merchant Server)
-       │─── 11. Customer redirected to Order Confirmation Page ────────────▶│                                     │
-       │                                │                                   │                                     │
-       │                                │─── 12. Double Verification: POST verify_payment ───────────────────────▶│
-       │                                │    (Target: <redacted URL>)       │
-       │                                │◀── 13. Confirm Captured Status ───│                                     │
+sequenceDiagram
+    participant C as Customer Browser / App
+    participant M as Merchant Server
+    participant P as PayU Gateway
+    participant B as Bank ACS / UPI App
+
+    C->>M: 1. Selects Payment Method<br/>Enters Payment Data
+
+    M->>P: 2. Compute SHA-512 Hash<br/>key|txnid|amount|...|salt
+
+    M-->>C: 3. Return Hash and Parameters
+
+    C->>P: 4. Auto-submit Form POST to PayU _payment<br/>Target: [redacted URL]
+
+    P->>B: 5. Route to Bank / ACS
+
+    P-->>C: 6. Redirect to Bank OTP / ACS Authentication Screen
+
+    C->>B: 7. Customer submits OTP / Approves UPI Intent
+
+    B-->>P: 8. Bank Authentication Success / Failure
+
+    C->>M: 9. Browser POST redirect to Merchant surl / furl
+
+    P->>M: 10. Server-to-Server Webhook
+
+    C->>M: 11. Customer redirected to Order Confirmation Page
+
+    M->>P: 12. Double Verification: POST verify_payment<br/>Target: [redacted URL]
+
+    P-->>M: 13. Confirm Captured Status
+
 ```
 
 ***
