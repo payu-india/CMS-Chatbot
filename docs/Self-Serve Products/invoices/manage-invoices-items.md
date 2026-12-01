@@ -201,7 +201,7 @@ You can perform the following actions:
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice-1" icon="far fa-file-invoice" target="_blank">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice" icon="far fa-file-invoice" target="_blank">
     Create and send an invoice using items from your catalog.
   </Card>
 
