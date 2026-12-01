@@ -42,6 +42,9 @@ next:
     - slug: invoices-workflow
       title: How Invoices Works
       type: basic
+    - slug: invoices-errors-troubleshooting
+      title: Errors and Troubleshooting
+      type: basic
 ---
 ## General
 
