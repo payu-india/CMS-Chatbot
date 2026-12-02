@@ -19,3 +19,11 @@
 - update-si-api
 - consenttransactionwithsavedcards
 - manage-recurring-payments
+- create-subscription-plan
+- get-subscription-plan
+- list-subscription-plans
+- get-public-subscription-plan
+- update-subscription-plan
+- delete-subscription-plan
+- get-enach-enabled-banks
+- get-enach-bank-verification-mode

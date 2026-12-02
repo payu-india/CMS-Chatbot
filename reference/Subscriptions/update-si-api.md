@@ -1,6 +1,7 @@
 ---
-title: Update SI API
-excerpt: 'API Command: **update\_SI**'
+title: Update a Standing Instruction Token
+excerpt: Update the network or issuer token on an active card standing instruction when PayU is not the token requestor. Success and failure are both returned as HTTP 200.
+updatedAt: 2026-12-02T14:15:00.000Z
 deprecated: false
 hidden: false
 metadata:
@@ -10,363 +11,274 @@ metadata:
 next:
   description: ''
 ---
-The **Update SI** API allows you to perform the following:
+Use this endpoint to update the token on a card standing instruction. A RuPay token returns status 1 and the message "update_SI is not supported for RUPAY".
 
-* RBI Tokenization guideline for 30th June requires every subscription card to be tokenized. Hence, this API must be used to update the subscription with the network token. 
-* This API updates subscriptions with network tokens when PayU is not the token requestor. Merchants must tokenize the card (within T+4 where T is the date of transaction) and share the token through this API after receiving the authorization response\*\*.\*\*
-* For cases where PayU is the token requestor, PayU will do the bulk migration on behalf of merchant. So, this API should not be implemented for such cases. PayU will share the migration result in an excel format to merchants.
+<Cards>
+  <Card title="Method">
+    POST
+  </Card>
 
-<Callout icon="📘" theme="info">
-  ### Notes:
+  <Card title="Endpoint">
+    /subscription_service/v1/mandate/update-token-details
+  </Card>
+</Cards>
 
-  * This API is helpful for migrating mandates to achieve the 30th June deadline to update card numbers with tokens for subscription setups. 
-  * This API should be used where tokenizing the subscription card is not done by PayU but rather by a different token requestor.
-</Callout>
+***
 
-## Request Parameters
+## Environment
 
-<Table align={["left","left","left"]}>
-  <thead>
-    <tr>
-      <th>
-        **Parameter**
-      </th>
+| **Environment**        | **URL**                                      |
+| :--------------------- | :------------------------------------------- |
+| Test Environment       | `https://test.payu.in/subscription_service/v1/mandate/update-token-details` |
+| Production Environment | `https://info.payu.in/subscription_service/v1/mandate/update-token-details` |
 
-      <th>
-        **Description**
-      </th>
+***
 
-      <th>
-        **Example**
-      </th>
-    </tr>
-  </thead>
+## Sample Request
 
-  <tbody>
-    <tr>
-      <td>
-        key 
-        `mandatory`
-      </td>
+<Tabs>
+  <Tab title="Request Payload">
+    ```curl
+    curl -X POST "https://test.payu.in/subscription_service/v1/mandate/update-token-details" \
+    --form 'key=smsplus' \
+    --form 'command=update_SI' \
+    --form 'var1={"requestId":"req_20261202_001","authPayuId":"403993715532527858","token":{"type":"network","number":"TKN4111111111111111","expiryMonth":"12","expiryYear":"2028","tsp":"001"}}' \
+    --form 'hash=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef'
+    ```
+    ```java
+    import java.net.URI;
+    import java.net.URLEncoder;
+    import java.net.http.HttpClient;
+    import java.net.http.HttpRequest;
+    import java.net.http.HttpResponse;
+    import java.nio.charset.StandardCharsets;
+    import java.util.LinkedHashMap;
+    import java.util.Map;
+    import java.util.stream.Collectors;
 
-      <td>
-        This parameter is the unique Merchant Key provided by PayU for your merchant account. The Merchant Key acts as the unique identifier (primary key) to identify a Merchant Account in our database. 
-      </td>
+    public class SubscriptionRequest {
+        public static void main(String[] args) throws Exception {
+            Map<String, String> form = new LinkedHashMap<>();
+            form.put("key", "smsplus");
+            form.put("command", "update_SI");
+            form.put("var1", "{\"requestId\":\"req_20261202_001\",\"authPayuId\":\"403993715532527858\",\"token\":{\"type\":\"network\",\"number\":\"TKN4111111111111111\",\"expiryMonth\":\"12\",\"expiryYear\":\"2028\",\"tsp\":\"001\"}}");
+            form.put("hash", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef");
+            String body = form.entrySet().stream()
+                .map(entry -> URLEncoder.encode(entry.getKey(), StandardCharsets.UTF_8)
+                    + "=" + URLEncoder.encode(entry.getValue(), StandardCharsets.UTF_8))
+                .collect(Collectors.joining("&"));
+            HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://test.payu.in/subscription_service/v1/mandate/update-token-details"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .POST(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+            HttpResponse<String> response = HttpClient.newHttpClient()
+                .send(request, HttpResponse.BodyHandlers.ofString());
+            System.out.println(response.body());
+        }
+    }
+    ```
+    ```python
+    import requests
 
-      <td>
-        YbfVda
-      </td>
-    </tr>
+    response = requests.post("https://test.payu.in/subscription_service/v1/mandate/update-token-details", data={
+        "key": "smsplus",
+        "command": "update_SI",
+        "var1": "{\"requestId\":\"req_20261202_001\",\"authPayuId\":\"403993715532527858\",\"token\":{\"type\":\"network\",\"number\":\"TKN4111111111111111\",\"expiryMonth\":\"12\",\"expiryYear\":\"2028\",\"tsp\":\"001\"}}",
+        "hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    })
+    print(response.text)
+    ```
+    ```php
+    <?php
+    $curl = curl_init();
+    curl_setopt_array($curl, [
+        CURLOPT_URL => "https://test.payu.in/subscription_service/v1/mandate/update-token-details",
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => [
+        'key' => 'smsplus',
+        'command' => 'update_SI',
+        'var1' => '{"requestId":"req_20261202_001","authPayuId":"403993715532527858","token":{"type":"network","number":"TKN4111111111111111","expiryMonth":"12","expiryYear":"2028","tsp":"001"}}',
+        'hash' => '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+        ],
+        CURLOPT_RETURNTRANSFER => true,
+    ]);
+    echo curl_exec($curl);
+    curl_close($curl);
+    ```
+    ```javascript
+    const body = new URLSearchParams([
+        ["key", "smsplus"],
+        ["command", "update_SI"],
+        ["var1", "{\"requestId\":\"req_20261202_001\",\"authPayuId\":\"403993715532527858\",\"token\":{\"type\":\"network\",\"number\":\"TKN4111111111111111\",\"expiryMonth\":\"12\",\"expiryYear\":\"2028\",\"tsp\":\"001\"}}"],
+        ["hash", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"]
+    ]);
+    const response = await fetch("https://test.payu.in/subscription_service/v1/mandate/update-token-details", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body
+    });
+    console.log(await response.text());
+    ```
+    ```csharp
+    using var client = new HttpClient();
+    var form = new FormUrlEncodedContent(new Dictionary<string, string> {
+        { "key", "smsplus" },
+        { "command", "update_SI" },
+        { "var1", "{\"requestId\":\"req_20261202_001\",\"authPayuId\":\"403993715532527858\",\"token\":{\"type\":\"network\",\"number\":\"TKN4111111111111111\",\"expiryMonth\":\"12\",\"expiryYear\":\"2028\",\"tsp\":\"001\"}}" },
+        { "hash", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" },
+    });
+    var response = await client.PostAsync("https://test.payu.in/subscription_service/v1/mandate/update-token-details", form);
+    Console.WriteLine(await response.Content.ReadAsStringAsync());
+    ```
+    ```ruby
+    require "net/http"
+    require "uri"
 
-    <tr>
-      <td>
-        command 
-        `mandatory`
-      </td>
+    uri = URI("https://test.payu.in/subscription_service/v1/mandate/update-token-details")
+    request = Net::HTTP::Post.new(uri)
+    request.set_form_data({
+      "key" => "smsplus",
+      "command" => "update_SI",
+      "var1" => "{\"requestId\":\"req_20261202_001\",\"authPayuId\":\"403993715532527858\",\"token\":{\"type\":\"network\",\"number\":\"TKN4111111111111111\",\"expiryMonth\":\"12\",\"expiryYear\":\"2028\",\"tsp\":\"001\"}}",
+      "hash" => "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    })
+    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) { |http| http.request(request) }
+    puts response.body
+    ```
+  </Tab>
 
-      <td>
-        The value of the parameter will be passed as `update_SI`.
-      </td>
+  <Tab title="Parameters and Description">
+    <Callout icon="fad fa-table" theme="success">
+      ### **Mandatory Parameters**
 
-      <td>
-        update_SI
-      </td>
-    </tr>
+      Parameters marked with <RequiredStar /> are mandatory.
+    </Callout>
 
-    <tr>
-      <td>
-        var1 
-        `mandatory`
-      </td>
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | <RequiredStar param="key" /> | `varchar` Merchant key provided by PayU. |
+    | <RequiredStar param="command" /> | `varchar` Command name for this call. Use `update_SI`. |
+    | <RequiredStar param="hash" /> | `varchar` SHA-512 hash of the request. Calculated using: `hash = sha512(key\|command\|var1\|SALT)` |
+    | <RequiredStar param="var1" /> | `JSON` Token update payload. Parameter descriptions are explained in the [`var1` Object Parameters](https://docs.payu.in/reference/update-si-api#var1-object-parameters) section. |
 
-      <td>
-        This parameter is in a JSON format as described in the
+    ### `var1` Object
 
-        [JSON Fields in var1](https://docs.payu.in/reference/update-si-api#json-fields-in-var1)
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | <RequiredStar param="requestId" /> | `string` Unique request ID generated by the merchant. |
+    | <RequiredStar param="authPayuId" /> | `string` Registration transaction ID (`mihpayid`) of the standing instruction. |
+    | `action` | `string` Omit this field to update the token. Set `UPDATE_TOKEN_EXPIRY` to update only the expiry. Any other value is rejected. |
+    | <RequiredStar param="token" /> | `JSON` Network or issuer token. Parameter descriptions are explained in the [`token` Object Parameters](https://docs.payu.in/reference/update-si-api#token-object-parameters) section. |
 
-        section.
-      </td>
+    ### `token` Object
 
-      <td>
-        Refer to the
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | <RequiredStar param="type" /> | `string` Token type. Possible values: <ul><li><code>network</code></li><li><code>issuer</code></li></ul> |
+    | <RequiredStar param="number" /> | `string` Token number. |
+    | <RequiredStar param="expiryMonth" /> | `string` Token expiry month. `expiry_month` is accepted as an alias. |
+    | <RequiredStar param="expiryYear" /> | `string` Token expiry year. `expiry_year` is accepted as an alias. |
+    | <RequiredStar param="tsp" /> | `string` Token service provider code. Possible values: <ul><li><code>001</code> for VISA</li><li><code>002</code> for Mastercard</li><li><code>003</code> for AMEX</li></ul> |
+  </Tab>
+</Tabs>
 
-        [JSON Fields in var1](https://docs.payu.in/reference/update-si-api#json-fields-in-var1)
+***
 
-        section.
-      </td>
-    </tr>
+## Sample Response
 
-    <tr>
-      <td>
-        hash 
-        `mandatory`
-      </td>
-
-      <td>
-        The 512 SHA hash strings generated by encrypting request parameters so that any tampering can be avoided.  The format of the is similar to the following:
-        hash = sha512(key|command|var1|SALT)
-      </td>
-
-      <td>
-        `a6105d0e5c8726fd37713d02ace8f63652bfe1337f14e4a3652084ba9787e4ee601a503bcc42ba101fb1c378b910d5637e9806b92fc89322db01806 97ff906b3`
-      </td>
-    </tr>
-  </tbody>
-</Table>
-
-### **JSON Fields in var1**
-
-The sample JSON in the var1 parameter is similar to the following:
-
-```plaintext
+<Tabs>
+  <Tab title="Response Payload">
+    ```json Success Response
 {
-'authPayuId': '10731087875',
-'requestId': '23123abut12123osd14',
-'isExistingMandate':'1',
-'token':{
-'type': 'network',
-'number':'5506900490467221',
-'expiry_month':'10',
-'expiry_year':'2022',
-'tsp':'002'
+  "status": 1,
+  "authPayuId": "403993715532527858",
+  "message": "success"
 }
+
+  </Tab>
+
+  <Tab title="Parameters and Description">
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `status` | `1` when the token is updated. `0` when the update fails. A RuPay token also returns `1`. |
+    | `authPayuId` | Registration transaction ID from the request. |
+    | `message` | Result text. A successful update returns `success`. |
+  </Tab>
+</Tabs>
+
+***
+
+## Errors
+
+Below are the failure scenarios. These responses are HTTP 200 with `status` 0.
+
+<Accordion title="Invalid Data." icon="fa-bug">
+  ```json Error Response
+{
+  "status": 0,
+  "authPayuId": null,
+  "message": "Invalid Data."
 }
-```
 
-The description for the fields in the JSON are:
 
-<Table>
-  <thead>
-    <tr>
-      <th>
-        **Field**
-      </th>
+  **Reason:** This error occurs when `var1` is blank or is not valid JSON.
 
-      <th>
-        **Description**
-      </th>
-    </tr>
-  </thead>
+  **Recommended Fix:** Send `var1` as a JSON object with `requestId`, `authPayuId`, and `token`.
+</Accordion>
 
-  <tbody>
-    <tr>
-      <td>
-        authPayuId
-        `mandatory for cards` 
-      </td>
+<Accordion title="authPayuId is mandatory" icon="fa-bug">
+  ```json Error Response
+{
+  "status": 0,
+  "authPayuId": null,
+  "message": "authPayuId is mandatory"
+}
 
-      <td>
-        The value of mihpayid returned in the payment response of Registration transaction when transaction is successfully completed. As explained earlier in the document, merchant needs to map this value against consumer profile at his end so that correct authPayuid will be passed in the request.
-      </td>
-    </tr>
 
-    <tr>
-      <td>
-        requestId
-        `mandatory for cards`
-      </td>
+  **Reason:** This error occurs when `authPayuId` is missing from `var1`.
 
-      <td>
-        Unique request value generated at merchant’s end to distinguish independent request call.
-      </td>
-    </tr>
+  **Recommended Fix:** Include `authPayuId` in `var1` and retry.
+</Accordion>
 
-    <tr>
-      <td>
-        isExistingMandate
-        `mandatory for cards`
-      </td>
+<Accordion title="token is mandatory" icon="fa-bug">
+  ```json Error Response
+{
+  "status": 0,
+  "authPayuId": "403993715532527858",
+  "message": "token is mandatory"
+}
 
-      <td>
-        This field must be passed with value as **1**.
-      </td>
-    </tr>
 
-    <tr>
-      <td>
-        token
-        `mandatory for cards`
-      </td>
+  **Reason:** This error occurs when `var1.token` is missing.
 
-      <td>
-        The value for this parameter is in a JSON format and includes the following:
-        type: This must contain the token type of the token generated for the card earlier. Value should be network
+  **Recommended Fix:** Include the `token` object with type, number, expiry, and tsp.
+</Accordion>
 
-        * **number**: This is the network token returned at the time of tokenising the card post successful payment.
-        * **expiry_month**: This is the expiry month of the token. For example, 01, 02, 11, 12.
-        * **expiry_year**: This is the expiry year of the token. For example, 2022, 2023, 2028.
-          tsp: This is the type of scheme/ network and you need to pass the values according to card network:
-          * VISA: Pass 001 for this card network
-          * Mastercard: Pass 002 for this card network
-          * AMEX: Pass 003 for this card network
-          **Note:** RuPay and Diner cards are not supported.
-      </td>
-    </tr>
+<Accordion title="Mandate not found." icon="fa-bug">
+  ```json Error Response
+{
+  "status": 0,
+  "authPayuId": "403993715532527858",
+  "message": "Mandate not found."
+}
 
-    <tr>
-      <td>
-        siTokenRequestor
-        `optional`
-      </td>
 
-      <td>
-        This field can include any of the following values:
+  **Reason:** This error occurs when `authPayuId` does not match a standing instruction for this merchant.
 
-        * **1**: PayU will tokenize the card and share it in same subscription setup call with issuers for subscription setup.
-        * **2**: PayU will do the authorization on plain card. Then, the same response will be shared to merchant. Merchant will now use the update_SI API (link) to update the token.
-      </td>
-    </tr>
-  </tbody>
-</Table>
+  **Recommended Fix:** Send the `authPayuId` from the registration response for this merchant key.
+</Accordion>
 
-## Sample request
+<Accordion title="Mandate not eligible for token update." icon="fa-bug">
+  ```json Error Response
+{
+  "status": 0,
+  "authPayuId": "403993715532527858",
+  "message": "Mandate not eligible for token update."
+}
 
-```curl
-curl --location 'https://info.payu.in/merchant/postservice.php' \
---header 'Content-Type: application/x-www-form-urlencoded' \
---header 'Cookie: PHPSESSID=jp38t4gvop7ami1ksncksj398v; USERTXNINFO=68ed4df291d9b7.27710642; PHPSESSID=68edd726c95b4' \
---data-urlencode 'form=2' \
---data-urlencode 'key=BmTY3G' \
---data-urlencode 'command=update_SI' \
---data-urlencode 'var1={"authPayuId":"10731087875","requestId":"23123abut12123osd14","isExistingMandate":"1","token":{"type":"network","number":"5506900490467221","expiry_month":"10","expiry_year":"2022","tsp":"002"}}' \
---data-urlencode 'hash=67de5db43d30293e715969e6d7d849cea689b189509488c3a2b5615865f886559848bac2b1ddad5a53a5b38daaf48cd2bf9c06366c416c3da52ca47e96020cbb'
-```
 
-## Response parameters
+  **Reason:** This error occurs when the standing instruction hub type cannot be updated with this call.
 
-<Table>
-  <thead>
-    <tr>
-      <th>
-        **Parameter**
-      </th>
-
-      <th>
-        **Description**
-      </th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <tr>
-      <td>
-        status
-      </td>
-
-      <td>
-        The status defines acknowledgement from PayU. The possible values are: 
-
-        * **1**: This value indicates that migration was successful.
-        * **0**: This value indicates that migration was not successful.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        authPayuId
-      </td>
-
-      <td>
-        This is the subscription registration id that is used as reference for subscription and was returned at the time of subscription setup.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        message
-      </td>
-
-      <td>
-        The message will be listed here for successful and failure reason.
-      </td>
-    </tr>
-  </tbody>
-</Table>
-
-## Sample response
-
-### Success scenario
-
-```plaintext
-Array
-(
-    [mihpayid] => 25599222315
-    [mode] => CC
-    [status] => success
-    [unmappedstatus] => captured
-    [key] => BmTY3G
-    [txnid] => 181bfc5ac3d7ed7f79a3
-    [amount] => 1.00
-    [cardCategory] => signature_premium
-    [discount] => 0.00
-    [net_amount_debit] => 1
-    [addedon] => 2025-10-14 09:33:15
-    [productinfo] => Product Info
-    [firstname] => Payu-Admin
-    [lastname] => 
-    [address1] => 
-    [address2] => 
-    [city] => 
-    [state] => 
-    [country] => 
-    [zipcode] => 
-    [email] => test@example.com
-    [phone] => 1234567890
-    [udf1] => 
-    [udf2] => 
-    [udf3] => 
-    [udf4] => 
-    [udf5] => 
-    [udf6] => 
-    [udf7] => 
-    [udf8] => 
-    [udf9] => 
-    [udf10] => 
-    [hash] => 0c70aea98b41c79bace6a959c8ad674915a98fbb457c0d13ce42a5636ebb5db861e3244761257261dcb4fd336653342a18592993e53f67a00b9509b1c37940ab
-    [field1] => 7604146351426907605915
-    [field2] => 180034
-    [field3] => 1.00
-    [field4] => 
-    [field5] => 00
-    [field6] => 05
-    [field7] => AUTHPOSITIVE
-    [field8] => AUTHORIZED
-    [field9] => Transaction is Successful
-    [payment_source] => sist
-    [meCode] => {"MID":"hdfc_89051842","TKey":"0wMbyodmbgzwIOejqyUOpAkCJdBC01zQGwHS+Pm1rGGxBki5xPR60G948KUmnPR5l7xDpxYOWIOLfE1q0z5ezIA7dG/yVAkp4nZmbddhWyNpdLusIKmiJzXH6ASAMJKZJ0dH3NyQypy9w51PfUKAz80I4y4Udq8zCKB+yiDP3JqkOfz366Y5SjKI/BWNMXCMXOXIvzVNSinDVi4bVW+WtimdJ1BS9WACx8zkYjPjTkuGB6TMYeJGYt0JJ6oSQce4xk4yW3al+fFABVC26S+2wNuHYMMFvhd09AK4nUvFMh9SHjhWWw6T81miW2kqxi0o+rdvCCYEO3Aa3R5kH8kmIw=="}
-    [PG_TYPE] => CC-PG
-    [bank_ref_num] => 7604146351426907605915
-    [bankcode] => CC
-    [error] => E000
-    [error_Message] => No Error
-    [cardToken] => 69e986cc8579946a92262
-    [card_token] => 69e986cc8579946a92262
-    [cardnum] => XXXXXXXXXXXX4879
-)
-```
-
-### Failure scenarios
-
-* Failed to update network token
-
-Failed to update network token
-
-```plaintext
-{ 
-"status": 0, 
-"authPayuId": "490490459", 
-"message": "Failed to update network token" 
-} 
-```
-
-* Mandate is not active
-
-Mandate is not active
-
-```plaintext
-{ 
-"status": 1, 
-"authPayuId": "490490459", 
-"message": "Mandate is not active" 
-} 
-```
+  **Recommended Fix:** Confirm the mandate is an eligible card standing instruction before calling this endpoint.
+</Accordion>
