@@ -1,5 +1,5 @@
 ---
-title: QR and Omnichannel [New]
+title: QR and Omnichannel
 excerpt: >-
   Initiate an omnichannel payment, verify it, create a dynamic Bharat QR, or
   create and receive a static QR.
