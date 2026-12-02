@@ -4,7 +4,7 @@ excerpt: >-
   Answers to common questions about PayU Payment Buttons — creation, embed,
   amount types, redirect pages, payments, and managing your buttons.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: Payment Button FAQs | PayU Developer Docs
   description: >-
@@ -31,18 +31,16 @@ next:
     - slug: manage-payment-buttons
       title: Manage Payment Buttons
       type: basic
-    - slug: payment-links-errors-and-troubleshooting
+    - slug: payment-button-errors-troubleshooting
       title: Errors and Troubleshooting
       type: basic
 ---
-{/* NEW CONTENT */}
-
 ## General
 
 1. #### What is a Payment Button and how does it work?
 
 <Accordion title="Answer" icon="fab fa-adn">
-  A PayU <Anchor target="_blank" href="https://docs.payu.in/docs/payment-button">Payment Button</Anchor> is a **Buy Now**, **Pay Now**, **Book Now**, or **Donate Now** button you add to your website or blog. You create and configure it in the PayU Dashboard. We give you a short piece of code to paste on your page. When a visitor clicks the button, PayU's payment page opens and they can complete their payment. Once done, they are sent back to your website. No developer or server setup is required. Refer to <Anchor target="_blank" href="https://docs.payu.in/docs/add-payment-button">Add a Payment Button</Anchor> for steps top add a payment button
+  A PayU <Anchor target="_blank" href="https://docs.payu.in/docs/payment-button">Payment Button</Anchor> is a **Buy Now**, **Pay Now**, **Book Now**, or **Donate Now** button you add to your website or blog. You create and configure it in the PayU Dashboard. We give you a short piece of code to paste on your page. When a visitor clicks the button, PayU's payment page opens and they can complete their payment. Once done, they are sent back to your website. No developer or server setup is required. Refer to <Anchor target="_blank" href="https://docs.payu.in/docs/add-payment-button">Add a Payment Button</Anchor> for steps to add a payment button.
 </Accordion>
 
 ***
@@ -86,10 +84,10 @@ next:
 
 ***
 
-5. #### Can I turn off a Payment Button and re-enable it later? <Badge type="success">New</Badge>
+5. #### Can I turn off a Payment Button and re-enable it later?
 
 <Accordion title="Answer" icon="fab fa-adn">
-  You cannot turn-off a payment button. However, you can [delete](https://docs.payu.in/docs/manage-payment-buttons#delete-a-payment-button) it to stop accepting payments permanently.
+  You cannot turn off a payment button. However, you can [delete](https://docs.payu.in/docs/manage-payment-buttons#delete-a-payment-button) it to stop accepting payments permanently.
 
   If you have already deleted a button and need to accept payments again for the same purpose, create a new button with the same settings and add it to your website.
 </Accordion>
@@ -129,7 +127,7 @@ next:
 
 ***
 
-3. #### Should I enter the amount in rupees or paise? <Badge type="success">New</Badge>
+3. #### Should I enter the amount in rupees or paise?
 
 <Accordion title="Answer" icon="fab fa-adn">
   When creating a Payment Button from the **PayU Dashboard**, enter the amount in **rupees (INR)**. For example, enter `500` for ₹500.
@@ -152,7 +150,7 @@ next:
 5. #### Can I edit a Payment Button after creating it?
 
 <Accordion title="Answer" icon="fab fa-adn">
-  Yes. You can <Anchor target="_blank" href="https://docs.payu.in/docs/manage-payment-buttons#edit-payment-button-details">edit a Payment Button</Anchor> settings cannot be changed after it is created. Afer you save the new btton configuration, a new code will be generated. You should copy and paste the new code in your website.
+  Yes. You can edit a Payment Button after creating it. After you save the new configuration, a new code is generated, copy and paste the new code onto your website.
 </Accordion>
 
 ***
@@ -165,7 +163,7 @@ next:
 
 ***
 
-7. #### Can I add the custom redirect URL where customers are sent after they payment? <Badge type="success">New</Badge>
+7. #### Can I add the custom redirect URL where customers are sent after their payment?
 
 <Accordion title="Answer" icon="fab fa-adn">
   Yes. Under **Advanced Options** when creating the button, you can enter:
@@ -214,7 +212,7 @@ next:
 
 ***
 
-4. #### My success page shows an error after a customer pays. Why? <Badge type="success">New</Badge>
+4. #### My success page shows an error after a customer pays. Why?
 
 <Accordion title="Answer" icon="fab fa-adn">
   This is almost always a **POST vs GET** issue. PayU sends the customer to your success page using a **POST request**, not a GET request. The payment details (transaction ID, amount, status) are sent as POST parameters in the request body.<br />
@@ -231,7 +229,7 @@ next:
 
 ***
 
-5. #### The payment page opens on its own without my customer clicking the button. Why? <Badge type="success">New</Badge>
+5. #### The payment page opens on its own without my customer clicking the button. Why?
 
 <Accordion title="Answer" icon="fab fa-adn">
   This can happen for one of these reasons:
@@ -265,7 +263,7 @@ next:
 
 ***
 
-3. #### Can I use Payment Buttons for subscription or recurring payments? <Badge type="success">New</Badge>
+3. #### Can I use Payment Buttons for subscription or recurring payments?
 
 <Accordion title="Answer" icon="fab fa-adn">
   No. Payment Buttons are for one-time payments only. Each time a customer clicks the button, it is a separate, individual payment.<br />
@@ -294,3 +292,17 @@ next:
 
   You can view the settlement status, track each UTR, and download reports from the **Settlements** section of your PayU Dashboard.
 </Accordion>
+
+***
+
+## Next Steps
+
+<Cards>
+  <Card title="Troubleshooting" href="https://docs.payu.in/docs/payment-button-errors-troubleshooting" icon="far fa-wrench" target="_blank">
+    Fix common issues — button not showing, payment page not opening, or redirect not working.
+  </Card>
+
+  <Card title="Manage Payment Buttons" href="https://docs.payu.in/docs/manage-payment-buttons" icon="far fa-list-check" target="_blank">
+    Edit details, view transactions, and download records from the Dashboard.
+  </Card>
+</Cards>

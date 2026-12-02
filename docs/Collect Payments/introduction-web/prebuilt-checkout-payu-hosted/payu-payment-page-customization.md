@@ -10,6 +10,18 @@ metadata:
 next:
   description: ''
 ---
+---
+title: Customize PayU Payment Page
+excerpt: ''
+deprecated: false
+hidden: false
+metadata:
+  title: Customize PayU Payment Page or Checkout Page
+  description: ''
+  robots: index
+next:
+  description: ''
+---
 After you complete PayU Hosted Checkout integration, you will be able to see the PayU Payment page similar to the following screenshot when calling the **Collect Payment** API:
 
 
@@ -19,8 +31,8 @@ After you complete PayU Hosted Checkout integration, you will be able to see the
 You can customize the following in the Checkout page:
 
 * [Enforce Pay Method or Remove Category](#enforce-pay-method-or-remove-category)
-* [Change the Language](#changing-the-language)
-* [Configure Payment Method and Checkout Settings](#configure-checkout-payment-methods-and-settings)
+* [Change the Language](#change-the-language)
+* [Configure Payment Method and Checkout Settings](#configure-payment-method-and-checkout-settings)
 
 ## Enforce Pay Method or Remove Category
 
@@ -3989,7 +4001,7 @@ print $response->content;
 
 **Hide BNPL (**`BNPL`**)**
 
-````curl
+```curl
 curl -X POST "https://test.payu.in/_payment" \
       -H "accept: application/json" \
       -H "Content-Type: application/x-www-form-urlencoded" \
@@ -5256,7 +5268,7 @@ The PayU payment page is displayed with the display language as "Hindi" similar 
 
 ![](https://files.readme.io/3aae0ef-hindipage.png)
 
-## Configure Checkout Payment Methods and Settings
+## Configure Payment Method and Checkout Settings
 
 By default, the following payment methods are enabled for merchants on PayU Payment page (with PayU Hosted Checkout integration):
 
@@ -5344,8 +5356,7 @@ You are redirected to the PayPal page similar to the following screenshot.
 **Note**:  Contact your PayU Key Account Manager to remove a payment mode from the Checkout page.
 </Callout>
 </Accordion>
-
-## Configure Checkout Settings
+<Accordion title="Configure Checkout Settings" icon="fa-table">
 
 The **Checkout Customisation** page on PayU Dashboard lets you tailor your checkout page to match your brand identity and prioritise the payment methods that are most relevant to your customers.
 
@@ -5495,4 +5506,4 @@ The  **Features for Website platform** tab is displayed.<br />
 > **Note:** To switch back to a custom order, turn off the **PayU Recommended Order** toggle, and then follow the steps in [Set a Custom Payment Method Order](#set-a-custom-payment-method-order).
 </Accordion>
 </Accordion>
-````
+</Accordion>

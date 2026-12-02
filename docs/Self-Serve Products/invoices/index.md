@@ -4,7 +4,7 @@ excerpt: >-
   Create GST-compliant invoices, send them to customers, and collect payment
   through PayU — all from the Dashboard. No developer needed.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: PayU Invoices — Overview | Developer Docs
   description: >-
@@ -24,14 +24,14 @@ next:
 ---
 <Banner
   isInline={true}
-  message="Integration effort: No code or website developer required"
+  message="Integration effort: No developer required"
   color="#15C614"
   textColor="#ffffff"
   fontSize="14px"
   fontWeight="bold"
 />
 
-## How Does Invoices Simplify My Business?
+## How Do Invoices Simplify My Business?
 
 <Accordion title="Professional GST-compliant invoices in minutes">
   Create an itemised invoice with your business name, customer details, line items, and applicable GST from the Dashboard. PayU calculates CGST, SGST, IGST, and cess automatically based on the GST rate and state you set. No accounting software or spreadsheet needed.
@@ -80,7 +80,7 @@ next:
     z-index: 1;
   }
   </style>
-  <button onclick="window.open('https://docs.payu.in/docs/create-an-invoice-1', '_blank')"
+  <button onclick="window.open('https://docs.payu.in/docs/create-an-invoice', '_blank')"
           class="inv-btn"
           data-tooltip="Click to see steps to create your first invoice.">
     Create your first invoice →
@@ -91,23 +91,24 @@ next:
 
 ## Is Invoicing Right for Me?
 
-| I want to…                                                           |                                            Works?                                            |
-| -------------------------------------------------------------------- | :------------------------------------------------------------------------------------------: |
-| Send a formal itemized invoice to a client or customer               |                                               ✅                                              |
-| Include GST automatically with the correct CGST, SGST, or IGST split |                                               ✅                                              |
-| Set a due date and let customers pay directly from the invoice       |                                               ✅                                              |
-| Collect a partial payment and let the customer pay the balance later |                                               ✅                                              |
-| Track which invoices are paid, pending, or overdue                   |                                               ✅                                              |
-| Send a simple payment request without line items                     |           ⚠️ Use [Payment Links](https://docs.payu.in/docs/payment-links-overview)           |
-| Add a pay button to my website                                       |          ⚠️ Use [Payment Buttons](https://docs.payu.in/docs/payment-button-overview)         |
-| Collect payments from many customers at once                         |         ⚠️ Use [Bulk Payment Links](https://docs.payu.in/docs/payment-links-overview)        |
-| Set up recurring auto-debit or subscriptions                         |           ⚠️ Use [Recurring Payments](https://docs.payu.in/docs/recurring-payments)          |
-| Full custom checkout experience                                      | ⚠️ Use [Merchant Hosted Checkout](https://docs.payu.in/docs/custom-checkout-merchant-hosted) |
+| I want to…                                                           |                                                                  Works?                                                                 |
+| -------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------: |
+| Send a formal itemized invoice to a client or customer               |                                                                    ✅                                                                    |
+| Include GST automatically with the correct CGST, SGST, or IGST split |                                                                    ✅                                                                    |
+| Set a due date and let customers pay directly from the invoice       |                                                                    ✅                                                                    |
+| Collect a partial payment and let the customer pay the balance later |                                                                    ✅                                                                    |
+| Track which invoices are paid, pending, or overdue                   |                                                                    ✅                                                                    |
+| Send a simple payment request without line items                     |                   ⚠️ Use <Anchor target="_blank" href="https://docs.payu.in/docs/payment-links">Payment Links</Anchor>                  |
+| Add a pay button to my website                                       |                 ⚠️ Use <Anchor target="_blank" href="https://docs.payu.in/docs/payment-button">Payment Buttons</Anchor>                 |
+| Set up recurring auto-debit or subscriptions                         | ⚠️ Use <Anchor target="_blank" href="https://docs.payu.in/docs/introduction-recurring-payments-integration">Recurring Payments</Anchor> |
+| Full custom checkout experience                                      |    ⚠️ Use <Anchor target="_blank" href="https://docs.payu.in/docs/custom-checkout-merchant-hosted">Merchant Hosted Checkout</Anchor>    |
 
 <Callout icon="far fa-face-thinking" theme="warn">
   ### **Not Sure Which PayU Solution Is Right For You?**
 
   Tell us what you want to achieve and how you plan to accept payments. We will recommend the best PayU solution for your needs.
+
+  <br />
 
   <Anchor target="_blank" href="https://docs.payu.in/docs/start-here#find-the-right-product-for-you">Find the Right Product for You</Anchor> →
 </Callout>
@@ -126,7 +127,7 @@ next:
   </Card>
 
   <Card title="SMEs and Traders" icon="fa-boxes-stacked">
-    Raise invoices for goods with HSN codes assigned per line item. PayU automatically splits the tax into CGST and SGST for intra-state sales, or IGST for inter-state — based on the states your and your customer's GSTINs are registered in. Every invoice is GST-compliant and downloadable the moment it is created.
+    Raise invoices for goods with HSN codes assigned per line item. PayU automatically splits the tax into CGST and SGST for intra-state sales, or IGST for inter-state — based on the GST registration states of your business and your customer. Every invoice is GST-compliant and downloadable the moment it is created.
   </Card>
 
   <Card title="Training Institutes" icon="fa-graduation-cap">
@@ -140,29 +141,17 @@ next:
 
 ***
 
-## What All I Need to Get Started?
+## What Do I Need to Get Started?
 
-You don't need a developer or any coding experience to get started.<br />
+You don't need a developer or any coding experience to get started.
 
-You'll need:<br />
+<br />
 
-<Columns layout="fixed">
-  <Column>
-    **A PayU merchant account:** <Anchor target="_blank" href="https://onboarding.payu.in/app/account/signup">Sign up here</Anchor> if you do not have one.
-  </Column>
-</Columns>
+You'll need:
 
-<Columns layout="fixed">
-  <Column>
-    **Your customer's contact details:** Name and email address or mobile number to send the invoice to.
-  </Column>
-</Columns>
-
-<Columns layout="fixed">
-  <Column>
-    **Your item or service details:** Name, rate, and any applicable tax details (GST rate, HSN/SAC code).
-  </Column>
-</Columns>
+- **A PayU merchant account:** <Anchor target="_blank" href="https://onboarding.payu.in/app/account/signup">Sign up here</Anchor> if you do not have one.
+- **Your customer's contact details:** Name and email address or mobile number to send the invoice to.
+- **Your item or service details:** Name, rate, and any applicable tax details (GST rate, HSN/SAC code)
 
 ***
 
@@ -180,7 +169,7 @@ Here is how it works:
 
 <Columns layout="fixed">
   <Column>
-    **Need detailed steps?** See [Create an Invoice →](doc:create-an-invoice)
+    **Need detailed steps?** See <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">Create an Invoice →</Anchor>
   </Column>
 </Columns>
 
@@ -235,48 +224,29 @@ When your customer receives the invoice:
 
 Once invoices are sent:
 
-<Columns layout="fixed">
-  <Column>
-    **Track all invoices such as Paid**, **Sent**, **Overdue**, or **Draft in one place** from **Payment Tools → Invoices** in your Dashboard.
-  </Column>
-</Columns>
-
-<Columns layout="fixed">
-  <Column>
-    **Search and filter** by invoice number, title, status, or date range to find any invoice quickly.
-  </Column>
-</Columns>
-
-<Columns layout="fixed">
-  <Column>
-    **Download records**. Export invoice data or transaction data in CSV or Excel format for your accounts.
-  </Column>
-</Columns>
-
-<Columns layout="fixed">
-  <Column>
-    **Cancel an invoice** at any time if it was sent by mistake or is no longer needed.
-  </Column>
-</Columns>
+- **Track all invoices such as Paid**, **Sent**, **Overdue**, or **Draft in one place** from **Payment Tools → Invoices** in your Dashboard.
+- **Search and filter** by invoice number, title, status, or date range to find any invoice quickly.
+- **Download records**. Export invoice data or transaction data in CSV or Excel format for your accounts.
+- **Cancel an invoice** at any time if it was sent by mistake or is no longer needed.
 
 ***
 
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="doc:create-an-invoice" icon="far fa-file-invoice">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice" icon="far fa-file-invoice" target="_blank">
     Step-by-step guide to creating and sending your first invoice.
   </Card>
 
-  <Card title="Manage Invoice Items" href="doc:manage-invoice-items" icon="fa-box-open">
+  <Card title="Manage Invoice Items" href="https://docs.payu.in/docs/manage-invoices-items" icon="fa-box-open" target="_blank">
     Build your product and service catalog with rates and GST details.
   </Card>
 
-  <Card title="Manage Invoices" href="doc:manage-invoices" icon="fa-list-check">
+  <Card title="Manage Invoices" href="https://docs.payu.in/docs/manage-invoices" icon="fa-list-check" target="_blank">
     View, filter, track, and download your invoice records.
   </Card>
 
-  <Card title="Invoice FAQs" href="doc:invoice-faqs" icon="fa-circle-question">
+  <Card title="Invoice FAQs" href="https://docs.payu.in/docs/invoice-faqs" icon="fa-circle-question" target="_blank">
     Common questions about PayU Invoices.
   </Card>
 </Cards>

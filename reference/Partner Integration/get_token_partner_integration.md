@@ -65,13 +65,13 @@ The **GetToken** API obtains an OAuth bearer token for Partner Onboarding APIs. 
 ## Response Parameters
 
 <Accordion title="Response parameters" icon="fa-table">
-  | Parameter    | Description                                              | Example               |
-  | :----------- | :------------------------------------------------------- | :-------------------- |
-  | access_token | `string` — Bearer token for subsequent Partner API calls | `7b5843b39e5532bc...` |
-  | token_type   | `string` — Always `Bearer`                               | `Bearer`              |
-  | expires_in   | `integer` — Token validity in seconds                    | `7199`                |
-  | scope        | `string` — Granted OAuth scopes                          | `refer_merchant`      |
-  | created_at   | `integer` — Unix timestamp when the token was issued     | `1723498499`          |
+  | Parameter    | Description                                              | Example                                                      |
+  | :----------- | :------------------------------------------------------- | :----------------------------------------------------------- |
+  | access_token | `string` — Bearer token for subsequent Partner API calls | `7b5843b39e5532bc...`                                        |
+  | token_type   | `string` — Always `Bearer`                               | `Bearer`                                                     |
+  | expires_in   | `integer` — Token validity in seconds                    | `7199`                                                       |
+  | scope        | `string` — Granted OAuth scopes                          | Onboarding - `refer_merchant, `Payments - `partner_payments` |
+  | created_at   | `integer` — Unix timestamp when the token was issued     | `1723498499`                                                 |
 </Accordion>
 
 ## Additional Request Parameters Info

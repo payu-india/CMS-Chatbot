@@ -1,5 +1,5 @@
 ---
-title: UPI Reserve Pay APIs - TPV
+title: UPI Reserve Pay APIs
 deprecated: false
 hidden: false
 metadata:

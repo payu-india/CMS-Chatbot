@@ -1,10 +1,10 @@
 ---
-title: How Payment Button Works
+title: How Payment Buttons Work
 excerpt: >-
-  Understand the complete end-to-end lifecycle of a PayU Payment Button — from  
-  creating your account to receiving funds in your bank account.
+  Understand the end-to-end lifecycle of a PayU Payment Button — from creating
+  your account to receiving funds in your bank account.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: How Payment Buttons Works | PayU Developer Docs
   description: >-
@@ -41,10 +41,6 @@ next:
       title: FAQs (Frequently Asked Questions)
       type: basic
 ---
-Understand the complete end-to-end flow of how PayU Payment Buttons works — from creating your account to receiving funds in your bank account.
-
-***
-
 ## Workflow
 
 The steps below give a detailed view of the lifecycle of a PayU Payment Button.
@@ -104,8 +100,21 @@ The steps below give a detailed view of the lifecycle of a PayU Payment Button.
 
     If a customer requests a refund or raises a dispute with their bank, PayU has a process for each.
 
-    - [Refunds](doc:introduction-refunds)
-    - [Settlements](doc:split-settlments)
-    - [Disputes and Chargebacks](doc:chargeback)
+    - <Anchor target="_blank" href="https://docs.payu.in/docs/introduction-refunds">Refunds</Anchor>
+    - <Anchor target="_blank" href="https://docs.payu.in/docs/chargeback">Disputes and Chargebacks</Anchor>
   </Callout>
 </Accordion>
+
+***
+
+## Next Steps
+
+<Cards>
+  <Card title="Add a Payment Button" href="https://docs.payu.in/docs/add-payment-button" icon="far fa-plus" target="_blank">
+    Create your first button and get the embed code from the Dashboard in minutes.
+  </Card>
+
+  <Card title="Manage Payment Buttons" href="https://docs.payu.in/docs/manage-payment-buttons" icon="far fa-list-check" target="_blank">
+    View payments, edit details, and download records from the Dashboard.
+  </Card>
+</Cards>

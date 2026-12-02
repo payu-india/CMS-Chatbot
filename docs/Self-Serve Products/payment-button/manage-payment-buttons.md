@@ -1,15 +1,16 @@
 ---
 title: Manage Payment Buttons
 excerpt: >-
-  View, filter, turn off, and download records for your Payment Buttons — all
-  from the PayU Dashboard.
+  View payment history, edit details, delete buttons, filter by date or type,
+  and download records from the PayU Dashboard.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: Manage PayU Payment Buttons — Dashboard Guide | Developer
   description: >-
-    View payments, filter, export records, and manage your PayU Payment Buttons
-    from the Dashboard. No code needed.
+    Manage your PayU Payment Buttons from the Dashboard. View transactions, edit
+    button details, delete buttons, filter by date or type, and download CSV or
+    XLSX reports.
   keywords:
     - manage payment buttons payu
     - view payment button transactions
@@ -21,11 +22,20 @@ metadata:
   robots: index
 next:
   description: Explore related information and resources.
+  pages:
+    - slug: add-payment-button
+      title: Add a Payment Button
+      type: basic
+    - slug: payment-button-errors-troubleshooting
+      title: Errors and Troubleshooting
+      type: basic
+    - slug: payment-button-faqs
+      title: FAQs (Frequently Asked Questions)
+      type: basic
+    - slug: payment-button-workflow
+      title: How Payment Button Works
+      type: basic
 ---
-{/* NEW CONTENT */}
-
-{/* EXISTING CONTENT: adapted from payment-buttons-dashboard.md */}
-
 <Banner
   isInline={true}
   message="Integration effort: No code or website developer required"
@@ -35,14 +45,13 @@ next:
   fontWeight="bold"
 />
 
-You can manage your payment buttons from the PayU Dashboard after they are created and live on your website.
+You can manage your <Anchor target="_blank" href="https://docs.payu.in/docs/payment-button">payment buttons</Anchor> from the PayU Dashboard after they are created and live on your website.
 
 ***
 
 ## How Do I Access My Payment Buttons?
 
-To open payment buttons: log in to [PayU Dashboard](https://onboarding.payu.in/) and click **Payment Buttons** under **Payment Tools**.
-
+To open payment buttons: log in to <Anchor target="_blank" href="https://onboarding.payu.in/">PayU Dashboard</Anchor> and click **Payment Buttons** under **Payment Tools**.
 
 <Image src="https://files.readme.io/ac2a025ae66a2cd9b63d9fa8f3a9ac924b697623f07dc73137cd1b69d8215ce0-Screenshot_2026-09-30_at_10.33.20_AM.png" align="center" caption="Access Payment Buttons" border={true} />
 
@@ -51,7 +60,7 @@ To open payment buttons: log in to [PayU Dashboard](https://onboarding.payu.in/)
 
 ## What Can I Do With a Payment Button After It Is Created?
 
-You can perform the following actions after a button is created:<br />
+You can perform the following actions after a button is created:
 
 - View Payment Button Details
 - Edit Payment Button Details
@@ -64,7 +73,6 @@ You can perform the following actions after a button is created:<br />
 
   1. Log in to the <Anchor target="_blank" href="https://onboarding.payu.in/">PayU Dashboard</Anchor> and click **Payment Buttons** under **Payment Tools**.
 
-
      <Image src="https://files.readme.io/b11382e235cabbde457cdb61efa569f6680bb561c03b067c79c540f425e7a4f4-image.png" align="center" caption="Access Payment Buttons" border={true} />
 
 
@@ -75,7 +83,7 @@ You can perform the following actions after a button is created:<br />
   - **Button Text**
   - **Item Name**
   - **Amount**
-  - **Actions:&#x20;**&#x43;ontains buttons to perform varios actions.
+  - **Actions:&#x20;**&#x43;ontains buttons to perform various actions.
 
   2. Click the button you want to view.
 
@@ -91,7 +99,6 @@ You can perform the following actions after a button is created:<br />
     - **Button Text:&#x20;**&#x54;he button text you have selected while creating the payment button.
 
     - **Action Buttons:&#x20;**&#x41;ction buttons to edit, duplicate and view the code of the payment button.
-
 
       <Image src="https://files.readme.io/c5ce7b7324ea3e725ccaefce214c591f5d59fcddbc1b3b6fd787e94a9249cfe8-Screenshot_2026-09-30_at_11.35.04_AM.png" align="center" caption="Payment Button Details" border={true} />
 
@@ -116,9 +123,7 @@ You can perform the following actions after a button is created:<br />
         - **Required Fields**
         - **Success URL**
         - **Cancel URL**
-        - **Success URL**
         - **Failure URL**
-
 
         <Image src="https://files.readme.io/f2c11d29400ec27b30076b9ad8064147caf5cabaaf8bdff9416e5b31fe9a8864-Screenshot_2026-09-30_at_12.01.10_PM.png" align="center" caption="Button and Customer Details" border={true} />
 
@@ -134,7 +139,6 @@ You can perform the following actions after a button is created:<br />
         - **PayU ID (Transaction ID):&#x20;**&#x54;he unique transaction ID of the payment.
         - **Settled Amount:&#x20;**&#x54;he amount settled.
         - **Customer Email**
-
 
         <Image src="https://files.readme.io/6b67d8ec0b69a96ee3c14a0ecd67bd57a9cf028a828dca1ac4f1d0d841238cc2-Screenshot_2026-09-30_at_12.23.37_PM.png" align="center" caption="Transaction Details" border={true} />
 
@@ -259,7 +263,6 @@ You can filter the payment buttons list using the following options:
 
   1. Log in to the <Anchor target="_blank" href="https://onboarding.payu.in/">PayU Dashboard</Anchor> and click **Payment Buttons** under **Payment Tools**.
 
-
      <Image src="https://files.readme.io/2b1a7e6bd269426003ad449cd615f00366105e1cb897607ecc9e60de9c7ab735-image.png" align="center" caption="Access Payment Button" border={true} />
 
 
@@ -272,8 +275,7 @@ You can filter the payment buttons list using the following options:
   | **Txns - csv**  | Transaction-level detail per button in the CSV format  |
   | **Txns - xlsx** | Transaction-level detail per button in the XLSX format |
 
-
-  <Image src="https://files.readme.io/400c188d7def54848393bc47a2eacd74bdd999efe241727fb3a27e9433fe58e7-Screenshot_2026-09-30_at_2.18.32_PM.png" align="center" caption="Downlaod reports" border={true} />
+  <Image src="https://files.readme.io/400c188d7def54848393bc47a2eacd74bdd999efe241727fb3a27e9433fe58e7-Screenshot_2026-09-30_at_2.18.32_PM.png" align="center" caption="Download reports" border={true} />
 
 
   3. Click **Downloaded Reports** on the **Generating Report&#x20;**&#x70;op-up when your report is ready.
@@ -284,19 +286,11 @@ You can filter the payment buttons list using the following options:
 ## Next Steps
 
 <Cards>
-  <Card title="Add a Payment Button" href="doc:add-a-payment-button" icon="far fa-plus">
-    Create a new payment button and add it to your website.
-  </Card>
-
-  <Card title="Customize Your Button" href="doc:customize-payment-button" icon="fa-sliders">
-    Set the button text, colour, amount, and redirect pages before you create it.
-  </Card>
-
-  <Card title="Payment Button Errors and Troubleshooting" href="doc:payment-button-troubleshooting" icon="fa-wrench">
+  <Card title="Payment Button Errors and Troubleshooting" href="https://docs.payu.in/docs/payment-button-errors-troubleshooting" icon="fa-wrench" target="_blank">
     Fix issues with buttons not showing, payments not going through, or records not appearing.
   </Card>
 
-  <Card title="Payment Button FAQs" href="doc:payment-button-faqs" icon="fa-circle-question">
+  <Card title="Payment Button FAQs" href="https://docs.payu.in/docs/payment-button-faqs" icon="fa-circle-question" target="_blank">
     Common questions about Payment Buttons.
   </Card>
 </Cards>

@@ -1,16 +1,17 @@
 ---
 title: Manage Customers
 excerpt: >-
-  Build and manage your customer directory in PayU — add customers with their
-  contact details and billing address so you can quickly bill them on any
-  invoice.
+  Build and manage your PayU invoice customer directory. Add customers with
+  contact details, GSTIN, and billing address once and select them instantly
+  when creating any invoice.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: Manage Customers — PayU Invoice Customer Directory | Developer Docs
   description: >-
-    Add, edit, and manage customers in PayU's Invoice section. Store customer
-    name, email, GSTIN, billing and shipping address for fast invoice creation.
+    Build and manage your PayU invoice customer directory. Add customers with
+    contact details, GSTIN, and billing address once and select them instantly
+    when creating any invoice.
   keywords:
     - payu invoice customers
     - add customer payu invoice
@@ -35,8 +36,32 @@ next:
     - slug: manage-invoices-items
       title: Manage Invoice Items
       type: basic
+    - slug: invoices-errors-troubleshooting
+      title: Errors and Troubleshooting
+      type: basic
+    - slug: invoice-faqs
+      title: FAQs (Frequently Asked Questions)
+      type: basic
+    - slug: invoices-workflow
+      title: How Invoices Works
+      type: basic
 ---
-Your customer directory is a reusable list of the people and businesses you bill an <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">invoice</Anchor>. Add customers here once — with their contact details, GSTIN, and billing address — and you can quickly select them from the **Billed To** field when creating any invoice.
+<Banner
+  isInline={true}
+  message="Integration effort: No developer required"
+  color="#15C614"
+  textColor="#ffffff"
+  fontSize="14px"
+  fontWeight="bold"
+/>
+
+Your customer directory is a reusable list of the people and businesses you <Anchor target="_blank" href="https://docs.payu.in/docs/invoices">invoice</Anchor>. Add a customer once with their contact details, GSTIN, and billing address and select them from the Billed To field when creating any invoice.
+
+<Callout icon="📘" theme="info">
+  ### **New to Invoices?**
+
+  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">Create an Invoice</Anchor>
+</Callout>
 
 ***
 
@@ -62,7 +87,7 @@ Use the **Search** field at the top to find a specific customer by name or email
 
 ## What Can I Do With Customers?
 
-You can perfrom the following actions:
+You can perform the following actions:
 
 - Create a new customer
 - Edit customer details
@@ -77,6 +102,7 @@ You can perfrom the following actions:
 
      <Image src="https://files.readme.io/8da3a92473104698182d0649b84a9b2eb8cb2e0c4e55923ad88015efdcb6344b-image.png" align="center" caption="Access customers under invoices" border={true} />
 
+
   2. Click **New Customer** at the top-right corner.
 
   The **Add Customer** panel opens.
@@ -89,7 +115,6 @@ You can perfrom the following actions:
   | **Email**          | Their email address used to send invoices                                     |
   | **Contact Number** | Their mobile number used to send invoices via SMS                             |
   | **GSTIN**          | Their GST Identification Number (optional, but required for B2B GST invoices) |
-
 
   <Image src="https://files.readme.io/dee5d8ae60ef68986e18cdb8bad2a0677449be5b45431202a1a05ab12720f73a-Screenshot_2025-06-02_at_7.56.19_PM.png" align="center" caption="Add basic details" border={true} />
 
@@ -120,12 +145,12 @@ You can perfrom the following actions:
 
   8. Click **Save**.
 
-  The customer is now available in the **Billed To** drop-down when <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">creating any invoice</Anchor>.
+  The customer is now available in the **Billed To** drop-down when <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">creating any invoice</Anchor>.
 </Accordion>
 
 ***
 
-### Edit customer Details
+### Edit Customer Details
 
 <Accordion title="Steps to Edit Customer Details" icon="far fa-pen-to-square">
   To update a customer's details:
@@ -134,11 +159,14 @@ You can perfrom the following actions:
 
      <Image src="https://files.readme.io/e526f369ab650ab8b72d495d8d89cef913c2b4fafef8f4932a72dbe21bdf66a1-image.png" align="center" caption="Access customers under invoices" border={true} />
 
+
   2. Find the customer you want to update and click the edit icon in the **Actions** column.
 
-     <Image src="https://files.readme.io/09d8187cef231b1f42e328991009655774d8da803c93d51e9155449cf11f27b9-Screenshot_2026-10-05_at_3.35.38_PM.png" align="center" caption="Edit customer detials" border={true} />
+     <Image src="https://files.readme.io/09d8187cef231b1f42e328991009655774d8da803c93d51e9155449cf11f27b9-Screenshot_2026-10-05_at_3.35.38_PM.png" align="center" caption="Edit customer details" border={true} />
+
 
   3. Update the relevant fields such as basic details, billing address, or shipping address.
+
   4. Click **Save** to apply the changes.
 
   <Callout icon="📘" theme="info">
@@ -152,16 +180,18 @@ You can perfrom the following actions:
 
 ### Delete a Customer
 
-<Accordion title="Delete a Customer" icon="far fa-trash">
+<Accordion title="Steps to Delete a Customer" icon="far fa-trash">
   To remove a customer from your directory:
 
   1. Log in to the <Anchor target="_blank" href="https://onboarding.payu.in/">PayU Dashboard</Anchor> and go to **Payment Tools → Invoices → Customers**.
 
      <Image src="https://files.readme.io/0c40e803847d5cf9d0937144dfdf8727e0695a53c800e03c280d41fce8cf6862-image.png" align="center" caption="Access customers under invoices" border={true} />
 
-  2. Find the customer you want to delete and click the delete icone in the **Actions** column.
+
+  2. Find the customer you want to delete and click the delete icon in the **Actions** column.
 
      <Image src="https://files.readme.io/f70422fc4c23431c15ef9ee2fca9ae736f92264bba950f94ebf0b50faf326ed0-Screenshot_2026-10-05_at_3.40.31_PM.png" align="center" caption="Delete a customer" border={true} />
+
 
   3. Click **Yes, Delete** in the pop-up menu.
 
@@ -179,19 +209,19 @@ You can perfrom the following actions:
 ## Next Steps
 
 <Cards>
-  <Card title="Create an Invoice" href="doc:create-an-invoice" icon="far fa-file-invoice">
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice" icon="far fa-file-invoice" target="_blank">
     Create and send an invoice to a customer from your directory.
   </Card>
 
-  <Card title="Manage Invoice Items" href="doc:manage-invoice-items" icon="fa-box-open">
+  <Card title="Manage Invoice Items" href="https://docs.payu.in/docs/manage-invoices-items" icon="fa-box-open" target="_blank">
     Build your product and service catalog with rates and GST details.
   </Card>
 
-  <Card title="Manage Invoices" href="doc:manage-invoices" icon="fa-list-check">
+  <Card title="Manage Invoices" href="https://docs.payu.in/docs/manage-invoices" icon="fa-list-check" target="_blank">
     View, resend, cancel, and download your invoice records.
   </Card>
 
-  <Card title="Invoice FAQs" href="doc:invoice-faqs" icon="fa-circle-question">
+  <Card title="Invoice FAQs" href="https://docs.payu.in/docs/invoice-faqs" icon="fa-circle-question" target="_blank">
     Common questions about PayU Invoices.
   </Card>
 </Cards>

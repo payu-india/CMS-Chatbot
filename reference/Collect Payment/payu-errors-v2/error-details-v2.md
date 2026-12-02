@@ -1,11 +1,11 @@
 ---
-title: ML-Powered Error Details
+title: Error details V2
 deprecated: false
 hidden: true
 metadata:
   robots: index
 ---
-Issuing banks, card networks and payment gateways report transaction failures in widely varying formats, and a single failure reason may be returned as many different raw messages. PayU applies a machine learning model to each raw failure response and maps it to a single standard error code, accompanied by a message for the end customer and a detailed explanation for the merchant.
+Banks, card networks and gateways return the same failure in many different formats. PayU maps each failure to one standard error code, with a message using ML & GenAI which you can show your customer and an explanation for your team.
 
 When a transaction fails, PayU includes an `error_details` object in the transaction response. This object contains:
 
@@ -27,12 +27,6 @@ On PayU Hosted Checkout, PayU displays `userMessage` on the failure screen autom
 | Wallets             | Under development |
 | EMI                 | Under development |
 | BNPL                | Under development |
-
-<Callout icon="📘" theme="info">
-  ### **Note:**
-
-  The reason for failure depends upon the error codes provided by different banks and hence the detailing of error reasons may differ from one transaction to another.
-</Callout>
 
 ***
 
@@ -61,29 +55,27 @@ The following sample illustrates the `error_details` object for a failed domesti
       }
     }
     ```
-
-
   </Tab>
 
   <Tab title="Parameter Description">
-    | Field                      | Description                                                                                                                | Audience         |
-    | -------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-    | `userMessage`              | Curated message for the end customer. PayU Hosted Checkout displays this message on the failure screen.                    | **End customer** |
-    | `merchantMessage`          | Detailed technical explanation of the failure, with a recommended action, for analysis and support purposes.               | Merchant         |
-    | `newErrorCode`             | Standard PayU error code (EN…). Set to `NA` where the error could not be classified.                                       | Merchant         |
-    | `source`                   | Failure category, for example, Risk decline or Business decline. Set to `Unknown` where the error could not be classified. | Merchant         |
-    | `responsibility`           | Party at which the failure occurred, for example, Issuer.                                                                  | Merchant         |
-    | `step`                     | Payment stage at which the failure occurred.                                                                               | Merchant         |
-    | `optional.pgError`         | Raw response code and description returned by the gateway or acquirer.                                                     | Merchant         |
-    | `optional.issuerErrorCode` | Error code returned by the issuer, where available.                                                                        | Merchant         |
-    | `optional.apiLayer`        | Layer at which the failure was raised. Set to `Unknown` where the error could not be classified.                           | Merchant         |
+    | Field                      | Description                                                                                                  | Audience     |
+    | -------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------ |
+    | `userMessage`              | Curated message for the end customer. PayU Hosted Checkout displays this message on the failure screen.      | End customer |
+    | `merchantMessage`          | Detailed technical explanation of the failure, with a recommended action, for analysis and support purposes. | Merchant     |
+    | `newErrorCode`             | Standard PayU error code (EN…).                                                                              | Merchant     |
+    | `source`                   | Failure category, for example, Risk decline or Business decline.                                             | Merchant     |
+    | `responsibility`           | Party at which the failure occurred, for example, Issuer.                                                    | Merchant     |
+    | `step`                     | Payment stage at which the failure occurred.                                                                 | Merchant     |
+    | `optional.pgError`         | Raw response code and description returned by the gateway or acquirer.                                       | Merchant     |
+    | `optional.issuerErrorCode` | Error code returned by the issuer, where available.                                                          | Merchant     |
+    | `optional.apiLayer`        | Layer at which the failure was raised.                                                                       | Merchant     |
 
     > **Important:** Only `userMessage` is intended for end customers. All other fields are intended for merchant use only and must not be displayed to customers.
 
     ### `newErrorCode` Object Parameters
 
     <Tabs>
-      <Tab title="Category (first digit)">
+      <Tab title="Category">
         | Digit | Category                 | Description                                                                                              | Recommended action                                                                          |
         | ----- | ------------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
         | 1     | Customer error           | The customer entered incorrect details, cancelled the payment, or did not complete it.                   | Request the customer to verify their details and retry.                                     |
@@ -95,32 +87,39 @@ The following sample illustrates the `error_details` object for a failed domesti
         | 0     | Unclassified             | The failure could not be categorised.                                                                    | Retry the transaction. If the issue persists, contact PayU support.                         |
       </Tab>
 
-      <Tab title="Source (second digit)">
-        | Digit | Source      | Point of failure                    |
-        | ----- | ----------- | ----------------------------------- |
-        | 1     | Issuer      | The customer's bank                 |
-        | 2     | Network     | The card network or payment scheme  |
-        | 3     | Merchant    | The merchant account or integration |
-        | 4     | Customer    | The customer's action or input      |
-        | 5     | PayU        | PayU systems                        |
-        | 0     | Unspecified | The source could not be determined  |
+      <Tab title="Source">
+        | Code Digit | Value               | What it means                                                         |
+        | ---------- | ------------------- | --------------------------------------------------------------------- |
+        | 1          | User Error          | The customer entered wrong details, cancelled, or didn't finish       |
+        | 2          | Internal Tech Error | Technical problem in PayU systems                                     |
+        | 3          | External Tech Error | Technical problem at the bank, card network or another partner        |
+        | 4          | Config Error        | Your account or integration isn't set up for this payment             |
+        | 5          | Business Decline    | Declined for a business reason, such as insufficient funds or a limit |
+        | 6          | Risk Decline        | Declined by the bank or risk checks for security reasons              |
+        | 0          | (blank)             | Not classified                                                        |
+      </Tab>
+
+      <Tab title="Responsibility">
+        | Code Digit | Value         | Where the failure happened     |
+        | ---------- | ------------- | ------------------------------ |
+        | 1          | Issuer        | The customer's bank            |
+        | 2          | Network       | The card network or scheme     |
+        | 3          | Merchant      | Your account or integration    |
+        | 4          | User          | The customer's action or input |
+        | 5          | Internal      | PayU systems                   |
+        | 0          | Miscellaneous | Couldn't be determined         |
+      </Tab>
+
+      <Tab title="Step">
+        | Value                 | Stage                   | What it means                                                 |
+        | --------------------- | ----------------------- | ------------------------------------------------------------- |
+        | altidProvFailure      | Card AltID/tokenisation | Failed while creating the token or alternate ID for the card  |
+        | authenticationFailure | Authentication          | Failed during OTP verification of the customer                |
+        | authorisationFailure  | Authorisation           | Transaction failed after OTP verification                     |
+        | incorrectConfig       | Configuration           | Failed because of the merchant's account or integration setup |
+        | requestIncorrect      | Invalid request         | The payment request was missing data or had wrong values      |
       </Tab>
     </Tabs>
-
-    **Format:** `EN` + Category (first digit) + Source (second digit) + Message number (variable length).<br />For example: `EN311`, `EN3126`, `EN30505`.
-
-    #### Examples
-
-    | Code   | Interpretation                                                          |
-    | ------ | ----------------------------------------------------------------------- |
-    | EN3126 | External technical error (3) at the customer's bank (1), message 26     |
-    | EN6145 | Risk decline (6) by the customer's bank (1), message 45                 |
-    | EN4312 | Configuration error (4) in the merchant's configuration (3), message 12 |
-    | EN1408 | Customer error (1) arising from customer input (4), message 8           |
-  </Tab>
-
-  <Tab title="New Tab">
-    >
   </Tab>
 </Tabs>
 

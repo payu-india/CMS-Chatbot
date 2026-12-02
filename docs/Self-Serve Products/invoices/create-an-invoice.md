@@ -1,15 +1,17 @@
 ---
 title: Create an Invoice
 excerpt: >-
-  Create a GST-compliant invoice in the PayU Dashboard, add your line items, and
-  send it to your customer — all in a few minutes. No developer needed.
+  Step-by-step guide to creating and sending a GST-compliant invoice in the PayU
+  Dashboard. Add line items, enable GST, set a due date, and send by email or
+  SMS.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: Create a PayU Invoice | Developer Docs
   description: >-
-    Create a GST-compliant invoice in the PayU Dashboard. Add line items, set a
-    due date, enable GST, and send to your customer via email or SMS.
+    Step-by-step guide to creating and sending a GST-compliant invoice in the
+    PayU Dashboard. Add line items, enable GST, set a due date, and send by
+    email or SMS.
   keywords:
     - create invoice payu
     - payu gst invoice
@@ -25,6 +27,24 @@ next:
     - slug: invoices
       title: Invoices
       type: basic
+    - slug: manage-invoices
+      title: Manage Invoices
+      type: basic
+    - slug: manage-invoices-items
+      title: Manage Invoice Items
+      type: basic
+    - slug: manage-invoice-customers
+      title: Manage Customers
+      type: basic
+    - slug: invoices-errors-troubleshooting
+      title: Errors and Troubleshooting
+      type: basic
+    - slug: invoice-faqs
+      title: FAQs (Frequently Asked Questions)
+      type: basic
+    - slug: invoices-workflow
+      title: How Invoices Works
+      type: basic
 ---
 <Banner
   isInline={true}
@@ -39,15 +59,11 @@ Create a professional, GST-compliant <Anchor target="_blank" href="https://docs.
 
 ***
 
-## What All I Need?
+## What Do I Need?
 
 <Cards>
   <Card title="A PayU Merchant Account" icon="far fa-table-cells-column-unlock">
-    <Columns layout="fixed">
-      <Column>
-        <Anchor target="_blank" href="https://onboarding.payu.in/app/account/signup">Set up your account</Anchor> if you have not already done so.
-      </Column>
-    </Columns>
+    <Anchor target="_blank" href="https://onboarding.payu.in/app/account/signup">Set up your account</Anchor> if you have not already done so.
   </Card>
 
   <Card title="Your Customer's Contact Details" icon="far fa-address-card">
@@ -79,11 +95,10 @@ Create a professional, GST-compliant <Anchor target="_blank" href="https://docs.
 
   The **Create New Invoice** page opens.
 
-
   <Image src="https://files.readme.io/e4fb62f4da41f7913d72ed32ad292fa6b317d6ae078e01920c67cfdbe63bf542-Screenshot_2025-06-02_at_7.43.06_PM.png" align="center" caption="Create New Invoice" border={true} />
 
 
-  Fill in the these invoice details:
+  Fill in these invoice details:
 
   | Field             | What To Enter                                                                      |
   | ----------------- | ---------------------------------------------------------------------------------- |
@@ -119,20 +134,14 @@ Create a professional, GST-compliant <Anchor target="_blank" href="https://docs.
         - **State**
         - **Country**
 
-
         <Image src="https://files.readme.io/a4e68c9994e4b7d785548e45dc1f4362d1079136a4a0bc0fa7eb7043ee359e07-Screenshot_2026-10-05_at_10.22.26_AM.png" align="center" caption="Billing Address" border={true} />
 
       </Tab>
 
       <Tab title="Shipping Address (optional)">
-        **Use same as Billing Address:&#x20;**&#x53;elect this checkbox if your shiping address is as same as billing address. If not you can provide the shipping address.
-
+        **Use same as Billing Address:&#x20;**&#x53;elect this checkbox if your shipping address is the same as the billing address. If not you can provide the shipping address.
 
         <Image src="https://files.readme.io/f8da5af5d58d23013867e996844bb8c99c21b7fdf220573341a0f2d0f952d79b-Screenshot_2026-10-05_at_10.25.02_AM.png" align="center" caption="Shipping Address" border={true} />
-
-      </Tab>
-
-      <Tab title="New Tab">
 
       </Tab>
     </Tabs>
@@ -140,8 +149,7 @@ Create a professional, GST-compliant <Anchor target="_blank" href="https://docs.
 </Accordion>
 
 <Accordion title="4. Add line items" icon="far fa-list-check">
-  1. Slect items from the **Enter Item Name** drop-down or click **Create New Item** to add the first product or service to the invoice.
-
+  1. Select items from the **Enter Item Name** drop-down or click **Create New Item** to add the first product or service to the invoice.
 
   <Image src="https://files.readme.io/3daf144fb955f8a78881701fc5da7331a02f3d8a3ceba2320c1e99ef698c198d-Screenshot_2025-06-02_at_7.47.23_PM.png" border={true} />
 
@@ -172,14 +180,9 @@ Create a professional, GST-compliant <Anchor target="_blank" href="https://docs.
 
         ![](https://files.readme.io/d5259d5575d3ed2467c1afd6380ce2dd20f20643a72286fc2091fc2563a7d812-Screenshot_2026-10-05_at_10.41.36_AM.png)
     </Tab>
-
-    <Tab title="New Tab">
-
-    </Tab>
   </Tabs>
 
   2. The item's rate is filled in automatically. You can adjust the quantity if needed. The total **Amount** updates automatically.
-
 
      <Image src="https://files.readme.io/2371fd7b8f51d252e05f5f9ffe3feff781f3a2e91f1383dd90117b384b9f582d-Screenshot_2026-10-05_at_10.46.29_AM.png" align="center" caption="Line Items" border={true} />
 
@@ -241,31 +244,31 @@ After your customer receives the invoice and completes a payment:<br />
 
 ## What Do I Do If Something Goes Wrong?
 
-| Issue                                                    | Recommended Fix                                                                                                                                         |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Customer says they did not receive the invoice           | Ask the customer to check their spam folder. If not received, resend it from the Dashboard. To resend, find the invoice, open it, and click **Resend**. |
-| Wrong item, amount, or due date on the invoice           | Invoices cannot be edited after they are sent. Cancel the invoice and create a new one with the correct details.                                        |
-| Customer paid but the invoice is still showing as unpaid | Wait a few minutes and refresh. If it does not update after 30 minutes, see [Invoice Troubleshooting](doc:invoice-troubleshooting).                     |
-| GST not showing on the invoice                           | Enable GST in the **Settings** panel when creating the invoice, and make sure tax details are set for each item in the Item Catalog.                    |
-| Customer cannot complete the payment                     | Ask what error they saw. See [Invoice Troubleshooting](doc:invoice-troubleshooting) for common payment issues.                                          |
+| Issue                                                    | Recommended Fix                                                                                                                                                                                        |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Customer says they did not receive the invoice           | Ask the customer to check their spam folder. If not received, resend it from the Dashboard. To resend, find the invoice, open it, and click **Resend**.                                                |
+| Wrong item, amount, or due date on the invoice           | Invoices cannot be edited after they are sent. Cancel the invoice and create a new one with the correct details.                                                                                       |
+| Customer paid but the invoice is still showing as unpaid | Wait a few minutes and refresh. If it does not update after 30 minutes, see <Anchor target="_blank" href="https://docs.payu.in/docs/invoices-errors-troubleshooting">Invoice Troubleshooting</Anchor>. |
+| GST not showing on the invoice                           | Enable GST in the **Settings** panel when creating the invoice, and make sure tax details are set for each item in the Item Catalog.                                                                   |
+| Customer cannot complete the payment                     | Ask what error they saw. See <Anchor target="_blank" href="https://docs.payu.in/docs/invoices-errors-troubleshooting">Invoice Troubleshooting</Anchor> for common payment issues.                      |
 
 ***
 
 ## What If My Customer Wants the Money Back?
 
-<Cards>
-  <Card title="Refunds" href="doc:introduction-refunds" icon="fad fa-arrow-rotate-left">
-    Return all or part of a payment to your customer — directly from the PayU Dashboard.
-  </Card>
+<Tabs>
+  <Tab title="Refunds">
+    Use <Anchor target="_blank" href="https://docs.payu.in/docs/introduction-refunds">PayU refunds</Anchor> to initiate. Issue a partial or full refund to a customer directly from the Dashboard or via the Refunds API
+  </Tab>
 
-  <Card title="Settlements" href="doc:split-settlments" icon="fad fa-building-columns">
-    Find out when your money will reach your bank account and see your settlement history.
-  </Card>
+  <Tab title="Settlements">
+    You are waiting for the amount to reach your account. <Anchor target="_blank" href="https://docs.payu.in/docs/priority-settlements">PayU settlements</Anchor> can help you find out when the amount will be settled.
+  </Tab>
 
-  <Card title="Disputes and Chargebacks" href="doc:chargeback" icon="fad fa-shield-halved">
-    Handle cases where a customer has raised a complaint with their bank about a payment.
-  </Card>
-</Cards>
+  <Tab title="Disputes and Chargebacks">
+    Respond to customer [disputes and chargebacks](https://docs.payu.in/docs/chargeback) raised through their bank. Track status and submit evidence from the Dashboard.
+  </Tab>
+</Tabs>
 
 ***
 

@@ -1,15 +1,15 @@
 ---
-title: How Invoices Works
+title: How Invoices Work
 excerpt: >-
-  Understand the complete end-to-end lifecycle of a PayU Invoice — from creating
-  your account to receiving funds in your bank account.
+  Step-by-step walkthrough of the PayU Invoice lifecycle like account setup,
+  invoice creation, sending, customer payment, and settlement.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: How Invoices Works | PayU Developer Docs
   description: >-
-    End-to-end lifecycle of a PayU Invoice — account setup, item catalog,
-    invoice creation, sending to customer, payment, and fund settlement.
+    Step-by-step walkthrough of the PayU Invoice lifecycle such as account
+    setup, invoice creation, sending, customer payment, and settlement.
   keywords:
     - how payu invoices works
     - payu invoice lifecycle
@@ -41,8 +41,17 @@ next:
     - slug: invoices-errors-troubleshooting
       title: Errors and Troubleshooting
       type: basic
+    - slug: invoice-faqs
+      title: FAQs (Frequently Asked Questions)
+      type: basic
 ---
 Understand the complete end-to-end flow of how PayU Invoices works — from creating your account to receiving funds in your bank account.
+
+<Callout icon="📘" theme="info">
+  ### **New to Invoices?**
+
+  Haven't created an invoice yet? → <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">Create an Invoice</Anchor>
+</Callout>
 
 ***
 
@@ -51,7 +60,7 @@ Understand the complete end-to-end flow of how PayU Invoices works — from crea
 The steps below give a detailed view of the lifecycle of a PayU Invoice.
 
 <Accordion title="Step 1: Create a PayU Merchant Account" icon="far fa-user">
-  <Anchor target="_blank" href="https://onboarding.payu.in/app/account/signup">Sign up</Anchor> for a PayU merchant account and complete KYC verification. Once your account is approved, you can start <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">creating invoices</Anchor> immediately from the Dashboard.<br />
+  <Anchor target="_blank" href="https://onboarding.payu.in/app/account/signup">Sign up</Anchor> for a PayU merchant account and complete KYC verification. Once your account is approved, you can start <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">creating invoices</Anchor> immediately from the Dashboard.<br />
 
   <Callout icon="💡" theme="info">
     ### **Tips:**
@@ -70,7 +79,7 @@ The steps below give a detailed view of the lifecycle of a PayU Invoice.
 
     You can save the invoice as a draft and send it later, or send it right away.
 
-    - <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice-1">Create an Invoice</Anchor>
+    - <Anchor target="_blank" href="https://docs.payu.in/docs/create-an-invoice">Create an Invoice</Anchor>
   </Callout>
 </Accordion>
 
@@ -109,7 +118,24 @@ The steps below give a detailed view of the lifecycle of a PayU Invoice.
     If a customer requests a refund or raises a dispute with their bank, PayU has a process for each.
 
     - <Anchor target="_blank" href="https://docs.payu.in/docs/introduction-refunds">Refunds</Anchor>
-    - <Anchor target="_blank" href="doc:split-settlments">Settlements</Anchor>
-    - <Anchor target="_blank" href="doc:chargeback">Disputes and Chargebacks</Anchor>
+    - <Anchor target="_blank" href="https://docs.payu.in/docs/chargeback">Disputes and Chargebacks</Anchor>
   </Callout>
 </Accordion>
+
+***
+
+## Next Steps
+
+<Cards>
+  <Card title="Create an Invoice" href="https://docs.payu.in/docs/create-an-invoice" icon="far fa-file-invoice" target="_blank">
+    Create your first invoice and send it to your customer in minutes.
+  </Card>
+
+  <Card title="Manage Invoices" href="https://docs.payu.in/docs/manage-invoices" icon="far fa-list-check" target="_blank">
+    View, resend, deactivate, and download your invoice records from the Dashboard.
+  </Card>
+
+  <Card title="Invoice FAQs" href="https://docs.payu.in/docs/invoice-faqs" icon="far fa-circle-question" target="_blank">
+    Common questions about PayU Invoices — GST, partial payments, editing, and settlement.
+  </Card>
+</Cards>
