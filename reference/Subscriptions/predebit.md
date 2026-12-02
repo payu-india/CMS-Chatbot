@@ -17,55 +17,37 @@ The **Pre-Debit Notification** API allows the merchants to send a pre-debit noti
 
   * Check the mandate status before calling the **Pre-Debit Notification** API.
   * Unless the Pre-Debit notification API is implemented, the **Recurring Payment Transaction** API will not work, and you will not be able to charge the customer for the given billing cycle.
-  * Pre-Debit notification is necessary only for Cards and UPI and works for only these two payment modes
+  * An eNACH mandate returns success with message `Not required for ENACH transactions`. A UPI mandate returns the forwarded response body unchanged.
 </Callout>
 
 ### Environment
 
 |                        |                                                                      |
 | :--------------------- | :------------------------------------------------------------------- |
-| Production Environment | \<[https://info.payu.in/merchant/>](https://info.payu.in/merchant/>) |
-| Test Environment       | \<[https://test.payu.in/merchant/>](https://test.payu.in/merchant/>) |
+| Production Environment | `https://info.payu.in/subscription_service/v1/mandate/pre-debit-notification` |
+| Test Environment       | `https://test.payu.in/subscription_service/v1/mandate/pre-debit-notification` |
 
 <Accordion title="Sample request" icon="fa-upload">
   #### Cards
 
   ```curl
-  curl --location 'https://info.payu.in/merchant/postservice.php' \
-  --header 'Cookie: PHPSESSID=jp38t4gvop7ami1ksncksj398v; USERTXNINFO=68ed4df291d9b7.27710642' \
-  --form 'form="2"' \
-  --form 'key="BmTY3G"' \
-  --form 'command="pre_debit_SI"' \
-  --form 'hash="{{hash_value}}"' \
-  --form 'var1="{
-    \"authpayuid\": \"25511473084\",
-    \"requestId\": \"9a900b2f-85e2-4034-aaa9-9c71e1d2af14\",
-    \"amount\": \"100.00\",
-    \"debitDate\": \"2026-03-20\",
-    \"invoiceDisplayNumber\": \"19976ec0-c01f-4f6f-886b-8ea614f5fd83\",
-    \"additional_charges\": \"CCSI:10,DCSI:20,AMEXSI:30,HDFCDCSI:40\",
-    \"percentage_additional_charges\": \"CCSI:100,DCSI:90,AMEXSI:80,HDFCDCSI:70\"
-  }"' \
-  --form 'salt="{{salt_value}}"' 
+  curl --location 'https://test.payu.in/subscription_service/v1/mandate/pre-debit-notification' \
+  --header 'Content-Type: application/x-www-form-urlencoded' \
+  --data-urlencode 'key=YOUR_KEY' \
+  --data-urlencode 'command=pre_debit_SI' \
+  --data-urlencode 'hash=YOUR_HASH' \
+  --data-urlencode 'var1={"authPayuId":"403993715524262603","requestId":"REQ-2024-001","amount":"100.00","debitDate":"2026-03-20","invoiceDisplayNumber":"INV-12345","additional_charges":"CCSI:10,DCSI:20"}' 
   ```
 
   #### UPI
 
   ```curl
-  curl --location 'https://info.payu.in/merchant/postservice.php' \
-  --header 'Cookie: PHPSESSID=jp38t4gvop7ami1ksncksj398v; USERTXNINFO=68ed4df291d9b7.27710642' \
-  --form 'form="2"' \
-  --form 'key="smsplus"' \
-  --form 'command="pre_debit_SI"' \
-  --form 'hash="{{hash_value}}"' \
-  --form 'var1="{
-    \"authpayuid\": \"25600438037\",
-    \"requestId\": \"c03f0265-b802-4cd9-8a09-1f679957e02e\",
-    \"amount\": \"100.00\",
-    \"debitDate\": \"2026-03-20\",
-    \"invoiceDisplayNumber\": \"ad52cb45-76ae-4aad-8245-b2eb5e737f17\"
-  }"' \
-  --form 'salt="{{salt_value}}"'
+  curl --location 'https://test.payu.in/subscription_service/v1/mandate/pre-debit-notification' \
+  --header 'Content-Type: application/x-www-form-urlencoded' \
+  --data-urlencode 'key=YOUR_KEY' \
+  --data-urlencode 'command=pre_debit_SI' \
+  --data-urlencode 'hash=YOUR_HASH' \
+  --data-urlencode 'var1={"authPayuId":"25600438037","requestId":"REQ-2024-001-SEQ2","amount":"100.00","debitDate":"2026-03-20","invoiceDisplayNumber":"INV-12345","mandateSeqNo":"2"}'
   ```
 </Accordion>
 
@@ -82,6 +64,16 @@ The **Pre-Debit Notification** API allows the merchants to send a pre-debit noti
     "amount": "100.00",
     "status": 1,
     "message": "Invoice Created Successfully",
+    "action": "MANDATE_PRE_DEBIT"
+  }
+  ```
+
+  #### eNACH
+
+  ```json
+  {
+    "status": 1,
+    "message": "Not required for ENACH transactions",
     "action": "MANDATE_PRE_DEBIT"
   }
   ```
@@ -116,7 +108,7 @@ The **Pre-Debit Notification** API allows the merchants to send a pre-debit noti
   {
   "status": 0,
   "action": "MANDATE_PRE_DEBIT",
-  "message": "Mandate is not active” --- >> Description will change based on Scenario
+  "message": "Consent is Not Enrolled Or Not IN Active State"
   }
   ```
 
@@ -145,7 +137,7 @@ The **Pre-Debit Notification** API allows the merchants to send a pre-debit noti
   | debitDate<br />`mandatory for cards and UPI`                | The date of debit when the recurring charge will be applied.<br />**In UPI:** For all frequencies (other than Daily and Adhoc), the merchant must send the notification 48 hours before the debit. For Daily and Adhoc frequency, the merchant must send the notification 24 hours before the debit. If the notification is sent after these durations, the debit will fail.                                                                                                                                         |
   | invoiceDisplayNumber<br />`mandatory only for cards`        | A unique display number by merchant for every subsequent invoice/recurring charge. This can be displayed on the merchant's panel to the customer. This same value needs to be sent in the Recurring Payment API as well.                                                                                                                                                                                                                                                                                             |
   | amount<br />`mandatory for cards and UPI`                   | The transaction amount which will be deducted from the customer's payment instrument.<br />**For Cards:** In case of a Fixed billing plan, this amount should be the same as the `billingAmount` sent during the Registration transaction. In case of an Adhoc billing plan, this amount should be equal to or lesser than the `billingAmount` sent during Registration.<br />**Note:** For UPI, the amount must match the next execution amount exactly — otherwise the next recurring execution request will fail. |
-  | action<br />`optional`                                      | Any of the following actions can be performed:<br />**Retrieve** — Query the status of the pre-debit notification. Only `authpayuid` and `invoiceDisplayNumber` are mandatory for this action.<br />**Delete** — Delete the already generated pre-debit. Only `authpayuid` and `invoiceDisplayNumber` are mandatory for this action.                                                                                                                                                                                 |
+  | action<br />`optional`                                      | `create`, `retrieve`, or `delete`. Matching is case-insensitive. A blank action defaults to `create`. `retrieve` and `delete` still require `authPayuId`, `requestId`, and, for cards, `invoiceDisplayNumber`.                                                                                                                                                                                                                                                                                             |
   | additional_charges<br />`optional` {/* [NEW] */}            | Flat convenience fee per SI card type, expressed as a comma-separated string of `IBIBOCODE:value` pairs (e.g., `CCSI:10,DCSI:20,AMEXSI:30,HDFCDCSI:40`). Applicable only for Cards SI mandates when the `enableSIPredebitConvFee` and `enableCardsSiDynamicConv` flags are active on the MID.<br />Allowed ibibocodes: **CCSI** (Credit Card SI), **DCSI** (Debit Card SI), **AMEXSI** (American Express SI), **HDFCDCSI** (HDFC Debit Card SI), **VISASI** (Visa SI).                                               |
   | percentage_additional_charges<br />`optional` {/* [NEW] */} | Percentage-based convenience fee per SI card type, expressed as a comma-separated string of `IBIBOCODE:value` pairs (e.g., `CCSI:100,DCSI:90,AMEXSI:80,HDFCDCSI:70`). Uses the same ibibocodes as `additional_charges`. Applicable only when `enableSIPredebitConvFee` and `enableCardsSiDynamicConv` flags are active on the MID.                                                                                                                                                                                   |
 </Accordion>
@@ -157,20 +149,12 @@ A sequence is posted based on Mandate creation. When consent is taken, the first
 
 <Accordion title="Sample request" icon="fa-code">
   ```curl
-  curl --location 'https://test.payu.in/merchant/postservice.php?form=2' \
+  curl --location 'https://test.payu.in/subscription_service/v1/mandate/pre-debit-notification' \
   --header 'Content-Type: application/x-www-form-urlencoded' \
-  --data 'form=2' \
-  --data 'key=smsplus' \
-  --data 'command=pre_debit_si' \
-  --data 'var1={
-    "authpayuid": "25600438037",
-    "requestId": "REQ-2024-001-SEQ2",
-    "debitDate": "2026-03-20",
-    "amount": "100.00",
-    "invoiceDisplayNumber": "INV-12345",
-    "mandateSeqNo": 2
-  }' \
-  --data 'hash={{hash_value}}'
+  --data-urlencode 'key=YOUR_KEY' \
+  --data-urlencode 'command=pre_debit_SI' \
+  --data-urlencode 'var1={"authPayuId":"25600438037","requestId":"REQ-2024-001-SEQ2","debitDate":"2026-03-20","amount":"100.00","invoiceDisplayNumber":"INV-12345","mandateSeqNo":"2"}' \
+  --data-urlencode 'hash=YOUR_HASH'
   ```
 </Accordion>
 

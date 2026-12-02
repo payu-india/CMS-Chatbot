@@ -30,52 +30,36 @@ The **Pre-Debit Notification** API allows the merchants to send a pre-debit noti
 >
 > * Check the mandate status before calling the **Pre-Debit Notification** API.
 > * Unless the Pre-Debit notification API is implemented, the **Recurring Payment Transaction** API will not work, and you will not be able to charge the customer for the given billing cycle.
-> * Pre-Debit notification is necessary only for Cards and UPI and works for only these two payment modes
+> * An eNACH mandate returns success with message `Not required for ENACH transactions`. A UPI mandate returns the forwarded response body unchanged.
 
 ### Environment
 
 |                        |                                                                      |
 | :--------------------- | :------------------------------------------------------------------- |
-| Production Environment | \<[https://info.payu.in/merchant/>](https://info.payu.in/merchant/>) |
-| Test Environment       | \<[https://test.payu.in/merchant/>](https://test.payu.in/merchant/>) |
+| Production Environment | `https://info.payu.in/subscription_service/v1/mandate/pre-debit-notification` |
+| Test Environment       | `https://test.payu.in/subscription_service/v1/mandate/pre-debit-notification` |
 
 <Accordion title="Sample request" icon="fa-upload">
   #### Cards
 
   ```curl
-  curl --location 'https://info.payu.in/merchant/postservice.php' \
-  --header 'Cookie: PHPSESSID=jp38t4gvop7ami1ksncksj398v; USERTXNINFO=68ed4df291d9b7.27710642' \
-  --form 'form="2"' \
-  --form 'key="BmTY3G"' \
-  --form 'command="pre_debit_SI"' \
-  --form 'hash="{{hash_value}}"' \
-  --form 'var1="{
-    \"authpayuid\": \"25511473084\",
-    \"requestId\": \"9a900b2f-85e2-4034-aaa9-9c71e1d2af14\",
-    \"amount\": \"100.00\",
-    \"debitDate\": \"2026-03-20\",
-    \"invoiceDisplayNumber\": \"19976ec0-c01f-4f6f-886b-8ea614f5fd83\"
-  }"' \
-  --form 'salt="{{salt_value}}"' 
+  curl --location 'https://test.payu.in/subscription_service/v1/mandate/pre-debit-notification' \
+  --header 'Content-Type: application/x-www-form-urlencoded' \
+  --data-urlencode 'key=YOUR_KEY' \
+  --data-urlencode 'command=pre_debit_SI' \
+  --data-urlencode 'hash=YOUR_HASH' \
+  --data-urlencode 'var1={"authPayuId":"403993715524262603","requestId":"REQ-2024-001","amount":"100.00","debitDate":"2026-03-20","invoiceDisplayNumber":"INV-12345"}' 
   ```
 
   #### UPI
 
   ```curl
-  curl --location 'https://info.payu.in/merchant/postservice.php' \
-  --header 'Cookie: PHPSESSID=jp38t4gvop7ami1ksncksj398v; USERTXNINFO=68ed4df291d9b7.27710642' \
-  --form 'form="2"' \
-  --form 'key="smsplus"' \
-  --form 'command="pre_debit_SI"' \
-  --form 'hash="{{hash_value}}"' \
-  --form 'var1="{
-    \"authpayuid\": \"25600438037\",
-    \"requestId\": \"c03f0265-b802-4cd9-8a09-1f679957e02e\",
-    \"amount\": \"100.00\",
-    \"debitDate\": \"2026-03-20\",
-    \"invoiceDisplayNumber\": \"ad52cb45-76ae-4aad-8245-b2eb5e737f17\"
-  }"' \
-  --form 'salt="{{salt_value}}"'
+  curl --location 'https://test.payu.in/subscription_service/v1/mandate/pre-debit-notification' \
+  --header 'Content-Type: application/x-www-form-urlencoded' \
+  --data-urlencode 'key=YOUR_KEY' \
+  --data-urlencode 'command=pre_debit_SI' \
+  --data-urlencode 'hash=YOUR_HASH' \
+  --data-urlencode 'var1={"authPayuId":"25600438037","requestId":"REQ-2024-001-SEQ2","amount":"100.00","debitDate":"2026-03-20","invoiceDisplayNumber":"INV-12345","mandateSeqNo":"2"}'
   ```
 </Accordion>
 
@@ -92,6 +76,16 @@ The **Pre-Debit Notification** API allows the merchants to send a pre-debit noti
     "amount": "100.00",
     "status": 1,
     "message": "Invoice Created Successfully",
+    "action": "MANDATE_PRE_DEBIT"
+  }
+  ```
+
+  #### eNACH
+
+  ```json
+  {
+    "status": 1,
+    "message": "Not required for ENACH transactions",
     "action": "MANDATE_PRE_DEBIT"
   }
   ```
@@ -126,7 +120,7 @@ The **Pre-Debit Notification** API allows the merchants to send a pre-debit noti
   {
   "status": 0,
   "action": "MANDATE_PRE_DEBIT",
-  "message": "Mandate is not active” --- >> Description will change based on Scenario
+  "message": "Consent is Not Enrolled Or Not IN Active State"
   }
   ```
 
@@ -198,7 +192,7 @@ The **Pre-Debit Notification** API allows the merchants to send a pre-debit noti
                                               <tr>
                                                 <td style="border: 1px solid #ddd; padding: 8px;"><p>action<br/><strong>optional</strong></p>
                                               </td>
-                                                <td style="border: 1px solid #ddd; padding: 8px;"><p>Any of the following actions can be performed:<br/>* <strong>Retrieve</strong>: Query the status of the pre-debit notification. Only authpayuid and invoice display numbers are mandatory for this action.<br/>* <strong>Delete</strong>: Delete the already generated pre debit. Only authpayuid and invoice display numbers are mandatory for this action.</p>
+                                                <td style="border: 1px solid #ddd; padding: 8px;"><p>create, retrieve, or delete. Matching is case-insensitive. A blank action defaults to create. retrieve and delete still require authPayuId, requestId, and, for cards, invoiceDisplayNumber.</p>
                                               </td>
                                               </tr>
                                               </tbody>
@@ -213,20 +207,12 @@ A sequence is posted based on Mandate creation. When consent is taken, the first
 
 <Accordion title="Sample request" icon="fa-code">
   ```curl
-  curl --location 'https://test.payu.in/merchant/postservice.php?form=2' \
+  curl --location 'https://test.payu.in/subscription_service/v1/mandate/pre-debit-notification' \
   --header 'Content-Type: application/x-www-form-urlencoded' \
-  --data 'form=2' \
-  --data 'key=smsplus' \
-  --data 'command=pre_debit_si' \
-  --data 'var1={
-    "authpayuid": "25600438037",
-    "requestId": "REQ-2024-001-SEQ2",
-    "debitDate": "2026-03-20",
-    "amount": "100.00",
-    "invoiceDisplayNumber": "INV-12345",
-    "mandateSeqNo": 2
-  }' \
-  --data 'hash={{hash_value}}'
+  --data-urlencode 'key=YOUR_KEY' \
+  --data-urlencode 'command=pre_debit_SI' \
+  --data-urlencode 'var1={"authPayuId":"25600438037","requestId":"REQ-2024-001-SEQ2","debitDate":"2026-03-20","amount":"100.00","invoiceDisplayNumber":"INV-12345","mandateSeqNo":"2"}' \
+  --data-urlencode 'hash=YOUR_HASH'
   ```
 </Accordion>
 
