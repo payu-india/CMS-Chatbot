@@ -1,11 +1,11 @@
 ---
 title: Get Eligible EMI Bins
-excerpt: Use this endpoint to get eligible EMI bins for a merchant.
+excerpt: "Get eligible EMI bins for a merchant from the eligible-bins service."
 updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-pg and offer_type are not read. The request is forwarded to the eligible-bins service.
+Use this endpoint to get eligible EMI bins for a merchant. pg and offer_type are not read. The request is forwarded to the eligible-bins service.
 
 <Cards>
   <Card title="Method">

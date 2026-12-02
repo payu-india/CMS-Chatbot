@@ -1,11 +1,11 @@
 ---
 title: Verify an Omnichannel Transaction
-excerpt: Use this endpoint to verify an omnichannel transaction.
+excerpt: "Verify an omnichannel transaction through the Bharat QR status command."
 updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-The body is not validated. txnId is forwarded with the rest of the body to the Bharat QR status command.
+Use this endpoint to verify an omnichannel transaction. The body is not validated. txnId is forwarded with the rest of the body to the Bharat QR status command.
 
 <Cards>
   <Card title="Method">

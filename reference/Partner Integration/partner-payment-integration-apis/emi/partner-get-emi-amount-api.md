@@ -1,11 +1,11 @@
 ---
 title: Get the EMI Amount
-excerpt: Use this endpoint to get the EMI amount for a merchant.
+excerpt: "Get the EMI amount for a merchant."
 updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-merchant_id must be digits. bankcode and tenure are not checked in this method.
+Use this endpoint to get the EMI amount for a merchant. merchant_id must be digits. bankcode and tenure are not checked in this method.
 
 <Cards>
   <Card title="Method">

@@ -1,11 +1,11 @@
 ---
 title: Start a Payment Link Payment
-excerpt: Use this endpoint to start a payment from a payment link.
+excerpt: "Start a payment from an existing payment link."
 updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-merchant_id, txnid, pg, bankcode, and card fields are not on this request.
+Use this endpoint to start a payment from a payment link. merchant_id, txnid, pg, bankcode, and card fields are not on this request.
 
 <Cards>
   <Card title="Method">

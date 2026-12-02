@@ -1,11 +1,11 @@
 ---
 title: Validate a Payment Offer
-excerpt: Use this endpoint to validate an offer before payment.
+excerpt: "Validate a payment offer before payment. The response is the Offers validate JSON, passed through."
 updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-txnid, offerKey, and bankcode are not fields. Offer keys are sent as offerKeys, and the response is the Offers validate JSON, passed through.
+Use this endpoint to validate an offer before payment. txnid, offerKey, and bankcode are not fields. Offer keys are sent as offerKeys.
 
 <Cards>
   <Card title="Method">

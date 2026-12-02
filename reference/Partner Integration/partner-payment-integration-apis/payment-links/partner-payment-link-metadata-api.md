@@ -1,11 +1,11 @@
 ---
 title: Get Payment Link Metadata
-excerpt: Use this endpoint to read payment link metadata.
+excerpt: "Read payment link metadata, including amount, currency, status, and expiry."
 updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-merchant_id and txnid are not read.
+Use this endpoint to read payment link metadata. merchant_id and txnid are not read.
 
 <Cards>
   <Card title="Method">

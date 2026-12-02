@@ -1,11 +1,11 @@
 ---
 title: Submit a Card OTP
-excerpt: Use this endpoint to submit the card OTP for a payment.
+excerpt: "Submit a card OTP for a payment reference."
 updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-txnid is not a request field. A verified OTP returns txnStatus, mihpayid, and the message "OTP verified successfully".
+Use this endpoint to submit the card OTP for a payment. txnid is not a request field — a verified OTP returns txnStatus, mihpayid, and the message "OTP verified successfully".
 
 <Cards>
   <Card title="Method">

@@ -1,9 +1,11 @@
 ---
 title: Verify a Payment Link Transaction
-excerpt: Use this endpoint to verify a payment link transaction.
+excerpt: "Verify a payment link transaction and read the order status and payments."
 updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
+
+Use this endpoint to verify a payment link transaction.
 
 <Cards>
   <Card title="Method">

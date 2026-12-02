@@ -1,11 +1,11 @@
 ---
 title: Receive a Bolt Payment Result
-excerpt: Use this endpoint to receive a Bolt payment result.
+excerpt: "Receive a Bolt payment result on the same form fields as the standard payment callback."
 updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-The handler accepts the same form postback fields as the standard payment callback and returns an empty body.
+Use this endpoint to receive a Bolt payment result. The handler accepts the same form postback fields as the standard payment callback and returns an empty body.
 
 <Cards>
   <Card title="Method">

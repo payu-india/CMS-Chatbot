@@ -1,11 +1,11 @@
 ---
 title: Receive a Failed Payment
-excerpt: Use this endpoint to receive a failed hosted-checkout result.
+excerpt: "Receive a failed hosted-checkout result and the gateway reason."
 updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-error and error_Message carry the gateway reason. The customer is then sent to the furl.
+Use this endpoint to receive a failed hosted-checkout result. error and error_Message carry the gateway reason. The customer is then sent to the furl.
 
 <Cards>
   <Card title="Method">
