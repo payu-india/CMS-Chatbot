@@ -169,7 +169,10 @@ hidden: true
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
+    | `status` | `success` when the OTP is resent. |
     | `message` | OTP resent successfully. |
+    | `attemptsLeft` | Attempts left after the resend. |
+    | `isSupported` | Returned with the resend result. The sample value is `true`. |
 
 
   </Tab>

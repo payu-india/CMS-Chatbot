@@ -189,7 +189,13 @@ No body field is required. vendorTransactionId, soundBoxTerminalId, expiryTime, 
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-    | `status` | Returned on the dynamic QR payload. |
-    | `result` | Object that includes qrString. |
+    | `status` | Returned on the dynamic QR payload. The sample value is `success`. |
+    | `result` | Object that includes `qrString`. Parameter descriptions are explained in the [`result` Object Parameters](https://docs.payu.in/reference/partner-dbqr-api#result-object-parameters) section. |
+
+### `result` Object
+
+| **Parameter** | **Description** |
+| :------------ | :-------------- |
+| `qrString` | QR string returned inside `result`. |
   </Tab>
 </Tabs>

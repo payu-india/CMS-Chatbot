@@ -132,7 +132,8 @@ hidden: true
         {
           "payment_id": "403993715521855092",
           "status": "success",
-          "method": "UPI"
+          "method": "UPI",
+          "pg_error_message": ""
         }
       ]
     }

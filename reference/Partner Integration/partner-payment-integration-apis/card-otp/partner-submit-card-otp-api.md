@@ -177,7 +177,10 @@ txnid is not a request field. A verified OTP returns txnStatus, mihpayid, and th
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-    | `txnStatus` | Returned when the OTP is verified. |
+    | `status` | `success` when the OTP is verified. A failure uses `failed`. |
+    | `attemptsLeft` | Attempts left after the OTP is accepted or rejected. |
+    | `isSupported` | Returned with the OTP result. The sample value is `true`. |
+    | `txnStatus` | Returned when the OTP is verified. The sample value is `success`. |
     | `mihpayid` | PayU payment id returned when the OTP is verified. |
     | `message` | OTP verified successfully. |
 
