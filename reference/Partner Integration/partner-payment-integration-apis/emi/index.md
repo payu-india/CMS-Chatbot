@@ -1,5 +1,5 @@
 ---
-title: EMI [New]
+title: EMI
 excerpt: Get an EMI amount, the bins eligible for EMI, or a calculated EMI plan.
 deprecated: false
 hidden: false
