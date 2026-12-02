@@ -1,5 +1,7 @@
 ---
-updatedAt: 2026-12-01T09:45:00.000Z
+title: Get Payment Link Metadata
+excerpt: Use this endpoint to read payment link metadata.
+updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 

@@ -1,5 +1,7 @@
 ---
-updatedAt: 2026-12-01T09:45:00.000Z
+title: Receive a Server-to-Server Payment Result
+excerpt: Use this endpoint to receive the server-to-server payment result.
+updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 

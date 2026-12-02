@@ -1,5 +1,7 @@
 ---
-updatedAt: 2026-12-01T09:45:00.000Z
+title: Verify a Payment Link Transaction
+excerpt: Use this endpoint to verify a payment link transaction.
+updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 

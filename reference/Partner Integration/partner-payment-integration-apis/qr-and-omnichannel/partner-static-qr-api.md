@@ -1,5 +1,7 @@
 ---
-updatedAt: 2026-12-01T09:45:00.000Z
+title: Create a Static QR
+excerpt: Use this endpoint to create a reusable static QR for a merchant VPA.
+updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 

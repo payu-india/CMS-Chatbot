@@ -1,5 +1,7 @@
 ---
-updatedAt: 2026-12-01T09:45:00.000Z
+title: Submit a Card OTP
+excerpt: Use this endpoint to submit the card OTP for a payment.
+updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 

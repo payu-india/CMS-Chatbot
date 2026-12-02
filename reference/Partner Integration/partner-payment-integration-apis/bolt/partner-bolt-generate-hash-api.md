@@ -1,5 +1,7 @@
 ---
-updatedAt: 2026-12-01T09:45:00.000Z
+title: Generate a Bolt Hash
+excerpt: Use this endpoint to generate the hash used to launch Bolt.
+updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 

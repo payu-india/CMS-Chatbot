@@ -1,5 +1,7 @@
 ---
-updatedAt: 2026-12-01T09:45:00.000Z
+title: Get Eligible EMI Bins
+excerpt: Use this endpoint to get eligible EMI bins for a merchant.
+updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 

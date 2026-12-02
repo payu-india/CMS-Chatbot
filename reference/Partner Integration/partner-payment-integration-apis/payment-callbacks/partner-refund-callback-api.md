@@ -1,95 +1,238 @@
 ---
-title: Partner Refund Callback API [New]
-deprecated: false
+title: Receive a Refund Result
+excerpt: Use this endpoint to receive a refund notification.
+updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
-link:
-  new_tab: false
-metadata:
-  robots: index
 ---
-PayU receives the refund notification at POST /partner/refundCallback. PartnerController accepts a JSON object. RefundCallbackDTO is the non-migrated shape. RefundCallbackMigratedDTO is the migrated shape (paymentId, refundId, refundAmount, refundStatus). Both sets are listed. No field is required by the controller.
+
+# Receive a Refund Result
+
+No field is required. The body may be the standard refund callback or the migrated shape with paymentId, refundId, refundAmount, and refundStatus.
+
+Use this endpoint to receive a refund notification.
+
+<Cards>
+  <Card title="Method">
+    POST
+  </Card>
+
+  <Card title="Endpoint">
+    /partner/refundCallback
+  </Card>
+</Cards>
+
+***
 
 ## Environment
 
-| Environment    | Method | URL |
-| :------------- | :----- | :-- |
-| **Test**       | `POST` | `https://test-partnerapilayer.payu.in/apilayer/partner/refundCallback` |
-| **Production** | `POST` | `https://api.payu.in/partner/refundCallback` |
+| **Environment**        | **URL** |
+| :--------------------- | :------ |
+| Test Environment       | `https://test-partnerapilayer.payu.in/apilayer/partner/refundCallback` |
+| Production Environment | `https://api.payu.in/partner/refundCallback` |
 
-## Request parameters
+***
 
-### Request headers
+## Sample Request
 
-| **Parameter** | **Description** | **Example** |
-| :------------ | :-------------- | :---------- |
-| Content-Type<br />**mandatory** | `String` Send the body as `application/json`. | application/json |
+<Tabs>
+  <Tab title="Request Payload">
+    ```curl
+    curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/refundCallback' \
+    --header 'Content-Type: application/json' \
+    --data-raw '{
+      "mihpayid": "403993715521855092",
+      "request_id": "REQ1001",
+      "amt": "100.00",
+      "status": "success",
+      "token": "refund_token_001",
+      "bank_ref_num": "1234567890",
+      "bank_arn": "ARN1001",
+      "refund_mode": "CC",
+      "action": "refund",
+      "merchantTxnId": "TXN1001",
+      "partnerName": "Partner",
+      "remark": "Refund completed",
+      "key": "smsPlusDemo",
+      "additionalValue1": "value1",
+      "additionalValue2": "value2",
+      "paymentId": "403993715521855092",
+      "refundId": "REF1001",
+      "refundAmount": "100.00",
+      "refundStatus": "Refund Completed",
+      "notificationId": "NOTIF1001",
+      "completedOn": "2026-11-25T10:00:00",
+      "addedOn": "2026-11-25T09:00:00"
+    }'
+    ```
+    ```java
+    import java.net.URI;
+    import java.net.http.HttpClient;
+    import java.net.http.HttpRequest;
+    import java.net.http.HttpResponse;
 
-### Request body
+    public class PartnerRequest {
+      public static void main(String[] args) throws Exception {
+        String body = "{\"mihpayid\": \"403993715521855092\", \"request_id\": \"REQ1001\", \"amt\": \"100.00\", \"status\": \"success\", \"token\": \"refund_token_001\", \"bank_ref_num\": \"1234567890\", \"bank_arn\": \"ARN1001\", \"refund_mode\": \"CC\", \"action\": \"refund\", \"merchantTxnId\": \"TXN1001\", \"partnerName\": \"Partner\", \"remark\": \"Refund completed\", \"key\": \"smsPlusDemo\", \"additionalValue1\": \"value1\", \"additionalValue2\": \"value2\", \"paymentId\": \"403993715521855092\", \"refundId\": \"REF1001\", \"refundAmount\": \"100.00\", \"refundStatus\": \"Refund Completed\", \"notificationId\": \"NOTIF1001\", \"completedOn\": \"2026-11-25T10:00:00\", \"addedOn\": \"2026-11-25T09:00:00\"}";
+        HttpRequest request = HttpRequest.newBuilder()
+            .uri(URI.create("https://test-partnerapilayer.payu.in/apilayer/partner/refundCallback"))
+            .header("Content-Type", "application/json")
+            .method("POST", HttpRequest.BodyPublishers.ofString(body))
+            .build();
+        HttpResponse<String> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.body());
+      }
+    }
+    ```
+    ```python
+    import requests
 
-| **Parameter** | **Description** | **Example** |
-| :------------ | :-------------- | :---------- |
-| mihpayid | `String` Mihpayid | 403993715521855092 |
-| request_id | `String` Request id | REQ1001 |
-| amt | `String` Refunded amount on the non-migrated payload. | 100.00 |
-| status | `String` Non-migrated status. PartnerService treats success, queued, and failure. | success |
-| token | `String` Token | refund_token_001 |
-| bank_ref_num | `String` Bank ref num | 1234567890 |
-| bank_arn | `String` Bank arn | ARN1001 |
-| refund_mode | `String` Refund mode | CC |
-| action | `String` Action | refund |
-| merchantTxnId | `String` MerchantTxnId | TXN1001 |
-| partnerName | `String` PartnerName | Partner |
-| remark | `String` Remark | Refund completed |
-| key | `String` Key | YOUR_MERCHANT_KEY |
-| additionalValue1 | `String` AdditionalValue1 | value1 |
-| additionalValue2 | `String` AdditionalValue2 | value2 |
-| paymentId | `String` Migrated payload. Same role as mihpayid. | 403993715521855092 |
-| refundId | `String` Migrated payload. Same role as request_id. | REF1001 |
-| refundAmount | `String` RefundAmount | 100.00 |
-| refundStatus | `String` Migrated payload. Code comment says the value is Refund Completed. | Refund Completed |
-| notificationId | `String` NotificationId | NOTIF1001 |
-| completedOn | `String` CompletedOn | 2026-11-25T10:00:00 |
-| addedOn | `String` AddedOn | 2026-11-25T09:00:00 |
+    url = "https://test-partnerapilayer.payu.in/apilayer/partner/refundCallback"
+    headers = {
+        "Content-Type": "application/json"
+    }
+    payload = {
+        "mihpayid": "403993715521855092",
+        "request_id": "REQ1001",
+        "amt": "100.00",
+        "status": "success",
+        "token": "refund_token_001",
+        "bank_ref_num": "1234567890",
+        "bank_arn": "ARN1001",
+        "refund_mode": "CC",
+        "action": "refund",
+        "merchantTxnId": "TXN1001",
+        "partnerName": "Partner",
+        "remark": "Refund completed",
+        "key": "smsPlusDemo",
+        "additionalValue1": "value1",
+        "additionalValue2": "value2",
+        "paymentId": "403993715521855092",
+        "refundId": "REF1001",
+        "refundAmount": "100.00",
+        "refundStatus": "Refund Completed",
+        "notificationId": "NOTIF1001",
+        "completedOn": "2026-11-25T10:00:00",
+        "addedOn": "2026-11-25T09:00:00"
+    }
 
-## Sample request
+    response = requests.request("POST", url, headers=headers, json=payload)
+    print(response.text)
+    ```
+    ```php
+    <?php
+    $curl = curl_init();
+    curl_setopt_array($curl, [
+      CURLOPT_URL => "https://test-partnerapilayer.payu.in/apilayer/partner/refundCallback",
+      CURLOPT_CUSTOMREQUEST => "POST",
+      CURLOPT_POSTFIELDS => "{\"mihpayid\": \"403993715521855092\", \"request_id\": \"REQ1001\", \"amt\": \"100.00\", \"status\": \"success\", \"token\": \"refund_token_001\", \"bank_ref_num\": \"1234567890\", \"bank_arn\": \"ARN1001\", \"refund_mode\": \"CC\", \"action\": \"refund\", \"merchantTxnId\": \"TXN1001\", \"partnerName\": \"Partner\", \"remark\": \"Refund completed\", \"key\": \"smsPlusDemo\", \"additionalValue1\": \"value1\", \"additionalValue2\": \"value2\", \"paymentId\": \"403993715521855092\", \"refundId\": \"REF1001\", \"refundAmount\": \"100.00\", \"refundStatus\": \"Refund Completed\", \"notificationId\": \"NOTIF1001\", \"completedOn\": \"2026-11-25T10:00:00\", \"addedOn\": \"2026-11-25T09:00:00\"}",
+      CURLOPT_HTTPHEADER => ["Content-Type: application/json"],
+      CURLOPT_RETURNTRANSFER => true,
+    ]);
+    echo curl_exec($curl);
+    curl_close($curl);
+    ```
+    ```javascript
+    const response = await fetch("https://test-partnerapilayer.payu.in/apilayer/partner/refundCallback", {
+      method: "POST",
+      headers: {
+      "Content-Type": "application/json"
+    },
+      body: JSON.stringify({
+      "mihpayid": "403993715521855092",
+      "request_id": "REQ1001",
+      "amt": "100.00",
+      "status": "success",
+      "token": "refund_token_001",
+      "bank_ref_num": "1234567890",
+      "bank_arn": "ARN1001",
+      "refund_mode": "CC",
+      "action": "refund",
+      "merchantTxnId": "TXN1001",
+      "partnerName": "Partner",
+      "remark": "Refund completed",
+      "key": "smsPlusDemo",
+      "additionalValue1": "value1",
+      "additionalValue2": "value2",
+      "paymentId": "403993715521855092",
+      "refundId": "REF1001",
+      "refundAmount": "100.00",
+      "refundStatus": "Refund Completed",
+      "notificationId": "NOTIF1001",
+      "completedOn": "2026-11-25T10:00:00",
+      "addedOn": "2026-11-25T09:00:00"
+    })
+    });
+    console.log(await response.text());
+    ```
+    ```csharp
+    using var client = new HttpClient();
+    var request = new HttpRequestMessage(HttpMethod.Post, "https://test-partnerapilayer.payu.in/apilayer/partner/refundCallback");
 
-```curl
-curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/refundCallback' \
---header 'Content-Type: application/json' \
---data '{
-  "mihpayid": "403993715521855092",
-  "request_id": "REQ1001",
-  "amt": "100.00",
-  "status": "success",
-  "token": "refund_token_001",
-  "bank_ref_num": "1234567890",
-  "bank_arn": "ARN1001",
-  "refund_mode": "CC",
-  "action": "refund",
-  "merchantTxnId": "TXN1001",
-  "partnerName": "Partner",
-  "remark": "Refund completed",
-  "key": "YOUR_MERCHANT_KEY",
-  "additionalValue1": "value1",
-  "additionalValue2": "value2",
-  "paymentId": "403993715521855092",
-  "refundId": "REF1001",
-  "refundAmount": "100.00",
-  "refundStatus": "Refund Completed",
-  "notificationId": "NOTIF1001",
-  "completedOn": "2026-11-25T10:00:00",
-  "addedOn": "2026-11-25T09:00:00"
-}'
-```
+    request.Content = new StringContent("{\"mihpayid\": \"403993715521855092\", \"request_id\": \"REQ1001\", \"amt\": \"100.00\", \"status\": \"success\", \"token\": \"refund_token_001\", \"bank_ref_num\": \"1234567890\", \"bank_arn\": \"ARN1001\", \"refund_mode\": \"CC\", \"action\": \"refund\", \"merchantTxnId\": \"TXN1001\", \"partnerName\": \"Partner\", \"remark\": \"Refund completed\", \"key\": \"smsPlusDemo\", \"additionalValue1\": \"value1\", \"additionalValue2\": \"value2\", \"paymentId\": \"403993715521855092\", \"refundId\": \"REF1001\", \"refundAmount\": \"100.00\", \"refundStatus\": \"Refund Completed\", \"notificationId\": \"NOTIF1001\", \"completedOn\": \"2026-11-25T10:00:00\", \"addedOn\": \"2026-11-25T09:00:00\"}", System.Text.Encoding.UTF8, "application/json");
+    var response = await client.SendAsync(request);
+    Console.WriteLine(await response.Content.ReadAsStringAsync());
+    ```
+    ```ruby
+    require "net/http"
+    require "json"
+    uri = URI("https://test-partnerapilayer.payu.in/apilayer/partner/refundCallback")
+    request = Net::HTTP::Post.new(uri)
+    request["Content-Type"] = "application/json"
+    request.body = {"mihpayid": "403993715521855092", "request_id": "REQ1001", "amt": "100.00", "status": "success", "token": "refund_token_001", "bank_ref_num": "1234567890", "bank_arn": "ARN1001", "refund_mode": "CC", "action": "refund", "merchantTxnId": "TXN1001", "partnerName": "Partner", "remark": "Refund completed", "key": "smsPlusDemo", "additionalValue1": "value1", "additionalValue2": "value2", "paymentId": "403993715521855092", "refundId": "REF1001", "refundAmount": "100.00", "refundStatus": "Refund Completed", "notificationId": "NOTIF1001", "completedOn": "2026-11-25T10:00:00", "addedOn": "2026-11-25T09:00:00"}.to_json
+    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == "https") { |http| http.request(request) }
+    puts response.body
+    ```
+  </Tab>
 
-## Response parameters
+  <Tab title="Parameters and Description">
+    <Callout icon="fad fa-table" theme="success">
+      ### **Mandatory Parameters**
 
-| HTTP status | Description |
-| :---------- | :---------- |
+      Parameters marked with <RequiredStar /> are mandatory.
+    </Callout>
+
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+| <RequiredStar param="Content-Type" /> | `string` Send the body as `application/json`. |
+| `mihpayid` | `string` Mihpayid. |
+| `request_id` | `string` Request id. |
+| `amt` | `string` Refunded amount on the non-migrated payload. |
+| `status` | `string` Non-migrated status. PartnerService treats success, queued, and failure. |
+| `token` | `string` Token. |
+| `bank_ref_num` | `string` Bank ref num. |
+| `bank_arn` | `string` Bank arn. |
+| `refund_mode` | `string` Refund mode. |
+| `action` | `string` Action. |
+| `merchantTxnId` | `string` MerchantTxnId. |
+| `partnerName` | `string` PartnerName. |
+| `remark` | `string` Remark. |
+| `key` | `string` Key. |
+| `additionalValue1` | `string` AdditionalValue1. |
+| `additionalValue2` | `string` AdditionalValue2. |
+| `paymentId` | `string` Migrated payload. Same role as mihpayid. |
+| `refundId` | `string` Migrated payload. Same role as request_id. |
+| `refundAmount` | `string` RefundAmount. |
+| `refundStatus` | `string` Migrated payload. Code comment says the value is Refund Completed. |
+| `notificationId` | `string` NotificationId. |
+| `completedOn` | `string` CompletedOn. |
+| `addedOn` | `string` AddedOn. |
+  </Tab>
+</Tabs>
+
+***
+
+## Sample Response
+
+<Tabs>
+  <Tab title="Response Payload">
+    ```text Response
+    processRefundCallbackResponse returns void. PayU does not document a JSON acknowledgement body.
+    ```
+  </Tab>
+
+  <Tab title="Parameters and Description">
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
 | `200` | processRefundCallbackResponse returns void. PayU does not document a JSON acknowledgement body. |
-
-## Sample response
-
-### HTTP 200
-
-processRefundCallbackResponse returns void. PayU does not document a JSON acknowledgement body.
+  </Tab>
+</Tabs>

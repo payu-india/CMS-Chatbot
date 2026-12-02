@@ -1,5 +1,7 @@
 ---
-updatedAt: 2026-12-01T09:45:00.000Z
+title: Start a Payment Link Payment
+excerpt: Use this endpoint to start a payment from a payment link.
+updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 

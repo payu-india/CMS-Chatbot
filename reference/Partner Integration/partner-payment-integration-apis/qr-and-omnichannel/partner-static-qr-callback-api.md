@@ -1,5 +1,7 @@
 ---
-updatedAt: 2026-12-01T09:45:00.000Z
+title: Receive a Static QR Result
+excerpt: Use this endpoint to receive a static QR payment result.
+updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 

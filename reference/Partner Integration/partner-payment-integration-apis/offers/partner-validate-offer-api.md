@@ -1,5 +1,7 @@
 ---
-updatedAt: 2026-12-01T09:45:00.000Z
+title: Validate a Payment Offer
+excerpt: Use this endpoint to validate an offer before payment.
+updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 

@@ -1,5 +1,7 @@
 ---
-updatedAt: 2026-12-01T09:45:00.000Z
+title: Initiate an Omnichannel Payment
+excerpt: Use this endpoint to initiate an omnichannel payment.
+updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
