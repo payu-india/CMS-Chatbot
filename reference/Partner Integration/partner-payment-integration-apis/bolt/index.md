@@ -1,5 +1,5 @@
 ---
-title: Bolt [New]
+title: Bolt
 excerpt: >-
   Generate the Bolt checkout hash payload, and receive the Bolt payment
   postback.
