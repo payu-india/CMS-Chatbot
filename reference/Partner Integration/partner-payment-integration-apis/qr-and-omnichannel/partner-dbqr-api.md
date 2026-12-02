@@ -189,6 +189,7 @@ No body field is required. vendorTransactionId, soundBoxTerminalId, expiryTime, 
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | Dynamic QR payload. The published page returns status and result.qrString. |
+    | `status` | Returned on the dynamic QR payload. |
+    | `result` | Object that includes qrString. |
   </Tab>
 </Tabs>

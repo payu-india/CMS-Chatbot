@@ -163,8 +163,6 @@ merchant_id, txnid, pg, bankcode, and card fields are not on this request.
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | Downstream payment-link transaction response, after processTxnDataResponseAndInitiatePayment. |
-| `401` | Invalid bearer token. |
 
 
   </Tab>

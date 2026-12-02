@@ -162,19 +162,12 @@ merchant_id must be digits. bankcode and tenure are not checked in this method.
       "error": "merchant_id or amount param is missing in body"
     }
     ```
-    ```json Error Response
-    {
-      "error": "Invalid Auth token"
-    }
-    ```
+
   </Tab>
 
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | EMI interest service JSON, passed through. |
-| `400` | merchant_id or amount is missing, or merchant_id is not digits. |
-| `401` | Invalid bearer token. |
 
 
   </Tab>

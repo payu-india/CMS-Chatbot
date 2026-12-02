@@ -190,24 +190,15 @@ hidden: true
       "merchantVpa": "merchant@payu"
     }
     ```
-    ```json Error Response
-    {
-      "error": "merchantVpa is required in request body"
-    }
-    ```
-    ```json Error Response
-    {
-      "error": "Invalid Hash"
-    }
-    ```
+
   </Tab>
 
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | Stored or newly created QR. Cache payload fields are qrString, qrId, and merchantVpa. |
-| `400` | merchantVpa is missing, or the merchant id is unknown. |
-| `403` | X-Partner-Hash did not match. |
+    | `qrString` | QR string returned for a cached success. |
+    | `qrId` | QR id returned for a cached success. |
+    | `merchantVpa` | Merchant VPA returned for a cached success. |
 
 
   </Tab>

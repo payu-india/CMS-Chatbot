@@ -158,19 +158,12 @@ pg and offer_type are not read. The request is forwarded to the eligible-bins se
       "error": "merchant_id, type and var2 param are mandatory params"
     }
     ```
-    ```json Error Response
-    {
-      "error": "Invalid Auth token"
-    }
-    ```
+
   </Tab>
 
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | Eligible-bins service JSON, passed through. |
-| `400` | merchant_id, type, or var2 is missing. |
-| `401` | Invalid bearer token. |
 
 
   </Tab>

@@ -257,8 +257,6 @@ PayU returns an empty HTTP 200 after it notifies the partner webhook. That webho
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | PayU accepted the postback. paymentCallback returns an empty 200 body. |
-| `400` | paymentCallback returns this when payment status validation fails. |
 
 
   </Tab>

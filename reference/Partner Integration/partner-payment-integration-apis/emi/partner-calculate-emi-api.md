@@ -162,19 +162,12 @@ merchant_id must be digits. reseller_id is removed before the downstream call, a
       "error": "merchant_id param is missing in the body"
     }
     ```
-    ```json Error Response
-    {
-      "error": "Invalid Auth token"
-    }
-    ```
+
   </Tab>
 
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | EMI calculator JSON, passed through. |
-| `400` | merchant_id is missing or not digits. |
-| `401` | Invalid bearer token. |
 
 
   </Tab>

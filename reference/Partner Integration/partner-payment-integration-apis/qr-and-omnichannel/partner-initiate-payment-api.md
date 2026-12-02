@@ -304,8 +304,6 @@ accountId is the merchant key or a numeric merchant id, and txnId, amount, and c
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | Core Payments V2 response, passed through. The Partner QR guide returns mihpayId for the next QR call. |
-| `400` | accountId is missing or the JSON is invalid. |
 
 
   </Tab>

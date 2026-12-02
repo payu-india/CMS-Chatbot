@@ -163,26 +163,13 @@ hidden: true
       "isSupported": true
     }
     ```
-    ```json Error Response
-    {
-      "errors": [
-        "reference_id is mandatory."
-      ]
-    }
-    ```
-    ```json Error Response
-    {
-      "error": "Invalid Auth token"
-    }
-    ```
+
   </Tab>
 
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | OTP resent. |
-| `400` | Validation failed or the resend was rejected. |
-| `401` | Invalid bearer token. |
+    | `message` | OTP resent successfully. |
 
 
   </Tab>

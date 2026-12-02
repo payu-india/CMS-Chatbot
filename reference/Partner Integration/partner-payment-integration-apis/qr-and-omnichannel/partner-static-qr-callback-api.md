@@ -179,8 +179,6 @@ A blank field4 (merchant VPA) or a blank key is rejected, and a blank txnid is n
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | Accepted, including a duplicate txnid. Empty body. |
-| `400` | field4 or key is missing, or no static QR is registered for the VPA. |
 
 
   </Tab>

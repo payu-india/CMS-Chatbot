@@ -171,33 +171,15 @@ txnid is not a request field. A verified OTP returns txnStatus, mihpayid, and th
       "message": "OTP verified successfully"
     }
     ```
-    ```json Error Response
-    {
-      "errors": [
-        "reference_id is mandatory."
-      ]
-    }
-    ```
-    ```json Error Response
-    {
-      "status": "failed",
-      "message": "Invalid OTP",
-      "attemptsLeft": 2
-    }
-    ```
-    ```json Error Response
-    {
-      "error": "Invalid Auth token"
-    }
-    ```
+
   </Tab>
 
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | OTP accepted. |
-| `400` | Validation failed, or the OTP was rejected with attempts left. |
-| `401` | Invalid bearer token. |
+    | `txnStatus` | Returned when the OTP is verified. |
+    | `mihpayid` | PayU payment id returned when the OTP is verified. |
+    | `message` | OTP verified successfully. |
 
 
   </Tab>

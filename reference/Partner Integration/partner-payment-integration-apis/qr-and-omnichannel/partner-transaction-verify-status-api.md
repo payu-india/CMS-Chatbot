@@ -174,6 +174,5 @@ The body is not validated. txnId is forwarded with the rest of the body to the B
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | Bharat QR status JSON, passed through. |
   </Tab>
 </Tabs>

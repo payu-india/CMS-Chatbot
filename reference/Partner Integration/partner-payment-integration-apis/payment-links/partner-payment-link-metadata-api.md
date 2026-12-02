@@ -134,11 +134,7 @@ merchant_id and txnid are not read.
       "expiry_time": 1735689600
     }
     ```
-    ```json Error Response
-    {
-      "error": "Invalid Auth token"
-    }
-    ```
+
   </Tab>
 
   <Tab title="Parameters and Description">

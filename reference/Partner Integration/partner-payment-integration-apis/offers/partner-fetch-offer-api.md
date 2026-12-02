@@ -218,19 +218,12 @@ hidden: true
       ]
     }
     ```
-    ```json Error Response
-    {
-      "error": "Invalid Auth token"
-    }
-    ```
+
   </Tab>
 
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | Offers service JSON, passed through. The partner layer does not define an offers array schema. |
-| `400` | Validation failed. Body is `errors`, a list of bean-validation messages. |
-| `401` | Invalid bearer token. |
 
 
   </Tab>

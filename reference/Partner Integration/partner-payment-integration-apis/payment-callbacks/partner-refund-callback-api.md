@@ -229,6 +229,5 @@ No field is required. The body may be the standard refund callback or the migrat
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | processRefundCallbackResponse returns void. PayU does not document a JSON acknowledgement body. |
   </Tab>
 </Tabs>

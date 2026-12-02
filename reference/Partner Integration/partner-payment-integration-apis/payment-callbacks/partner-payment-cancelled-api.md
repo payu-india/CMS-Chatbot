@@ -255,6 +255,5 @@ PayU receives this post when the customer cancels.
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `302` | processPaymentCompletion and processPaymentCancelled write the HTTP response and redirect the customer. They do not return a JSON body. |
   </Tab>
 </Tabs>

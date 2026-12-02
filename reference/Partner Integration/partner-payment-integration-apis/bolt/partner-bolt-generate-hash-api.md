@@ -257,18 +257,7 @@ The 200 body is the launch payload, and only non-null fields are serialized. The
       "furl": "https://merchant.example.com/failure"
     }
     ```
-    ```json Error Response
-    {
-      "errors": [
-        "txnid is mandatory param."
-      ]
-    }
-    ```
-    ```json Error Response
-    {
-      "error": "Invalid Auth token"
-    }
-    ```
+
   </Tab>
 
   <Tab title="Parameters and Description">

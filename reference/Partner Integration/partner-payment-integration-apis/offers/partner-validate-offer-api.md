@@ -308,19 +308,12 @@ txnid, offerKey, and bankcode are not fields. Offer keys are sent as offerKeys, 
       ]
     }
     ```
-    ```json Error Response
-    {
-      "error": "Invalid Auth token"
-    }
-    ```
+
   </Tab>
 
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | Offers validate JSON, passed through. |
-| `400` | Bean validation failed. |
-| `401` | Invalid bearer token. |
 
 
   </Tab>

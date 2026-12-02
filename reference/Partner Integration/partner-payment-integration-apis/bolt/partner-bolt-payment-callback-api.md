@@ -255,6 +255,5 @@ The handler accepts the same form postback fields as the standard payment callba
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
-| `200` | BoltHashController.paymentCallback returns an empty body. |
   </Tab>
 </Tabs>
