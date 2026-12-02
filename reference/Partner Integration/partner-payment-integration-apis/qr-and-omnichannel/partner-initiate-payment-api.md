@@ -301,12 +301,6 @@ Use this endpoint to initiate an omnichannel payment. accountId is the merchant 
     ```
   </Tab>
 
-  <Tab title="Parameters and Description">
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-
-
-  </Tab>
 </Tabs>
 
 ***

@@ -254,12 +254,6 @@ Use this endpoint to receive the server-to-server payment result. PayU returns a
     ```
   </Tab>
 
-  <Tab title="Parameters and Description">
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-
-
-  </Tab>
 </Tabs>
 
 ***

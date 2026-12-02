@@ -252,8 +252,4 @@ Use this endpoint to receive a cancelled hosted-checkout result. PayU receives t
     ```
   </Tab>
 
-  <Tab title="Parameters and Description">
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-  </Tab>
 </Tabs>

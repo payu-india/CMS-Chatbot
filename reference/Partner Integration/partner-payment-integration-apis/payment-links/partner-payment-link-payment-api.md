@@ -160,12 +160,6 @@ Use this endpoint to start a payment from a payment link. merchant_id, txnid, pg
     ```
   </Tab>
 
-  <Tab title="Parameters and Description">
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-
-
-  </Tab>
 </Tabs>
 
 ***

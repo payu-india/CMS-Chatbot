@@ -252,8 +252,4 @@ Use this endpoint to receive a failed hosted-checkout result. error and error_Me
     ```
   </Tab>
 
-  <Tab title="Parameters and Description">
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-  </Tab>
 </Tabs>

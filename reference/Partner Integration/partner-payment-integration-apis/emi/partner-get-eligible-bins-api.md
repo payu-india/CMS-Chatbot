@@ -5,7 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-Use this endpoint to get eligible EMI bins for a merchant. pg and offer_type are not read. The request is forwarded to the eligible-bins service.
+Use this endpoint to get eligible EMI bins for a merchant. pg and offer_type are not read. A success body is the eligibleBinsForEMI response, returned unchanged.
 
 <Cards>
   <Card title="Method">
@@ -161,12 +161,6 @@ Use this endpoint to get eligible EMI bins for a merchant. pg and offer_type are
 
   </Tab>
 
-  <Tab title="Parameters and Description">
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-
-
-  </Tab>
 </Tabs>
 
 ***

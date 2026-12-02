@@ -252,8 +252,4 @@ Use this endpoint to receive a successful hosted-checkout result. This is not a 
     ```
   </Tab>
 
-  <Tab title="Parameters and Description">
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-  </Tab>
 </Tabs>

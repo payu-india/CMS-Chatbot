@@ -223,12 +223,6 @@ Use this endpoint to fetch payment offers for a merchant.
 
   </Tab>
 
-  <Tab title="Parameters and Description">
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-
-
-  </Tab>
 </Tabs>
 
 ***

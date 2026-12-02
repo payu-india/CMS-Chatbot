@@ -171,8 +171,4 @@ Use this endpoint to verify an omnichannel transaction. The body is not validate
     ```
   </Tab>
 
-  <Tab title="Parameters and Description">
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-  </Tab>
 </Tabs>

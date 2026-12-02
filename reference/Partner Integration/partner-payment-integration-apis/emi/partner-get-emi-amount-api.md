@@ -5,7 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-Use this endpoint to get the EMI amount for a merchant. merchant_id must be digits. bankcode and tenure are not checked in this method.
+Use this endpoint to get the EMI amount for a merchant. merchant_id must be digits. bankcode and tenure are not checked in this method. A success body is the getEmiAmountAccordingToInterest response, returned unchanged.
 
 <Cards>
   <Card title="Method">
@@ -157,9 +157,26 @@ Use this endpoint to get the EMI amount for a merchant. merchant_id must be digi
 
 <Tabs>
   <Tab title="Response Payload">
-    ```json Error Response
+    ```json Success Response
     {
-      "error": "merchant_id or amount param is missing in body"
+      "7": {
+        "EMIA3": {
+          "transactionAmount": 100000,
+          "paybackAmount": 0,
+          "loanAmount": 100000,
+          "emiAmount": 33333.33,
+          "additionalCost": "0.00",
+          "emiMdrNote": null,
+          "emiBankInterest": 16,
+          "bankRate": null,
+          "bankCharge": 0,
+          "amount": 33333.33,
+          "card_type": "credit card",
+          "emi_value": 34226.15,
+          "emi_interest_paid": 2678.44,
+          "tenure": "03 months"
+        }
+      }
     }
     ```
 
@@ -168,8 +185,32 @@ Use this endpoint to get the EMI amount for a merchant. merchant_id must be digi
   <Tab title="Parameters and Description">
     | **Parameter** | **Description** |
     | :------------ | :-------------- |
+    | `7` | Tenure-code key. The sample uses `7`. Each value is an object of EMI codes. Parameter descriptions are explained in the [`7` Object Parameters](https://docs.payu.in/reference/partner-get-emi-amount-api#7-object-parameters) section. |
 
+### `7` Object
 
+| **Parameter** | **Description** |
+| :------------ | :-------------- |
+| `EMIA3` | EMI code for one plan. Other EMI codes use the same fields. Parameter descriptions are explained in the [`EMIA3` Object Parameters](https://docs.payu.in/reference/partner-get-emi-amount-api#emia3-object-parameters) section. |
+
+### `EMIA3` Object
+
+| **Parameter** | **Description** |
+| :------------ | :-------------- |
+| `transactionAmount` | The transaction amount that will be converted into EMI. |
+| `paybackAmount` | The amount to be paid back over the EMI tenure, including interest. |
+| `loanAmount` | The loan amount that needs to be converted as EMI. |
+| `emiAmount` | The amount that needs to be converted as EMI. |
+| `additionalCost` | The processing fee or additional cost for processing the EMI, excluding interest. |
+| `emiMdrNote` | The EMI merchant discount rate note, when one applies. |
+| `emiBankInterest` | Bank interest for the EMI plan. The sample value is 16. |
+| `bankRate` | The interest rate in percentage for the EMI, excluding the processing fee. |
+| `bankCharge` | The bank charges for the EMI transaction. |
+| `amount` | The principal part of the EMI. |
+| `card_type` | The card type used by the customer. `credit card` or `debit card`. |
+| `emi_value` | The amount to be paid per EMI. |
+| `emi_interest_paid` | The total interest paid for all the EMIs. |
+| `tenure` | The tenure for the EMI. The sample value is `03 months`. |
   </Tab>
 </Tabs>
 

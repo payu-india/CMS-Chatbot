@@ -176,12 +176,6 @@ Use this endpoint to receive a static QR payment result. A blank field4 (merchan
     ```
   </Tab>
 
-  <Tab title="Parameters and Description">
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-
-
-  </Tab>
 </Tabs>
 
 ***

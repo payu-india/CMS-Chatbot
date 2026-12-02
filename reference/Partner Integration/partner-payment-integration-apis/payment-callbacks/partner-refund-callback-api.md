@@ -226,8 +226,4 @@ Use this endpoint to receive a refund notification. No field is required. The bo
     ```
   </Tab>
 
-  <Tab title="Parameters and Description">
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-  </Tab>
 </Tabs>

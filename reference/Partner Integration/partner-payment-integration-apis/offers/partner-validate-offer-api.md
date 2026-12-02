@@ -311,12 +311,6 @@ Use this endpoint to validate an offer before payment. txnid, offerKey, and bank
 
   </Tab>
 
-  <Tab title="Parameters and Description">
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-
-
-  </Tab>
 </Tabs>
 
 ***

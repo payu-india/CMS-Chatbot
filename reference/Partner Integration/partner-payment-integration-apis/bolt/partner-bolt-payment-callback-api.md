@@ -252,8 +252,4 @@ Use this endpoint to receive a Bolt payment result. The handler accepts the same
     ```
   </Tab>
 
-  <Tab title="Parameters and Description">
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-  </Tab>
 </Tabs>
