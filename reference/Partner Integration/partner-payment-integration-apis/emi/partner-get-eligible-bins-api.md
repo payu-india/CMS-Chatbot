@@ -5,7 +5,7 @@ hidden: true
 
 # Get Eligible EMI Bins
 
-Get eligible EMI bins for a merchant. merchant_id, type, and var2 are required. pg and offer_type are not read. The request is forwarded to the eligible-bins service.
+pg and offer_type are not read. The request is forwarded to the eligible-bins service.
 
 Use this endpoint to get eligible EMI bins for a merchant.
 

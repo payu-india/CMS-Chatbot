@@ -5,7 +5,7 @@ hidden: true
 
 # Calculate EMI
 
-Calculate EMI for a merchant. merchant_id is required and must be digits. reseller_id is removed before the downstream call. Other fields are forwarded after merchant_id is removed. amount and bankcode are not validated here.
+merchant_id must be digits. reseller_id is removed before the downstream call, and amount and bankcode are not validated here.
 
 Use this endpoint to calculate EMI for a merchant.
 

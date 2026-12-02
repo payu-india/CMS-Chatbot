@@ -5,7 +5,7 @@ hidden: true
 
 # Get Payment Link Metadata
 
-Read payment link metadata. The query parameter is payment_link. merchant_id and txnid are not read. The JSON returned is amount, currency, description, payment_link_id, payment_link_status, and expiry_time.
+merchant_id and txnid are not read.
 
 Use this endpoint to read payment link metadata.
 

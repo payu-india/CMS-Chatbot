@@ -5,7 +5,7 @@ hidden: true
 
 # Start a Payment Link Payment
 
-Start a payment from a payment link. The fields are payment_link_id, phone_number, and redirect_url. payment_link_id and phone_number are required. phone_number must match `(^$|[0-9]{5,16})`. merchant_id, txnid, pg, bankcode, and card fields are not on this request.
+merchant_id, txnid, pg, bankcode, and card fields are not on this request.
 
 Use this endpoint to start a payment from a payment link.
 

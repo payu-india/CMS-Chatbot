@@ -5,8 +5,6 @@ hidden: true
 
 # Verify a Payment Link Transaction
 
-Verify a payment link transaction. Query parameters order_ref_id and payment_link_id are both required. The response keys are order_ref_id, payment_link_id, order_status, and payments. Each payment item has payment_id, status, method, and pg_error_message.
-
 Use this endpoint to verify a payment link transaction.
 
 <Cards>

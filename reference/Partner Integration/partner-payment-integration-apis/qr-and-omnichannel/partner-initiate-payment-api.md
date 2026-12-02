@@ -5,9 +5,9 @@ hidden: true
 
 # Initiate an Omnichannel Payment
 
-Initiate an omnichannel payment. Required headers are X-PayU-Reseller-UUID, X-Partner-Token, and Authorization. accountId is required and is the merchant key or a numeric merchant id. txnId, amount, and callBackActions successAction and failureAction are read when present and are not rejected when absent. The body is forwarded to Core Payments POST /v2/payments.
+accountId is the merchant key or a numeric merchant id, and txnId, amount, and callback actions are not rejected when absent. The body is forwarded to Core Payments POST /v2/payments.
 
-Use this endpoint to initiate an omnichannel payment. The body is forwarded to Core Payments POST /v2/payments.
+Use this endpoint to initiate an omnichannel payment.
 
 <Cards>
   <Card title="Method">

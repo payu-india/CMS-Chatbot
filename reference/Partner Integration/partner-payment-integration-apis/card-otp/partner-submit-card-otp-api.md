@@ -5,7 +5,7 @@ hidden: true
 
 # Submit a Card OTP
 
-Submit the card OTP for a payment. Required fields are merchant_id, reseller_id, hash, reference_id, and otp. txnid is not a field. A verified OTP returns txnStatus, mihpayid, and the message "OTP verified successfully". Failures use status "failed" and a message.
+txnid is not a request field. A verified OTP returns txnStatus, mihpayid, and the message "OTP verified successfully".
 
 Use this endpoint to submit the card OTP for a payment.
 

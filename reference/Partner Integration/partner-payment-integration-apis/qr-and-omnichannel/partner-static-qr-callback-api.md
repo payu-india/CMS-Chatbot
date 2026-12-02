@@ -5,7 +5,7 @@ hidden: true
 
 # Receive a Static QR Result
 
-PayU receives the static QR payment result on this route. A blank field4 (merchant VPA) or a blank key is rejected. txnid is used only to detect a duplicate callback. A blank txnid is not rejected. The hash is the standard PayU response hash checked with validatePayUBizResponseHash and the merchant salt.
+A blank field4 (merchant VPA) or a blank key is rejected, and a blank txnid is not. The hash is the standard PayU response hash checked with the merchant salt.
 
 Use this endpoint to receive a static QR payment result.
 

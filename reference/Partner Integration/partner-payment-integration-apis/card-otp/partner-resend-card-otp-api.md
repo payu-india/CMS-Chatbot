@@ -5,8 +5,6 @@ hidden: true
 
 # Resend a Card OTP
 
-Resend the card OTP for a payment. Required fields are merchant_id, reseller_id, hash, and reference_id. On success the message is "OTP resent successfully".
-
 Use this endpoint to resend the card OTP for a payment.
 
 <Cards>

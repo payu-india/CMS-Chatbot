@@ -5,9 +5,9 @@ hidden: true
 
 # Validate a Payment Offer
 
-Validate an offer before payment. Required fields are merchant_id, reseller_id, hash, paymentDetail (category is required inside it), and userDetail (userToken is required inside it). txnid, offerKey, and bankcode are not fields. Offer keys are sent as offerKeys. The response is the Offers validate JSON, passed through.
+txnid, offerKey, and bankcode are not fields. Offer keys are sent as offerKeys, and the response is the Offers validate JSON, passed through.
 
-Use this endpoint to validate an offer before payment. The response is the Offers validate JSON, passed through.
+Use this endpoint to validate an offer before payment.
 
 <Cards>
   <Card title="Method">

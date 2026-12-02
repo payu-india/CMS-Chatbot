@@ -5,8 +5,6 @@ hidden: true
 
 # Fetch Payment Offers
 
-Fetch payment offers for a merchant.
-
 Use this endpoint to fetch payment offers for a merchant.
 
 <Cards>

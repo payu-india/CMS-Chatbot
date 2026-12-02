@@ -5,7 +5,7 @@ hidden: true
 
 # Generate a Bolt Hash
 
-Generate the hash used to launch Bolt. Required headers are Authorization, X-PayU-Reseller-UUID, and X-PayU-Merchant-ID. The 200 body is the launch payload, not a status wrapper. Only non-null fields are serialized. The hash preimage is `key|txnid|amount|productinfo|firstname|email|udf1|udf2|udf3|udf4|udf5||||||SALT`, with `|additional_charges` and `|paisa_mecode` appended only when those values are present.
+The 200 body is the launch payload, and only non-null fields are serialized. The hash preimage is `key|txnid|amount|productinfo|firstname|email|udf1|udf2|udf3|udf4|udf5||||||SALT`, with `|additional_charges` and `|paisa_mecode` appended only when those values are present.
 
 Use this endpoint to generate the hash used to launch Bolt.
 

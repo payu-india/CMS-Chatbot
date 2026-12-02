@@ -5,8 +5,6 @@ hidden: true
 
 # Create a Static QR
 
-Create a reusable static QR for a merchant VPA. Required headers are X-PayU-Reseller-UUID, X-PayU-Merchant-ID, X-Partner-Token, X-Partner-Hash, and X-Partner-Request-ID. The hash is the SHA-512 of `merchantId|rawRequestBody|clientSecret`. That is not `sha512(key|reseller_id|merchant_id|salt)`. The JSON body must include merchantVpa. qrType and udf5 are stored when present. A cached success returns qrString, qrId, and merchantVpa.
-
 Use this endpoint to create a reusable static QR for a merchant VPA.
 
 <Cards>

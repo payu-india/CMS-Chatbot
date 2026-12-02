@@ -5,7 +5,7 @@ hidden: true
 
 # Get the EMI Amount
 
-Get the EMI amount for a merchant. merchant_id and amount are required, and merchant_id must be digits. The request is forwarded to the EMI-as-per-interest service. bankcode and tenure are not checked in this method.
+merchant_id must be digits. bankcode and tenure are not checked in this method.
 
 Use this endpoint to get the EMI amount for a merchant.
 
