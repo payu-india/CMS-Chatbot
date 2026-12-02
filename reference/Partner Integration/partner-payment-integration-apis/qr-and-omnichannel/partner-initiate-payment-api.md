@@ -1,8 +1,10 @@
 ---
 title: Initiate an Omnichannel Payment
-excerpt: "Initiate an omnichannel payment. The body is forwarded to Core Payments POST /v2/payments."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: >-
+  Initiate an omnichannel payment. The body is forwarded to Core Payments POST
+  /v2/payments.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to initiate an omnichannel payment. accountId is the merchant key or a numeric merchant id, and txnId, amount, and callback actions are not rejected when absent.

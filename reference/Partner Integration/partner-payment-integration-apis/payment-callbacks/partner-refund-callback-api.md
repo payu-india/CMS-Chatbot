@@ -1,8 +1,10 @@
 ---
 title: Receive a Refund Result
-excerpt: "Receive a refund notification in the standard callback shape or the migrated refund shape."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: >-
+  Receive a refund notification in the standard callback shape or the migrated
+  refund shape.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to receive a refund notification. No field is required. The body may be the standard refund callback or the migrated shape with paymentId, refundId, refundAmount, and refundStatus.

@@ -1,8 +1,8 @@
 ---
 title: Fetch Payment Offers
-excerpt: "Fetch available payment offers for a merchant."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: Fetch available payment offers for a merchant.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to fetch payment offers for a merchant.

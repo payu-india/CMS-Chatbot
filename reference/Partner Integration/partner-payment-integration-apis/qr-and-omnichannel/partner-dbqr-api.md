@@ -1,8 +1,8 @@
 ---
 title: Create a Dynamic Bharat QR
-excerpt: "Create a dynamic Bharat QR. The body is forwarded to POST /v1/partner/qr/dbqr."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: Create a dynamic Bharat QR. The body is forwarded to POST /v1/partner/qr/dbqr.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to create a dynamic Bharat QR. No body field is required. vendorTransactionId, soundBoxTerminalId, expiryTime, and mihpayId are read when present.

@@ -1,8 +1,10 @@
 ---
 title: Receive a Server-to-Server Payment Result
-excerpt: "Receive the server-to-server payment result after PayU notifies the reseller webhook."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: >-
+  Receive the server-to-server payment result after PayU notifies the reseller
+  webhook.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to receive the server-to-server payment result. PayU returns an empty HTTP 200 after it notifies the partner webhook. That webhook URL is configured for the reseller and is not this path.

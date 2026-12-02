@@ -1,10 +1,10 @@
 ---
 title: Offers [New]
 excerpt: >-
-  Fetch offers for a merchant, or validate one offer against the payment and
-  the customer.
+  Fetch offers for a merchant, or validate one offer against the payment and the
+  customer.
 deprecated: false
-hidden: true
+hidden: false
 link:
   new_tab: false
 metadata:

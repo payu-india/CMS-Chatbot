@@ -1,8 +1,10 @@
 ---
 title: Create a Static QR
-excerpt: "Create a reusable static QR for a merchant VPA. A success response returns the QR string, QR id, and merchant VPA."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: >-
+  Create a reusable static QR for a merchant VPA. A success response returns the
+  QR string, QR id, and merchant VPA.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to create a reusable static QR for a merchant VPA.

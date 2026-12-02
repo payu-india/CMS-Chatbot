@@ -1,9 +1,8 @@
 ---
 title: Card OTP [New]
-excerpt: >-
-  Submit a card OTP for a reference id, or resend that OTP.
+excerpt: Submit a card OTP for a reference id, or resend that OTP.
 deprecated: false
-hidden: true
+hidden: false
 link:
   new_tab: false
 metadata:

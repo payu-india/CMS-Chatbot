@@ -1,8 +1,10 @@
 ---
 title: Resend a Card OTP
-excerpt: "Resend the card OTP for a payment reference. On success the message is \"OTP resent successfully\"."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: >-
+  Resend the card OTP for a payment reference. On success the message is "OTP
+  resent successfully".
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to resend the card OTP for a payment.

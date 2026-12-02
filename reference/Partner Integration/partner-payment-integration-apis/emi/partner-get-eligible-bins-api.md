@@ -1,8 +1,8 @@
 ---
 title: Get Eligible EMI Bins
-excerpt: "Get eligible EMI bins for a merchant from the eligible-bins service."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: Get eligible EMI bins for a merchant from the eligible-bins service.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to get eligible EMI bins for a merchant. pg and offer_type are not read. A success body is the eligibleBinsForEMI response, returned unchanged.

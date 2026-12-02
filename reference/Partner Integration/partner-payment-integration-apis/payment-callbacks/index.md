@@ -4,7 +4,7 @@ excerpt: >-
   PayU routes for the hosted-checkout result, the server-to-server payment
   postback, and the refund notification.
 deprecated: false
-hidden: true
+hidden: false
 link:
   new_tab: false
 metadata:

@@ -1,8 +1,8 @@
 ---
 title: Start a Payment Link Payment
-excerpt: "Start a payment from an existing payment link."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: Start a payment from an existing payment link.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to start a payment from a payment link. merchant_id, txnid, pg, bankcode, and card fields are not on this request.

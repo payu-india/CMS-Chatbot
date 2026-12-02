@@ -1,8 +1,8 @@
 ---
 title: Get Payment Link Metadata
-excerpt: "Read payment link metadata, including amount, currency, status, and expiry."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: Read payment link metadata, including amount, currency, status, and expiry.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to read payment link metadata. merchant_id and txnid are not read.

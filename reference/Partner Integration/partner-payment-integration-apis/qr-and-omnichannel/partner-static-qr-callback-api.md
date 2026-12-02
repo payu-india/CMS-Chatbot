@@ -1,8 +1,8 @@
 ---
 title: Receive a Static QR Result
-excerpt: "Receive a static QR payment result for a merchant VPA."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: Receive a static QR payment result for a merchant VPA.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to receive a static QR payment result. A blank field4 (merchant VPA) or a blank key is rejected, and a blank txnid is not. The hash is the standard PayU response hash checked with the merchant salt.

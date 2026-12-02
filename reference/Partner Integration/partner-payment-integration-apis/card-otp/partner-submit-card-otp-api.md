@@ -1,8 +1,8 @@
 ---
 title: Submit a Card OTP
-excerpt: "Submit a card OTP for a payment reference."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: Submit a card OTP for a payment reference.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to submit the card OTP for a payment. txnid is not a request field — a verified OTP returns txnStatus, mihpayid, and the message "OTP verified successfully".

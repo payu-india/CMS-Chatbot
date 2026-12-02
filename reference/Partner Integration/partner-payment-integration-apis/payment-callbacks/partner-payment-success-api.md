@@ -1,8 +1,10 @@
 ---
 title: Receive a Successful Payment
-excerpt: "Receive a successful hosted-checkout result. The customer is sent to the success URL from the payment request."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: >-
+  Receive a successful hosted-checkout result. The customer is sent to the
+  success URL from the payment request.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to receive a successful hosted-checkout result. This is not a URL the partner hosts. The customer is then sent to the surl from the payment request.

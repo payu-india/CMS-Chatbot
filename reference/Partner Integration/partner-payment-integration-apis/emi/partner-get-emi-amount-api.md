@@ -1,8 +1,8 @@
 ---
 title: Get the EMI Amount
-excerpt: "Get the EMI amount for a merchant."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: Get the EMI amount for a merchant.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to get the EMI amount for a merchant. merchant_id must be digits. bankcode and tenure are not checked in this method. A success body is the getEmiAmountAccordingToInterest response, returned unchanged.

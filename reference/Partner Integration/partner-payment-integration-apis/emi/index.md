@@ -1,9 +1,8 @@
 ---
 title: EMI [New]
-excerpt: >-
-  Get an EMI amount, the bins eligible for EMI, or a calculated EMI plan.
+excerpt: Get an EMI amount, the bins eligible for EMI, or a calculated EMI plan.
 deprecated: false
-hidden: true
+hidden: false
 link:
   new_tab: false
 metadata:

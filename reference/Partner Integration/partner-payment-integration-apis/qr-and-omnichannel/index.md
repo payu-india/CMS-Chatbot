@@ -4,7 +4,7 @@ excerpt: >-
   Initiate an omnichannel payment, verify it, create a dynamic Bharat QR, or
   create and receive a static QR.
 deprecated: false
-hidden: true
+hidden: false
 link:
   new_tab: false
 metadata:

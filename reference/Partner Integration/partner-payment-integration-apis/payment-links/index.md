@@ -1,9 +1,8 @@
 ---
 title: Payment Links [New]
-excerpt: >-
-  Read a partner payment link, start payment on it, and verify that transaction.
+excerpt: Read a partner payment link, start payment on it, and verify that transaction.
 deprecated: false
-hidden: true
+hidden: false
 link:
   new_tab: false
 metadata:

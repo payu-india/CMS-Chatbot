@@ -1,8 +1,10 @@
 ---
 title: Receive a Cancelled Payment
-excerpt: "Receive a cancelled hosted-checkout result when the customer cancels the payment."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: >-
+  Receive a cancelled hosted-checkout result when the customer cancels the
+  payment.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to receive a cancelled hosted-checkout result. PayU receives this post when the customer cancels.

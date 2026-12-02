@@ -1,8 +1,10 @@
 ---
 title: Generate a Bolt Hash
-excerpt: "Generate the hash used to launch Bolt. The response body is the launch payload, and only non-null fields are serialized."
-updatedAt: 2026-12-02T03:45:00.000Z
-hidden: true
+excerpt: >-
+  Generate the hash used to launch Bolt. The response body is the launch
+  payload, and only non-null fields are serialized.
+hidden: false
+updatedAt: '2026-12-02T03:45:00.000Z'
 ---
 
 Use this endpoint to generate the hash used to launch Bolt. The hash preimage is `key|txnid|amount|productinfo|firstname|email|udf1|udf2|udf3|udf4|udf5||||||SALT`, with `|additional_charges` and `|paisa_mecode` appended only when those values are present.
