@@ -1,5 +1,5 @@
 ---
-title: Offers [New]
+title: Offers
 excerpt: >-
   Fetch offers for a merchant, or validate one offer against the payment and the
   customer.
