@@ -33,10 +33,10 @@ Use this endpoint to submit the card OTP for a payment. txnid is not a request f
 <Tabs>
   <Tab title="Request Payload">
     ```curl
-    curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/submitCardOtp' \
-    --header 'Content-Type: application/json' \
-    --header 'Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123' \
-    --data-raw '{
+    curl -X POST https://test-partnerapilayer.payu.in/apilayer/partner/submitCardOtp \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123" \
+    -d '{
       "merchant_id": 8739528,
       "reseller_id": "11ed-933c-ece48d50-a41d-023f883eb17c",
       "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

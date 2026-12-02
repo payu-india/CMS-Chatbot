@@ -33,10 +33,10 @@ Use this endpoint to start a payment from a payment link. merchant_id, txnid, pg
 <Tabs>
   <Tab title="Request Payload">
     ```curl
-    curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/payment-link/payment' \
-    --header 'Content-Type: application/json' \
-    --header 'Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123' \
-    --data-raw '{
+    curl -X POST https://test-partnerapilayer.payu.in/apilayer/partner/payment-link/payment \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123" \
+    -d '{
       "payment_link_id": "https://u.payu.in/PAYUID",
       "phone_number": "9999999999",
       "redirect_url": "https://merchant.example.com/return"

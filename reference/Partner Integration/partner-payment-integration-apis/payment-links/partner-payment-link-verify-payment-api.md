@@ -33,8 +33,8 @@ Use this endpoint to verify a payment link transaction.
 <Tabs>
   <Tab title="Request Payload">
     ```curl
-    curl --location --request GET 'https://test-partnerapilayer.payu.in/apilayer/partner/payment-link/verifyPayment?order_ref_id=ORDER_1001&payment_link_id=https://u.payu.in/PAYUID' \
-    --header 'Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123'
+    curl -X GET 'https://test-partnerapilayer.payu.in/apilayer/partner/payment-link/verifyPayment?order_ref_id=ORDER_1001&payment_link_id=https://u.payu.in/PAYUID' \
+    -H "Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123"
     ```
     ```java
     import java.net.URI;

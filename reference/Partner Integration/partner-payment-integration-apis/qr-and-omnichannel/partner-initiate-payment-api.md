@@ -33,12 +33,12 @@ Use this endpoint to initiate an omnichannel payment. accountId is the merchant 
 <Tabs>
   <Tab title="Request Payload">
     ```curl
-    curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/initiatePayment' \
-    --header 'Content-Type: application/json' \
-    --header 'X-PayU-Reseller-UUID: 11ed-933c-ece48d50-a41d-023f883eb17c' \
-    --header 'X-Partner-Token: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123' \
-    --header 'Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123' \
-    --data-raw '{
+    curl -X POST https://test-partnerapilayer.payu.in/apilayer/partner/initiatePayment \
+    -H "Content-Type: application/json" \
+    -H "X-PayU-Reseller-UUID: 11ed-933c-ece48d50-a41d-023f883eb17c" \
+    -H "X-Partner-Token: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123" \
+    -H "Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123" \
+    -d '{
       "accountId": "smsPlusDemo",
       "txnId": "PARTNER_TXN_001",
       "amount": "1000.00",

@@ -33,10 +33,10 @@ Use this endpoint to calculate EMI for a merchant. merchant_id must be digits. r
 <Tabs>
   <Tab title="Request Payload">
     ```curl
-    curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/calculateEmi' \
-    --header 'Content-Type: application/json' \
-    --header 'Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123' \
-    --data-raw '{
+    curl -X POST https://test-partnerapilayer.payu.in/apilayer/partner/calculateEmi \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123" \
+    -d '{
       "merchant_id": "8739528",
       "amount": "1000.00",
       "bankcode": "HDFC",

@@ -33,12 +33,12 @@ Use this endpoint to generate the hash used to launch Bolt. The hash preimage is
 <Tabs>
   <Tab title="Request Payload">
     ```curl
-    curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/bolt/generateHash' \
-    --header 'Content-Type: application/json' \
-    --header 'Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123' \
-    --header 'X-PayU-Reseller-UUID: 11ed-933c-ece48d50-a41d-023f883eb17c' \
-    --header 'X-PayU-Merchant-ID: 8739528' \
-    --data-raw '{
+    curl -X POST https://test-partnerapilayer.payu.in/apilayer/partner/bolt/generateHash \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123" \
+    -H "X-PayU-Reseller-UUID: 11ed-933c-ece48d50-a41d-023f883eb17c" \
+    -H "X-PayU-Merchant-ID: 8739528" \
+    -d '{
       "txnid": "TXN1001",
       "amount": "1000.00",
       "productinfo": "Order",

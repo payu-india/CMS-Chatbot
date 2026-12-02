@@ -33,14 +33,14 @@ Use this endpoint to create a reusable static QR for a merchant VPA.
 <Tabs>
   <Tab title="Request Payload">
     ```curl
-    curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/staticQr' \
-    --header 'Content-Type: application/json' \
-    --header 'X-PayU-Reseller-UUID: 11ed-933c-ece48d50-a41d-023f883eb17c' \
-    --header 'X-PayU-Merchant-ID: 8739528' \
-    --header 'X-Partner-Token: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123' \
-    --header 'X-Partner-Hash: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855' \
-    --header 'X-Partner-Request-ID: 8739528' \
-    --data-raw '{
+    curl -X POST https://test-partnerapilayer.payu.in/apilayer/partner/staticQr \
+    -H "Content-Type: application/json" \
+    -H "X-PayU-Reseller-UUID: 11ed-933c-ece48d50-a41d-023f883eb17c" \
+    -H "X-PayU-Merchant-ID: 8739528" \
+    -H "X-Partner-Token: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123" \
+    -H "X-Partner-Hash: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" \
+    -H "X-Partner-Request-ID: 8739528" \
+    -d '{
       "merchantVpa": "merchant@payu",
       "qrType": "UPI",
       "udf5": "web",

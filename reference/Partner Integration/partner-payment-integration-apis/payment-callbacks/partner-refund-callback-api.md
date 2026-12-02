@@ -33,9 +33,9 @@ Use this endpoint to receive a refund notification. No field is required. The bo
 <Tabs>
   <Tab title="Request Payload">
     ```curl
-    curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/refundCallback' \
-    --header 'Content-Type: application/json' \
-    --data-raw '{
+    curl -X POST https://test-partnerapilayer.payu.in/apilayer/partner/refundCallback \
+    -H "Content-Type: application/json" \
+    -d '{
       "mihpayid": "403993715521855092",
       "request_id": "REQ1001",
       "amt": "100.00",

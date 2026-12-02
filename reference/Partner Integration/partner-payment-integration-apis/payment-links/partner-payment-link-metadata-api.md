@@ -33,8 +33,8 @@ Use this endpoint to read payment link metadata. merchant_id and txnid are not r
 <Tabs>
   <Tab title="Request Payload">
     ```curl
-    curl --location --request GET 'https://test-partnerapilayer.payu.in/apilayer/partner/payment-link/metadata?payment_link=https://u.payu.in/PAYUID' \
-    --header 'Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123'
+    curl -X GET 'https://test-partnerapilayer.payu.in/apilayer/partner/payment-link/metadata?payment_link=https://u.payu.in/PAYUID' \
+    -H "Authorization: Bearer d4e5f6a7b8c90123456789abcdef0123456789abcdef0123456789abcdef0123"
     ```
     ```java
     import java.net.URI;

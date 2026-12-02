@@ -33,8 +33,8 @@ Use this endpoint to receive a successful hosted-checkout result. This is not a 
 <Tabs>
   <Tab title="Request Payload">
     ```curl
-    curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/paymentSuccess' \
-    --header 'Content-Type: application/x-www-form-urlencoded' \
+    curl -X POST https://test-partnerapilayer.payu.in/apilayer/partner/paymentSuccess \
+    -H "Content-Type: application/x-www-form-urlencoded" \
     --form 'mihpayid=403993715521855092' \
     --form 'txnid=TXN1001' \
     --form 'amount=1000.00' \

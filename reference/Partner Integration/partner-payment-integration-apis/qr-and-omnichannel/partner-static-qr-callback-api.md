@@ -33,9 +33,9 @@ Use this endpoint to receive a static QR payment result. A blank field4 (merchan
 <Tabs>
   <Tab title="Request Payload">
     ```curl
-    curl --location --request POST 'https://test-partnerapilayer.payu.in/apilayer/partner/staticQrCallback' \
-    --header 'Content-Type: application/json' \
-    --data-raw '{
+    curl -X POST https://test-partnerapilayer.payu.in/apilayer/partner/staticQrCallback \
+    -H "Content-Type: application/json" \
+    -d '{
       "txnid": "TXN1001",
       "field4": "merchant@payu",
       "key": "smsPlusDemo",
