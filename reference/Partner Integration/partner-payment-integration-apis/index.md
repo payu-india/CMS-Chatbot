@@ -1,10 +1,10 @@
 ---
-title: Partner Payment Integration APIs [New]
+title: Partner Payment Integration APIs
 excerpt: >-
   Overview of the partner payment pages for callbacks, card OTP, offers, EMI,
   payment links, QR, and Bolt.
 deprecated: false
-hidden: true
+hidden: false
 link:
   new_tab: false
 metadata:
