@@ -213,14 +213,95 @@ Use this endpoint to fetch payment offers for a merchant.
 
 <Tabs>
   <Tab title="Response Payload">
-    ```json Error Response
+    ```json Success Response
     {
-      "errors": [
-        "merchant_id is mandatory"
-      ]
+      "code": "200",
+      "message": "Offer Retrieved Successfully",
+      "status": 1,
+      "result": {
+        "failureReason": null,
+        "clientId": 42693,
+        "mid": 180012,
+        "amount": 300,
+        "couponsAvailable": true,
+        "isUserPersonalizedOffersAvailable": true,
+        "offers": [
+          {
+            "offerKey": "Test@A0RwlqkXSPkK",
+            "type": "MERCHANT",
+            "title": "Test",
+            "description": "Test",
+            "offerType": "INSTANT",
+            "minTxnAmount": 100.00,
+            "maxTxnAmount": 1000.00,
+            "validFrom": "2024-10-14 00:00:00",
+            "validTo": "2024-10-15 23:59:59",
+            "discountDetail": {
+              "discountType": "ABSOLUTE",
+              "discountPercentage": null,
+              "discount": 100.00,
+              "discountedAmount": 200.00,
+              "maxDiscount": 100.00
+            }
+          }
+        ],
+        "skusDetail": null,
+        "flagToFail": false,
+        "isSkuOffer": false
+      },
+      "traceId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
     }
     ```
+  </Tab>
 
+  <Tab title="Parameters and Description">
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `code` | Response code. The sample value is 200. |
+    | `message` | Offer Retrieved Successfully. |
+    | `status` | 1 when offers are retrieved. |
+    | `result` | Object that includes the offer list. Parameter descriptions are explained in the [`result` Object Parameters](https://docs.payu.in/reference/partner-fetch-offer-api#result-object-parameters) section. |
+    | `traceId` | Trace id for the offers response. |
+
+    ### result Object Parameters
+
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `failureReason` | Failure reason. Null on success. |
+    | `clientId` | Client id. The sample value is 42693. |
+    | `mid` | Merchant id. The sample value is 180012. |
+    | `amount` | Transaction amount used to fetch offers. The sample value is 300. |
+    | `couponsAvailable` | Whether coupons are available. The sample value is true. |
+    | `isUserPersonalizedOffersAvailable` | Whether personalized offers are available. The sample value is true. |
+    | `offers` | List of offers. Each item is explained in the [`offers` Object Parameters](https://docs.payu.in/reference/partner-fetch-offer-api#offers-object-parameters) section. |
+    | `skusDetail` | SKU offer detail. Null in this sample. |
+    | `flagToFail` | Whether the offers service marked the fetch to fail. The sample value is false. |
+    | `isSkuOffer` | Whether the response is a SKU offer. The sample value is false. |
+
+    ### offers Object Parameters
+
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `offerKey` | Offer key. The sample value is Test@A0RwlqkXSPkK. |
+    | `type` | Offer owner type. The sample value is MERCHANT. |
+    | `title` | Offer title. |
+    | `description` | Offer description. |
+    | `offerType` | Offer type. The sample value is INSTANT. |
+    | `minTxnAmount` | Minimum transaction amount for the offer. The sample value is 100.00. |
+    | `maxTxnAmount` | Maximum transaction amount for the offer. The sample value is 1000.00. |
+    | `validFrom` | Offer start time. |
+    | `validTo` | Offer end time. |
+    | `discountDetail` | Discount for the offer. Parameter descriptions are explained in the [`discountDetail` Object Parameters](https://docs.payu.in/reference/partner-fetch-offer-api#discountdetail-object-parameters) section. |
+
+    ### discountDetail Object Parameters
+
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `discountType` | Discount type. The sample value is ABSOLUTE. |
+    | `discountPercentage` | Discount percentage. Null for an absolute discount. |
+    | `discount` | Discount amount. The sample value is 100.00. |
+    | `discountedAmount` | Amount after the discount. The sample value is 200.00. |
+    | `maxDiscount` | Maximum discount. The sample value is 100.00. |
   </Tab>
 
 </Tabs>

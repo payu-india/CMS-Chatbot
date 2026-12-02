@@ -166,9 +166,50 @@ Use this endpoint to verify an omnichannel transaction. The body is not validate
 
 <Tabs>
   <Tab title="Response Payload">
-    ```text Response
-    Bharat QR status JSON, passed through.
+    ```json Success Response
+    {
+      "message": "Success",
+      "status": 1,
+      "result": [
+        {
+          "bqrTxnStatusMessage": "Transaction is Successful",
+          "mihpayId": 27447252485,
+          "txnId": "b5f29799999987989990012345",
+          "status": "success",
+          "unmappedStatus": "captured",
+          "amount": 1,
+          "mode": "DBQR",
+          "bankcode": "UPIDBQR",
+          "errorCode": "E000",
+          "errorMessage": "No Error",
+          "message": "Found TxnId"
+        }
+      ]
+    }
     ```
   </Tab>
 
+  <Tab title="Parameters and Description">
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `message` | Success. |
+    | `status` | 1 when the status lookup succeeds. |
+    | `result` | List of transaction status objects. Each item is explained in the [`result` Object Parameters](https://docs.payu.in/reference/partner-transaction-verify-status-api#result-object-parameters) section. |
+
+    ### result Object Parameters
+
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `bqrTxnStatusMessage` | Transaction is Successful. |
+    | `mihpayId` | PayU payment id. |
+    | `txnId` | Transaction id that was verified. |
+    | `status` | Transaction status. The sample value is success. |
+    | `unmappedStatus` | PayU status. The sample value is captured. |
+    | `amount` | Transaction amount. The sample value is 1. |
+    | `mode` | Payment mode. The sample value is DBQR. |
+    | `bankcode` | Bank code. The sample value is UPIDBQR. |
+    | `errorCode` | Error code. The sample value is E000. |
+    | `errorMessage` | No Error. |
+    | `message` | Found TxnId. |
+  </Tab>
 </Tabs>

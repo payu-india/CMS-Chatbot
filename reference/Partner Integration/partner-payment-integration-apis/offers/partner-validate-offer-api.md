@@ -301,14 +301,67 @@ Use this endpoint to validate an offer before payment. txnid, offerKey, and bank
 
 <Tabs>
   <Tab title="Response Payload">
-    ```json Error Response
+    ```json Success Response
     {
-      "errors": [
-        "paymentDetail is mandatory"
-      ]
+      "code": "200",
+      "message": "Offer Validated Successfully",
+      "status": 1,
+      "result": {
+        "flagToFail": false,
+        "paymentId": 11111135,
+        "clientId": 42693,
+        "mid": 180012,
+        "amount": 300,
+        "downPaymentAmount": null,
+        "emiAmount": null,
+        "paymentCode": "CC",
+        "category": "CREDITCARD",
+        "isValid": true,
+        "offerDiscount": {
+          "offerKey": "TestOffer@fY6HdoP7da8L",
+          "offerType": "INSTANT",
+          "discount": 100.00,
+          "discountedAmount": 200.00,
+          "discountType": "ABSOLUTE"
+        }
+      }
     }
     ```
+  </Tab>
 
+  <Tab title="Parameters and Description">
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `code` | Response code. The sample value is 200. |
+    | `message` | Offer Validated Successfully. |
+    | `status` | 1 when the offer is valid. |
+    | `result` | Validation result. Parameter descriptions are explained in the [`result` Object Parameters](https://docs.payu.in/reference/partner-validate-offer-api#result-object-parameters) section. |
+
+    ### result Object Parameters
+
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `flagToFail` | Whether the offers service marked the validation to fail. The sample value is false. |
+    | `paymentId` | Payment id. The sample value is 11111135. |
+    | `clientId` | Client id. The sample value is 42693. |
+    | `mid` | Merchant id. The sample value is 180012. |
+    | `amount` | Transaction amount. The sample value is 300. |
+    | `downPaymentAmount` | Down payment amount. Null in this sample. |
+    | `emiAmount` | EMI amount. Null in this sample. |
+    | `paymentCode` | Payment code. The sample value is CC. |
+    | `category` | Payment category. The sample value is CREDITCARD. |
+    | `isValid` | Whether the offer is valid. The sample value is true. |
+    | `offerDiscount` | Applied discount. Parameter descriptions are explained in the [`offerDiscount` Object Parameters](https://docs.payu.in/reference/partner-validate-offer-api#offerdiscount-object-parameters) section. |
+
+    ### offerDiscount Object Parameters
+
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `offerKey` | Offer key. The sample value is TestOffer@fY6HdoP7da8L. |
+    | `offerType` | Offer type. The sample value is INSTANT. |
+    | `discount` | Discount amount. The sample value is 100.00. |
+    | `discountedAmount` | Amount after the discount. The sample value is 200.00. |
+    | `discountType` | Discount type. The sample value is ABSOLUTE. |
   </Tab>
 
 </Tabs>

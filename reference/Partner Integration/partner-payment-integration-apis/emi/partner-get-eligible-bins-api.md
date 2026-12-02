@@ -153,14 +153,22 @@ Use this endpoint to get eligible EMI bins for a merchant. pg and offer_type are
 
 <Tabs>
   <Tab title="Response Payload">
-    ```json Error Response
+    ```json Success Response
     {
-      "error": "merchant_id, type and var2 param are mandatory params"
+      "isEligible": 1,
+      "bank": "AXIS",
+      "minAmount": 2500
     }
     ```
-
   </Tab>
 
+  <Tab title="Parameters and Description">
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `isEligible` | `1` when the BIN is eligible for EMI. |
+    | `bank` | Issuing bank for the BIN. The sample value is AXIS. |
+    | `minAmount` | Minimum transaction amount that qualifies for EMI. The sample value is 2500. |
+  </Tab>
 </Tabs>
 
 ***

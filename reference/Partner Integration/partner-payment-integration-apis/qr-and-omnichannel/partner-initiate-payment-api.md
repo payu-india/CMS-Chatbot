@@ -294,13 +294,30 @@ Use this endpoint to initiate an omnichannel payment. accountId is the merchant 
 
 <Tabs>
   <Tab title="Response Payload">
-    ```json Error Response
+    ```json Success Response
     {
-      "error": "accountId is required in request body"
+      "result": {
+        "mihpayId": "403993715529984752",
+        "paymentId": "403993715529984752"
+      },
+      "status": "success"
     }
     ```
   </Tab>
 
+  <Tab title="Parameters and Description">
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `result` | Object that includes `mihpayId` and `paymentId`. Parameter descriptions are explained in the [`result` Object Parameters](https://docs.payu.in/reference/partner-initiate-payment-api#result-object-parameters) section. |
+    | `status` | `success` when Core Payments accepts the payment. |
+
+    ### result Object Parameters
+
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `mihpayId` | PayU payment id. |
+    | `paymentId` | Same value as `mihpayId`. |
+  </Tab>
 </Tabs>
 
 ***

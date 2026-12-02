@@ -249,8 +249,8 @@ Use this endpoint to receive the server-to-server payment result. PayU returns a
 
 <Tabs>
   <Tab title="Response Payload">
-    ```text Error Response
-    payment status validation failed
+    ```text Success Response
+    Empty HTTP 200. PayU returns no response body after it accepts the callback.
     ```
   </Tab>
 

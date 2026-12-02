@@ -171,8 +171,8 @@ Use this endpoint to receive a static QR payment result. A blank field4 (merchan
 
 <Tabs>
   <Tab title="Response Payload">
-    ```text Error Response
-    field4 (merchantVpa) is required
+    ```text Success Response
+    Empty HTTP 200. PayU returns no response body after it accepts the callback.
     ```
   </Tab>
 

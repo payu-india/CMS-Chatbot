@@ -153,13 +153,22 @@ Use this endpoint to start a payment from a payment link. merchant_id, txnid, pg
 
 <Tabs>
   <Tab title="Response Payload">
-    ```json Error Response
+    ```json Success Response
     {
-      "error": "Invalid Auth token"
+      "order_ref_id": "ORDER1001",
+      "hpp_url": "https://secure.payu.in/_payment?mihpayid=403993715521855092",
+      "expiry_time": 1735689600
     }
     ```
   </Tab>
 
+  <Tab title="Parameters and Description">
+    | **Parameter** | **Description** |
+    | :------------ | :-------------- |
+    | `order_ref_id` | Transaction id from the payment link. |
+    | `hpp_url` | Hosted checkout URL. A UPI payment link returns `upi_intent_url` instead of this field. |
+    | `expiry_time` | Checkout expiry as a Unix epoch in seconds. |
+  </Tab>
 </Tabs>
 
 ***
