@@ -1,5 +1,5 @@
 ---
-title: Card OTP [New]
+title: Card OTP
 excerpt: Submit a card OTP for a reference id, or resend that OTP.
 deprecated: false
 hidden: false
