@@ -1,5 +1,5 @@
 ---
-title: Payment Links [New]
+title: Payment Links
 excerpt: Read a partner payment link, start payment on it, and verify that transaction.
 deprecated: false
 hidden: false
