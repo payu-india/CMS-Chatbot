@@ -1,5 +1,5 @@
 ---
-title: Payment Callbacks [New]
+title: Payment Callbacks
 excerpt: >-
   PayU routes for the hosted-checkout result, the server-to-server payment
   postback, and the refund notification.
