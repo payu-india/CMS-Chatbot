@@ -315,14 +315,14 @@ accountId is the merchant key or a numeric merchant id, and txnId, amount, and c
 
 Below are the failure scenarios.
 
-<Accordion title="accountId is missing or the JSON is invalid" icon="fa-bug">
+<Accordion title="accountId is required in request body" icon="fa-bug">
   ```json Error Response
     {
       "error": "accountId is required in request body"
     }
     ```
 
-  **Reason:** accountId is missing or the JSON is invalid.
+  **Reason:** This error occurs when `accountId` is not included in the request body.
 
-  **Recommended Fix:** accountId is missing or the JSON is invalid.
+  **Recommended Fix:** Include `accountId` in the request body and retry.
 </Accordion>

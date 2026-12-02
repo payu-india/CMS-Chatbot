@@ -190,12 +190,12 @@ A blank field4 (merchant VPA) or a blank key is rejected, and a blank txnid is n
 
 Below are the failure scenarios.
 
-<Accordion title="field4 or key is missing, or no static QR is registered for the VPA" icon="fa-bug">
+<Accordion title="field4 (merchantVpa) is required" icon="fa-bug">
   ```text Error Response
     field4 (merchantVpa) is required
     ```
 
-  **Reason:** field4 or key is missing, or no static QR is registered for the VPA.
+  **Reason:** This error occurs when `field4`, the merchant VPA, is not included.
 
-  **Recommended Fix:** field4 or key is missing, or no static QR is registered for the VPA.
+  **Recommended Fix:** Include `field4` with the merchant VPA and retry.
 </Accordion>

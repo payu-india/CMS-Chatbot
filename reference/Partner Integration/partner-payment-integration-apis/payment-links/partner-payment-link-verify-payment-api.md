@@ -173,7 +173,7 @@ Below are the failure scenarios.
     }
     ```
 
-  **Reason:** Invalid Auth token.
+  **Reason:** This error occurs when the auth token is missing or invalid.
 
-  **Recommended Fix:** Invalid Auth token.
+  **Recommended Fix:** Generate a new auth token and send it in the `Authorization` header.
 </Accordion>

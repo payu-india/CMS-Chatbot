@@ -235,7 +235,7 @@ hidden: true
 
 Below are the failure scenarios.
 
-<Accordion title="Validation failed" icon="fa-bug">
+<Accordion title="merchant_id is mandatory" icon="fa-bug">
   ```json Error Response
     {
       "errors": [
@@ -244,18 +244,18 @@ Below are the failure scenarios.
     }
     ```
 
-  **Reason:** Validation failed. Body is `errors`, a list of bean-validation messages.
+  **Reason:** This error occurs when `merchant_id` is not included in the request.
 
-  **Recommended Fix:** Validation failed. Body is `errors`, a list of bean-validation messages.
+  **Recommended Fix:** Include the `merchant_id` parameter in the request and retry.
 </Accordion>
-<Accordion title="Invalid bearer token" icon="fa-bug">
+<Accordion title="Invalid Auth token" icon="fa-bug">
   ```json Error Response
     {
       "error": "Invalid Auth token"
     }
     ```
 
-  **Reason:** Invalid bearer token.
+  **Reason:** This error occurs when the auth token is missing or invalid.
 
-  **Recommended Fix:** Invalid bearer token.
+  **Recommended Fix:** Generate a new auth token and send it in the `Authorization` header.
 </Accordion>

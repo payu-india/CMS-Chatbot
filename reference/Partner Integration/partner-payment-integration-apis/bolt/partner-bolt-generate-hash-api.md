@@ -293,9 +293,9 @@ Below are the failure scenarios.
     }
     ```
 
-  **Reason:** txnid is mandatory param.
+  **Reason:** This error occurs when `txnid` is not included in the request.
 
-  **Recommended Fix:** txnid is mandatory param.
+  **Recommended Fix:** Include the `txnid` parameter in the request and retry.
 </Accordion>
 <Accordion title="Invalid Auth token" icon="fa-bug">
   ```json Error Response
@@ -304,7 +304,7 @@ Below are the failure scenarios.
     }
     ```
 
-  **Reason:** Invalid Auth token.
+  **Reason:** This error occurs when the auth token is missing or invalid.
 
-  **Recommended Fix:** Invalid Auth token.
+  **Recommended Fix:** Generate a new auth token and send it in the `Authorization` header.
 </Accordion>

@@ -174,14 +174,14 @@ merchant_id, txnid, pg, bankcode, and card fields are not on this request.
 
 Below are the failure scenarios.
 
-<Accordion title="Invalid bearer token" icon="fa-bug">
+<Accordion title="Invalid Auth token" icon="fa-bug">
   ```json Error Response
     {
       "error": "Invalid Auth token"
     }
     ```
 
-  **Reason:** Invalid bearer token.
+  **Reason:** This error occurs when the auth token is missing or invalid.
 
-  **Recommended Fix:** Invalid bearer token.
+  **Recommended Fix:** Generate a new auth token and send it in the `Authorization` header.
 </Accordion>

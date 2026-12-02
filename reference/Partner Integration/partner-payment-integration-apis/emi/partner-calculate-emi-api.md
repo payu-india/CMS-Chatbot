@@ -179,25 +179,25 @@ merchant_id must be digits. reseller_id is removed before the downstream call, a
 
 Below are the failure scenarios.
 
-<Accordion title="merchant_id is missing or not digits" icon="fa-bug">
+<Accordion title="merchant_id param is missing in the body" icon="fa-bug">
   ```json Error Response
     {
       "error": "merchant_id param is missing in the body"
     }
     ```
 
-  **Reason:** merchant_id is missing or not digits.
+  **Reason:** This error occurs when `merchant_id` is missing from the request body.
 
-  **Recommended Fix:** merchant_id is missing or not digits.
+  **Recommended Fix:** Include `merchant_id` in the request body and retry.
 </Accordion>
-<Accordion title="Invalid bearer token" icon="fa-bug">
+<Accordion title="Invalid Auth token" icon="fa-bug">
   ```json Error Response
     {
       "error": "Invalid Auth token"
     }
     ```
 
-  **Reason:** Invalid bearer token.
+  **Reason:** This error occurs when the auth token is missing or invalid.
 
-  **Recommended Fix:** Invalid bearer token.
+  **Recommended Fix:** Generate a new auth token and send it in the `Authorization` header.
 </Accordion>

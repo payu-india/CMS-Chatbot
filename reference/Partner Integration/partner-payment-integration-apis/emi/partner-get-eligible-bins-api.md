@@ -175,25 +175,25 @@ pg and offer_type are not read. The request is forwarded to the eligible-bins se
 
 Below are the failure scenarios.
 
-<Accordion title="merchant_id, type, or var2 is missing" icon="fa-bug">
+<Accordion title="merchant_id, type and var2 param are mandatory params" icon="fa-bug">
   ```json Error Response
     {
       "error": "merchant_id, type and var2 param are mandatory params"
     }
     ```
 
-  **Reason:** merchant_id, type, or var2 is missing.
+  **Reason:** This error occurs when `merchant_id`, `type`, or `var2` is missing from the request.
 
-  **Recommended Fix:** merchant_id, type, or var2 is missing.
+  **Recommended Fix:** Include `merchant_id`, `type`, and `var2` in the request and retry.
 </Accordion>
-<Accordion title="Invalid bearer token" icon="fa-bug">
+<Accordion title="Invalid Auth token" icon="fa-bug">
   ```json Error Response
     {
       "error": "Invalid Auth token"
     }
     ```
 
-  **Reason:** Invalid bearer token.
+  **Reason:** This error occurs when the auth token is missing or invalid.
 
-  **Recommended Fix:** Invalid bearer token.
+  **Recommended Fix:** Generate a new auth token and send it in the `Authorization` header.
 </Accordion>

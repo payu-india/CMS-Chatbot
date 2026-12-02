@@ -268,12 +268,12 @@ PayU returns an empty HTTP 200 after it notifies the partner webhook. That webho
 
 Below are the failure scenarios.
 
-<Accordion title="paymentCallback returns this when payment status validation fails" icon="fa-bug">
+<Accordion title="Payment status validation failed" icon="fa-bug">
   ```text Error Response
     payment status validation failed
     ```
 
-  **Reason:** paymentCallback returns this when payment status validation fails.
+  **Reason:** This error occurs when the payment status on the callback fails validation.
 
-  **Recommended Fix:** paymentCallback returns this when payment status validation fails.
+  **Recommended Fix:** Send a payment status that passes validation and retry.
 </Accordion>

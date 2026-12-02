@@ -210,25 +210,25 @@ hidden: true
 
 Below are the failure scenarios.
 
-<Accordion title="merchantVpa is missing, or the merchant id is unknown" icon="fa-bug">
+<Accordion title="merchantVpa is required in request body" icon="fa-bug">
   ```json Error Response
     {
       "error": "merchantVpa is required in request body"
     }
     ```
 
-  **Reason:** merchantVpa is missing, or the merchant id is unknown.
+  **Reason:** This error occurs when `merchantVpa` is not included in the request body.
 
-  **Recommended Fix:** merchantVpa is missing, or the merchant id is unknown.
+  **Recommended Fix:** Include `merchantVpa` in the request body and retry.
 </Accordion>
-<Accordion title="X-Partner-Hash did not match" icon="fa-bug">
+<Accordion title="Invalid Hash" icon="fa-bug">
   ```json Error Response
     {
       "error": "Invalid Hash"
     }
     ```
 
-  **Reason:** X-Partner-Hash did not match.
+  **Reason:** This error occurs when the request hash does not match.
 
-  **Recommended Fix:** X-Partner-Hash did not match.
+  **Recommended Fix:** Recalculate the hash and send it in the `X-Partner-Hash` header.
 </Accordion>

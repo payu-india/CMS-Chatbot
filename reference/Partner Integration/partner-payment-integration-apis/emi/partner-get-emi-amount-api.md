@@ -179,25 +179,25 @@ merchant_id must be digits. bankcode and tenure are not checked in this method.
 
 Below are the failure scenarios.
 
-<Accordion title="merchant_id or amount is missing, or merchant_id is not digits" icon="fa-bug">
+<Accordion title="merchant_id or amount param is missing in body" icon="fa-bug">
   ```json Error Response
     {
       "error": "merchant_id or amount param is missing in body"
     }
     ```
 
-  **Reason:** merchant_id or amount is missing, or merchant_id is not digits.
+  **Reason:** This error occurs when `merchant_id` or `amount` is missing from the request body.
 
-  **Recommended Fix:** merchant_id or amount is missing, or merchant_id is not digits.
+  **Recommended Fix:** Include `merchant_id` and `amount` in the request body and retry.
 </Accordion>
-<Accordion title="Invalid bearer token" icon="fa-bug">
+<Accordion title="Invalid Auth token" icon="fa-bug">
   ```json Error Response
     {
       "error": "Invalid Auth token"
     }
     ```
 
-  **Reason:** Invalid bearer token.
+  **Reason:** This error occurs when the auth token is missing or invalid.
 
-  **Recommended Fix:** Invalid bearer token.
+  **Recommended Fix:** Generate a new auth token and send it in the `Authorization` header.
 </Accordion>

@@ -325,7 +325,7 @@ txnid, offerKey, and bankcode are not fields. Offer keys are sent as offerKeys, 
 
 Below are the failure scenarios.
 
-<Accordion title="Bean validation failed" icon="fa-bug">
+<Accordion title="paymentDetail is mandatory" icon="fa-bug">
   ```json Error Response
     {
       "errors": [
@@ -334,18 +334,18 @@ Below are the failure scenarios.
     }
     ```
 
-  **Reason:** Bean validation failed.
+  **Reason:** This error occurs when `paymentDetail` is not included in the request.
 
-  **Recommended Fix:** Bean validation failed.
+  **Recommended Fix:** Include the `paymentDetail` object in the request and retry.
 </Accordion>
-<Accordion title="Invalid bearer token" icon="fa-bug">
+<Accordion title="Invalid Auth token" icon="fa-bug">
   ```json Error Response
     {
       "error": "Invalid Auth token"
     }
     ```
 
-  **Reason:** Invalid bearer token.
+  **Reason:** This error occurs when the auth token is missing or invalid.
 
-  **Recommended Fix:** Invalid bearer token.
+  **Recommended Fix:** Generate a new auth token and send it in the `Authorization` header.
 </Accordion>
