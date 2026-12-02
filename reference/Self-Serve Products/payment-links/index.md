@@ -1,5 +1,5 @@
 ---
-title: Payment Links
+title: Payment Links New
 excerpt: >-
   Create, share, fetch, and manage shareable payment links programmatically
   using PayU's OneAPI platform.
