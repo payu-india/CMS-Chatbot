@@ -5,10 +5,6 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Fetch Payment Offers
-
-Use this endpoint to fetch payment offers for a merchant.
-
 <Cards>
   <Card title="Method">
     POST

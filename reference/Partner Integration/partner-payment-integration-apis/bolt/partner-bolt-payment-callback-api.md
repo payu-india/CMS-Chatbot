@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Receive a Bolt Payment Result
-
 The handler accepts the same form postback fields as the standard payment callback and returns an empty body.
-
-Use this endpoint to receive a Bolt payment result.
 
 <Cards>
   <Card title="Method">

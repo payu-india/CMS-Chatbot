@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Get the EMI Amount
-
 merchant_id must be digits. bankcode and tenure are not checked in this method.
-
-Use this endpoint to get the EMI amount for a merchant.
 
 <Cards>
   <Card title="Method">

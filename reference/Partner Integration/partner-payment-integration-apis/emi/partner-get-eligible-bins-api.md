@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Get Eligible EMI Bins
-
 pg and offer_type are not read. The request is forwarded to the eligible-bins service.
-
-Use this endpoint to get eligible EMI bins for a merchant.
 
 <Cards>
   <Card title="Method">

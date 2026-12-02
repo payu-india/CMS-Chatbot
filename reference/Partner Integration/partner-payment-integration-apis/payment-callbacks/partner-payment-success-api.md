@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Receive a Successful Payment
-
 This is not a URL the partner hosts. The customer is then sent to the surl from the payment request.
-
-Use this endpoint to receive a successful hosted-checkout result.
 
 <Cards>
   <Card title="Method">

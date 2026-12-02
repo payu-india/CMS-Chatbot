@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Receive a Server-to-Server Payment Result
-
 PayU returns an empty HTTP 200 after it notifies the partner webhook. That webhook URL is configured for the reseller and is not this path.
-
-Use this endpoint to receive the server-to-server payment result.
 
 <Cards>
   <Card title="Method">

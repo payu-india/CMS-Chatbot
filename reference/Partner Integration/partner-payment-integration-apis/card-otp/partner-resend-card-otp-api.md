@@ -5,10 +5,6 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Resend a Card OTP
-
-Use this endpoint to resend the card OTP for a payment.
-
 <Cards>
   <Card title="Method">
     POST

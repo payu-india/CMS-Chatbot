@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Start a Payment Link Payment
-
 merchant_id, txnid, pg, bankcode, and card fields are not on this request.
-
-Use this endpoint to start a payment from a payment link.
 
 <Cards>
   <Card title="Method">

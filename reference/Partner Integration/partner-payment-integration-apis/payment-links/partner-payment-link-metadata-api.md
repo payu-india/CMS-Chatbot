@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Get Payment Link Metadata
-
 merchant_id and txnid are not read.
-
-Use this endpoint to read payment link metadata.
 
 <Cards>
   <Card title="Method">

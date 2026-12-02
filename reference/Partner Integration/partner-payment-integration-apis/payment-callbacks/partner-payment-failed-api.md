@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Receive a Failed Payment
-
 error and error_Message carry the gateway reason. The customer is then sent to the furl.
-
-Use this endpoint to receive a failed hosted-checkout result.
 
 <Cards>
   <Card title="Method">

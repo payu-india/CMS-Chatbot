@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Calculate EMI
-
 merchant_id must be digits. reseller_id is removed before the downstream call, and amount and bankcode are not validated here.
-
-Use this endpoint to calculate EMI for a merchant.
 
 <Cards>
   <Card title="Method">

@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Generate a Bolt Hash
-
 The 200 body is the launch payload, and only non-null fields are serialized. The hash preimage is `key|txnid|amount|productinfo|firstname|email|udf1|udf2|udf3|udf4|udf5||||||SALT`, with `|additional_charges` and `|paisa_mecode` appended only when those values are present.
-
-Use this endpoint to generate the hash used to launch Bolt.
 
 <Cards>
   <Card title="Method">

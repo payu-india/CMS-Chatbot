@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Submit a Card OTP
-
 txnid is not a request field. A verified OTP returns txnStatus, mihpayid, and the message "OTP verified successfully".
-
-Use this endpoint to submit the card OTP for a payment.
 
 <Cards>
   <Card title="Method">

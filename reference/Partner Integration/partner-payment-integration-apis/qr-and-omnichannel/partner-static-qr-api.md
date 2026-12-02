@@ -5,10 +5,6 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Create a Static QR
-
-Use this endpoint to create a reusable static QR for a merchant VPA.
-
 <Cards>
   <Card title="Method">
     POST

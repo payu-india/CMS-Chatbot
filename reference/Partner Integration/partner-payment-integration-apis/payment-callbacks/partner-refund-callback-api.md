@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Receive a Refund Result
-
 No field is required. The body may be the standard refund callback or the migrated shape with paymentId, refundId, refundAmount, and refundStatus.
-
-Use this endpoint to receive a refund notification.
 
 <Cards>
   <Card title="Method">

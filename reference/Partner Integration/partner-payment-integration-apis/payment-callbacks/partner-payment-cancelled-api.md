@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Receive a Cancelled Payment
-
 PayU receives this post when the customer cancels.
-
-Use this endpoint to receive a cancelled hosted-checkout result.
 
 <Cards>
   <Card title="Method">

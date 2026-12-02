@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Create a Dynamic Bharat QR
-
 No body field is required. vendorTransactionId, soundBoxTerminalId, expiryTime, and mihpayId are read when present. The body is forwarded to POST /v1/partner/qr/dbqr.
-
-Use this endpoint to create a dynamic Bharat QR.
 
 <Cards>
   <Card title="Method">

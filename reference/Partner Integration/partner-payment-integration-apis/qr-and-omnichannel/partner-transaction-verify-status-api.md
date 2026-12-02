@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Verify an Omnichannel Transaction
-
 The body is not validated. txnId is forwarded with the rest of the body to the Bharat QR status command.
-
-Use this endpoint to verify an omnichannel transaction.
 
 <Cards>
   <Card title="Method">

@@ -5,10 +5,6 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Verify a Payment Link Transaction
-
-Use this endpoint to verify a payment link transaction.
-
 <Cards>
   <Card title="Method">
     GET

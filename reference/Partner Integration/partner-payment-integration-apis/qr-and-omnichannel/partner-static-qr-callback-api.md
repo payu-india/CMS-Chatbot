@@ -5,11 +5,7 @@ updatedAt: 2026-12-02T03:45:00.000Z
 hidden: true
 ---
 
-# Receive a Static QR Result
-
 A blank field4 (merchant VPA) or a blank key is rejected, and a blank txnid is not. The hash is the standard PayU response hash checked with the merchant salt.
-
-Use this endpoint to receive a static QR payment result.
 
 <Cards>
   <Card title="Method">
