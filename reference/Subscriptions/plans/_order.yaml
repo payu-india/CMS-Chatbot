@@ -1,0 +1,6 @@
+- create-subscription-plan
+- get-subscription-plan
+- list-subscription-plans
+- get-public-subscription-plan
+- update-subscription-plan
+- delete-subscription-plan
