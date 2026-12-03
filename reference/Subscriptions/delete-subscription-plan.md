@@ -132,10 +132,11 @@ Use this endpoint to delete a subscription plan. The service archives the plan i
 <Tabs>
   <Tab title="Response Payload">
     ```json Success Response
-{
-  "status": "DELETE",
-  "message": "Subscription plan deleted successfully."
-}
+    {
+      "status": "DELETE",
+      "message": "Subscription plan deleted successfully."
+    }
+    ```
 
   </Tab>
 
@@ -155,12 +156,13 @@ Below are the failure scenarios.
 
 <Accordion title="Plan not found." icon="fa-bug">
   ```json Error Response
-{
-  "status": 0,
-  "message": "Plan not found.",
-  "errorCode": "404",
-  "traceId": "7f3c1a9e4b2d4c88"
-}
+  {
+    "status": 0,
+    "message": "Plan not found.",
+    "errorCode": "404",
+    "traceId": "7f3c1a9e4b2d4c88"
+  }
+  ```
 
 
   **Reason:** This error occurs when `planId` is missing, or the plan is not `ACTIVE` or `DRAFT` for this merchant.
@@ -170,12 +172,13 @@ Below are the failure scenarios.
 
 <Accordion title="Merchant ID is required in headers" icon="fa-bug">
   ```json Error Response
-{
-  "status": 0,
-  "message": "Merchant ID is required in headers",
-  "errorCode": "ERR_400",
-  "traceId": "7f3c1a9e4b2d4c88"
-}
+  {
+    "status": 0,
+    "message": "Merchant ID is required in headers",
+    "errorCode": "ERR_400",
+    "traceId": "7f3c1a9e4b2d4c88"
+  }
+  ```
 
 
   **Reason:** This error occurs when both the `MId` and `mid` headers are missing.

@@ -190,11 +190,12 @@ Use this endpoint to update the token on a card standing instruction. A RuPay to
 <Tabs>
   <Tab title="Response Payload">
     ```json Success Response
-{
-  "status": 1,
-  "authPayuId": "403993715532527858",
-  "message": "success"
-}
+    {
+      "status": 1,
+      "authPayuId": "403993715532527858",
+      "message": "success"
+    }
+    ```
 
   </Tab>
 
@@ -215,11 +216,12 @@ Below are the failure scenarios. These responses are HTTP 200 with `status` 0.
 
 <Accordion title="Invalid Data." icon="fa-bug">
   ```json Error Response
-{
-  "status": 0,
-  "authPayuId": null,
-  "message": "Invalid Data."
-}
+  {
+    "status": 0,
+    "authPayuId": null,
+    "message": "Invalid Data."
+  }
+  ```
 
 
   **Reason:** This error occurs when `var1` is blank or is not valid JSON.
@@ -229,11 +231,12 @@ Below are the failure scenarios. These responses are HTTP 200 with `status` 0.
 
 <Accordion title="authPayuId is mandatory" icon="fa-bug">
   ```json Error Response
-{
-  "status": 0,
-  "authPayuId": null,
-  "message": "authPayuId is mandatory"
-}
+  {
+    "status": 0,
+    "authPayuId": null,
+    "message": "authPayuId is mandatory"
+  }
+  ```
 
 
   **Reason:** This error occurs when `authPayuId` is missing from `var1`.
@@ -243,11 +246,12 @@ Below are the failure scenarios. These responses are HTTP 200 with `status` 0.
 
 <Accordion title="token is mandatory" icon="fa-bug">
   ```json Error Response
-{
-  "status": 0,
-  "authPayuId": "403993715532527858",
-  "message": "token is mandatory"
-}
+  {
+    "status": 0,
+    "authPayuId": "403993715532527858",
+    "message": "token is mandatory"
+  }
+  ```
 
 
   **Reason:** This error occurs when `var1.token` is missing.
@@ -257,11 +261,12 @@ Below are the failure scenarios. These responses are HTTP 200 with `status` 0.
 
 <Accordion title="Mandate not found." icon="fa-bug">
   ```json Error Response
-{
-  "status": 0,
-  "authPayuId": "403993715532527858",
-  "message": "Mandate not found."
-}
+  {
+    "status": 0,
+    "authPayuId": "403993715532527858",
+    "message": "Mandate not found."
+  }
+  ```
 
 
   **Reason:** This error occurs when `authPayuId` does not match a standing instruction for this merchant.
@@ -271,11 +276,12 @@ Below are the failure scenarios. These responses are HTTP 200 with `status` 0.
 
 <Accordion title="Mandate not eligible for token update." icon="fa-bug">
   ```json Error Response
-{
-  "status": 0,
-  "authPayuId": "403993715532527858",
-  "message": "Mandate not eligible for token update."
-}
+  {
+    "status": 0,
+    "authPayuId": "403993715532527858",
+    "message": "Mandate not eligible for token update."
+  }
+  ```
 
 
   **Reason:** This error occurs when the standing instruction hub type cannot be updated with this call.

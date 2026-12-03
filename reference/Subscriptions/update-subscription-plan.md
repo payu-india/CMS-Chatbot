@@ -193,39 +193,40 @@ Use this endpoint to update a subscription plan. The call fails when the body do
 <Tabs>
   <Tab title="Response Payload">
     ```json Success Response
-{
-  "status": "UPDATE",
-  "message": "Subscription plan updated successfully.",
-  "data": {
-    "plan": {
-      "planId": 4821,
-      "merchantPlanId": "plan_monthly_199",
-      "planName": "Monthly streaming plus",
-      "description": "Billed every month",
-      "planType": "RECURRING",
-      "status": "ACTIVE",
-      "currency": "INR",
-      "notes": "Price revised",
-      "addedOn": "2026-12-02T10:15:00",
-      "updatedOn": "2026-12-02T10:15:00",
-      "createdBy": "134220"
-    },
-    "pricing": {
-      "priceId": "1",
-      "planId": "4821",
-      "versionNumber": 1,
-      "billingFrequency": "MONTHLY",
-      "setupAmount": 499.0,
-      "autopayLimit": 599.0,
-      "upfrontAmount": 0.0,
-      "billingInterval": 1,
-      "freeTrialDays": 0,
-      "isActiveVersion": "true",
-      "addedOn": "2026-12-02T10:15:00",
-      "createdBy": "134220"
+    {
+      "status": "UPDATE",
+      "message": "Subscription plan updated successfully.",
+      "data": {
+        "plan": {
+          "planId": 4821,
+          "merchantPlanId": "plan_monthly_199",
+          "planName": "Monthly streaming plus",
+          "description": "Billed every month",
+          "planType": "RECURRING",
+          "status": "ACTIVE",
+          "currency": "INR",
+          "notes": "Price revised",
+          "addedOn": "2026-12-02T10:15:00",
+          "updatedOn": "2026-12-02T10:15:00",
+          "createdBy": "134220"
+        },
+        "pricing": {
+          "priceId": "1",
+          "planId": "4821",
+          "versionNumber": 1,
+          "billingFrequency": "MONTHLY",
+          "setupAmount": 499.0,
+          "autopayLimit": 599.0,
+          "upfrontAmount": 0.0,
+          "billingInterval": 1,
+          "freeTrialDays": 0,
+          "isActiveVersion": "true",
+          "addedOn": "2026-12-02T10:15:00",
+          "createdBy": "134220"
+        }
+      }
     }
-  }
-}
+    ```
 
   </Tab>
 
@@ -286,12 +287,13 @@ Below are the failure scenarios.
 
 <Accordion title="No changes detected" icon="fa-bug">
   ```json Error Response
-{
-  "status": 0,
-  "message": "No changes detected",
-  "errorCode": "ERR_400",
-  "traceId": "7f3c1a9e4b2d4c88"
-}
+  {
+    "status": 0,
+    "message": "No changes detected",
+    "errorCode": "ERR_400",
+    "traceId": "7f3c1a9e4b2d4c88"
+  }
+  ```
 
 
   **Reason:** This error occurs when the body does not change any stored plan or pricing field.
@@ -301,12 +303,13 @@ Below are the failure scenarios.
 
 <Accordion title="Cannot update archived plan" icon="fa-bug">
   ```json Error Response
-{
-  "status": 0,
-  "message": "Cannot update archived plan",
-  "errorCode": "ERR_400",
-  "traceId": "7f3c1a9e4b2d4c88"
-}
+  {
+    "status": 0,
+    "message": "Cannot update archived plan",
+    "errorCode": "ERR_400",
+    "traceId": "7f3c1a9e4b2d4c88"
+  }
+  ```
 
 
   **Reason:** This error occurs when the plan status is `ARCHIVED`.
@@ -316,12 +319,13 @@ Below are the failure scenarios.
 
 <Accordion title="Subscription plan not found" icon="fa-bug">
   ```json Error Response
-{
-  "status": 0,
-  "message": "Subscription plan not found",
-  "errorCode": "404",
-  "traceId": "7f3c1a9e4b2d4c88"
-}
+  {
+    "status": 0,
+    "message": "Subscription plan not found",
+    "errorCode": "404",
+    "traceId": "7f3c1a9e4b2d4c88"
+  }
+  ```
 
 
   **Reason:** This error occurs when `planId` does not belong to the merchant in the header.

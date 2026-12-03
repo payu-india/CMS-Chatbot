@@ -124,18 +124,19 @@ Use this endpoint to check the verification modes of one eNACH bank before manda
 <Tabs>
   <Tab title="Response Payload">
     ```json Success Response
-{
-  "status": "SUCCESS",
-  "code": null,
-  "message": "Verification mode fetched successfully",
-  "data": {
-    "bankCode": "HDFC",
-    "bankName": "HDFC Bank",
-    "netBankingSupported": true,
-    "debitCardSupported": true,
-    "aadhaarSupported": false
-  }
-}
+    {
+      "status": "SUCCESS",
+      "code": null,
+      "message": "Verification mode fetched successfully",
+      "data": {
+        "bankCode": "HDFC",
+        "bankName": "HDFC Bank",
+        "netBankingSupported": true,
+        "debitCardSupported": true,
+        "aadhaarSupported": false
+      }
+    }
+    ```
 
   </Tab>
 
@@ -167,12 +168,13 @@ Below are the failure scenarios.
 
 <Accordion title="No ENACH-enabled bank found for code: HDFC" icon="fa-bug">
   ```json Error Response
-{
-  "status": "FAILED",
-  "code": "BANK_NOT_FOUND",
-  "message": "No ENACH-enabled bank found for code: HDFC",
-  "data": null
-}
+  {
+    "status": "FAILED",
+    "code": "BANK_NOT_FOUND",
+    "message": "No ENACH-enabled bank found for code: HDFC",
+    "data": null
+  }
+  ```
 
 
   **Reason:** This error occurs when `bank_code` is not an eNACH bank activated for `merchant_id`.

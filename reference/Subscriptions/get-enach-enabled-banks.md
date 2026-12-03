@@ -123,20 +123,21 @@ Use this endpoint to list the eNACH banks activated for a merchant.
 <Tabs>
   <Tab title="Response Payload">
     ```json Success Response
-{
-  "status": "SUCCESS",
-  "code": null,
-  "message": "ENACH-enabled banks fetched successfully",
-  "data": [
     {
-      "bankCode": "HDFC",
-      "bankName": "HDFC Bank",
-      "netBankingSupported": true,
-      "debitCardSupported": true,
-      "aadhaarSupported": false
+      "status": "SUCCESS",
+      "code": null,
+      "message": "ENACH-enabled banks fetched successfully",
+      "data": [
+        {
+          "bankCode": "HDFC",
+          "bankName": "HDFC Bank",
+          "netBankingSupported": true,
+          "debitCardSupported": true,
+          "aadhaarSupported": false
+        }
+      ]
     }
-  ]
-}
+    ```
 
   </Tab>
 
@@ -168,12 +169,13 @@ Below are the failure scenarios.
 
 <Accordion title="merchant_id is missing" icon="fa-bug">
   ```json Error Response
-{
-  "status": 0,
-  "message": "Required request parameter 'merchant_id' is missing",
-  "errorCode": "ERR_400",
-  "traceId": "7f3c1a9e4b2d4c88"
-}
+  {
+    "status": 0,
+    "message": "Required request parameter 'merchant_id' is missing",
+    "errorCode": "ERR_400",
+    "traceId": "7f3c1a9e4b2d4c88"
+  }
+  ```
 
 
   **Reason:** This error occurs when `merchant_id` is not included in the query string.

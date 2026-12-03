@@ -133,39 +133,40 @@ Use this endpoint to fetch one subscription plan by its plan ID. Pass `isActiveP
 <Tabs>
   <Tab title="Response Payload">
     ```json Success Response
-{
-  "status": "Success",
-  "message": "Subscription plan fetched successfully.",
-  "data": {
-    "plan": {
-      "planId": 4821,
-      "merchantPlanId": "plan_monthly_199",
-      "planName": "Monthly streaming",
-      "description": "Billed every month",
-      "planType": "RECURRING",
-      "status": "ACTIVE",
-      "currency": "INR",
-      "notes": "Introductory plan",
-      "addedOn": "2026-12-02T10:15:00",
-      "updatedOn": "2026-12-02T10:15:00",
-      "createdBy": "134220"
-    },
-    "pricing": {
-      "priceId": "1",
-      "planId": "4821",
-      "versionNumber": 1,
-      "billingFrequency": "MONTHLY",
-      "setupAmount": 499.0,
-      "autopayLimit": 499.0,
-      "upfrontAmount": 0.0,
-      "billingInterval": 1,
-      "freeTrialDays": 0,
-      "isActiveVersion": "true",
-      "addedOn": "2026-12-02T10:15:00",
-      "createdBy": "134220"
+    {
+      "status": "Success",
+      "message": "Subscription plan fetched successfully.",
+      "data": {
+        "plan": {
+          "planId": 4821,
+          "merchantPlanId": "plan_monthly_199",
+          "planName": "Monthly streaming",
+          "description": "Billed every month",
+          "planType": "RECURRING",
+          "status": "ACTIVE",
+          "currency": "INR",
+          "notes": "Introductory plan",
+          "addedOn": "2026-12-02T10:15:00",
+          "updatedOn": "2026-12-02T10:15:00",
+          "createdBy": "134220"
+        },
+        "pricing": {
+          "priceId": "1",
+          "planId": "4821",
+          "versionNumber": 1,
+          "billingFrequency": "MONTHLY",
+          "setupAmount": 499.0,
+          "autopayLimit": 499.0,
+          "upfrontAmount": 0.0,
+          "billingInterval": 1,
+          "freeTrialDays": 0,
+          "isActiveVersion": "true",
+          "addedOn": "2026-12-02T10:15:00",
+          "createdBy": "134220"
+        }
+      }
     }
-  }
-}
+    ```
 
   </Tab>
 
@@ -226,12 +227,13 @@ Below are the failure scenarios.
 
 <Accordion title="Subscription plan not found" icon="fa-bug">
   ```json Error Response
-{
-  "status": 0,
-  "message": "Subscription plan not found",
-  "errorCode": "404",
-  "traceId": "7f3c1a9e4b2d4c88"
-}
+  {
+    "status": 0,
+    "message": "Subscription plan not found",
+    "errorCode": "404",
+    "traceId": "7f3c1a9e4b2d4c88"
+  }
+  ```
 
 
   **Reason:** This error occurs when `planId` does not belong to the merchant in the header.
@@ -241,12 +243,13 @@ Below are the failure scenarios.
 
 <Accordion title="Merchant ID is required in headers" icon="fa-bug">
   ```json Error Response
-{
-  "status": 0,
-  "message": "Merchant ID is required in headers",
-  "errorCode": "ERR_400",
-  "traceId": "7f3c1a9e4b2d4c88"
-}
+  {
+    "status": 0,
+    "message": "Merchant ID is required in headers",
+    "errorCode": "ERR_400",
+    "traceId": "7f3c1a9e4b2d4c88"
+  }
+  ```
 
 
   **Reason:** This error occurs when both the `MId` and `mid` headers are missing.
