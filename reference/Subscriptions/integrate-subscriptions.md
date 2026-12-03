@@ -1,10 +1,12 @@
 ---
-title: Subscriptions
+title: Integrate Subscriptions
 excerpt: >-
   Path for a merchant developer to register a mandate, notify the customer,
   collect a recurring charge, and manage that mandate.
 deprecated: false
 hidden: false
+link:
+  new_tab: false
 metadata:
   robots: index
 next:
