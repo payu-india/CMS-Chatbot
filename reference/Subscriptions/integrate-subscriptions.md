@@ -1,8 +1,8 @@
 ---
 title: Integrate Subscriptions
 excerpt: >-
-  Path for a merchant developer to register a mandate, notify the customer,
-  collect a recurring charge, and manage that mandate.
+  Follow this order to take a recurring payment: create the plan, register the
+  mandate, notify the customer, collect the debit, and manage the mandate.
 deprecated: false
 hidden: false
 link:
@@ -31,40 +31,40 @@ next:
       title: Merchant Operations
       type: basic
 ---
-Use this page to integrate PayU Subscriptions with APIs. Each step links to the pages for that job. The endpoint page has the path, parameters, and hash for that call.
+A customer approves a mandate once. On each billing date you notify them when the payment method requires it, collect the amount, and keep that mandate current for as long as the subscription runs. Call the steps in this order. Each endpoint page has the path, parameters, and hash for that call.
 
 ***
 
-## Integrate
+## Integrate Subscriptions
 
-1. **Create a plan when the mandate uses one.** [Plans](https://docs.payu.in/reference/plans) covers create, get, list, update, and delete. Get a Public Subscription Plan returns the active plan and its active pricing. Skip this step when the mandate does not use a plan.
-2. **Register the mandate.** [Register a Mandate](https://docs.payu.in/reference/register-mandate) covers PayU Hosted Checkout, merchant-hosted checkout, saved cards, and Cards SI Decoupled. For eNACH, use [eNACH](https://docs.payu.in/reference/enach) to look up the bank, start the mandate, and read it back.
-3. **Notify before the debit when the instrument requires it.** [Notify and Charge](https://docs.payu.in/reference/notify-and-charge) has Pre-debit Notification for cards and UPI. An eNACH pre-debit returns that a notification is not required.
-4. **Collect the recurring amount.** Use SI Transaction or Recurring Payment for cards, UPI, and net banking. For eNACH, register the payment and then read it back.
-5. **Manage the mandate.** [Manage a Mandate](https://docs.payu.in/reference/manage-mandate) covers status, modify, revoke or cancel, the standing-instruction token, and issuer updates.
-6. **Operate the merchant account when you need it.** [Merchant Operations](https://docs.payu.in/reference/merchant-operations) covers merchant config, card flags, retry settings, payment-gateway priority, invoice payment details, and plan audit. These calls are not required to take the first charge.
+1. **Create the plan.** A gym defines one monthly membership and then signs every new member up to that same plan. Go to [Plans](https://docs.payu.in/reference/plans). When the subscription has no plan, go straight to the next step.
+2. **Register the mandate.** During checkout the customer approves a standing instruction on a card, UPI, net banking, or eNACH account, so later debits do not need another payment page. Go to [Register a Mandate](https://docs.payu.in/reference/register-mandate). For eNACH, confirm the bank and start the mandate on [eNACH](https://docs.payu.in/reference/enach).
+3. **Tell the customer about the upcoming debit.** Before a card or UPI debit, the customer receives the amount and the date. An eNACH debit continues without that notice. Go to [Notify and Charge](https://docs.payu.in/reference/notify-and-charge).
+4. **Collect the amount.** On the billing date, charge the approved mandate for that cycle. For eNACH, register the payment and then read it back. Stay on [Notify and Charge](https://docs.payu.in/reference/notify-and-charge) for cards, UPI, and net banking, and return to [eNACH](https://docs.payu.in/reference/enach) for an eNACH debit.
+5. **Keep the mandate current.** A customer asks to stop, so you revoke the mandate before the next cycle. You can also check that it is still active, or receive a cancellation from the issuer bank. Go to [Manage a Mandate](https://docs.payu.in/reference/manage-mandate).
+6. **Set the account up around this flow.** A failed debit should retry on your schedule, and a customer asking about a charge should lead you to that invoice. Go to [Merchant Operations](https://docs.payu.in/reference/merchant-operations).
 
 ***
 
-## Categories
+## Where to go next
 
 <Cards>
   <Card title="Plans" href="https://docs.payu.in/reference/plans">
-    Create and maintain the subscription plan.
+    Create the plan your customers will subscribe to.
   </Card>
   <Card title="Register a Mandate" href="https://docs.payu.in/reference/register-mandate">
-    Collect consent on PayU Hosted Checkout, on your checkout, or with Cards SI Decoupled.
+    Have the customer approve the standing instruction at checkout.
   </Card>
   <Card title="eNACH" href="https://docs.payu.in/reference/enach">
-    Look up banks, start and read a mandate, register a debit, and maintain the eNACH merchant.
+    Send the customer to their bank to approve an eNACH mandate, then debit it.
   </Card>
   <Card title="Notify and Charge" href="https://docs.payu.in/reference/notify-and-charge">
-    Send the pre-debit notification, then collect the recurring amount.
+    Tell the customer about the debit, then collect it.
   </Card>
   <Card title="Manage a Mandate" href="https://docs.payu.in/reference/manage-mandate">
-    Check status, modify, revoke or cancel, update a token, and receive issuer updates.
+    Check the mandate, change it, or stop it.
   </Card>
   <Card title="Merchant Operations" href="https://docs.payu.in/reference/merchant-operations">
-    Configure the merchant, flags, retry settings, and read invoice or audit details.
+    Retry a failed debit, or look up the invoice a customer is asking about.
   </Card>
 </Cards>
