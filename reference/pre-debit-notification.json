@@ -8,243 +8,218 @@
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "servers": [
     {
-      "url": "https://test.payu.in/merchant",
-      "variables": {}
+      "url": "https://test.payu.in",
+      "description": "Test"
+    },
+    {
+      "url": "https://info.payu.in",
+      "description": "Production"
     }
   ],
   "paths": {
-    "/postservice.php": {
+    "/subscription_service/v1/mandate/pre-debit-notification": {
       "post": {
         "tags": [
           "Misc"
         ],
         "summary": "Predebit Notification API",
-        "description": "predebit",
+        "description": "Send a card, UPI, or eNACH pre-debit notification. Success and failure are both HTTP 200. Read status in the body. UPI, and a card mandate with convenience-fee forwarding enabled, return the forwarded response body unchanged.",
         "operationId": "predebit",
-        "parameters": [
-          {
-            "name": "form",
-            "in": "query",
-            "description": "",
-            "required": true,
-            "style": "form",
-            "explode": true,
-            "schema": {
-              "const": "2",
-              "type": "string"
-            }
-          },
-          {
-            "name": "Content-Type",
-            "in": "header",
-            "description": "",
-            "required": true,
-            "style": "simple",
-            "schema": {
-              "const": "application/x-www-form-urlencoded",
-              "type": "string"
-            }
-          }
-        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/x-www-form-urlencoded": {
-              "encoding": {},
               "schema": {
+                "type": "object",
                 "required": [
                   "key",
                   "var1",
                   "hash",
                   "command"
                 ],
-                "type": "object",
                 "properties": {
                   "key": {
                     "type": "string",
-                    "description": "This parameter is the unique Merchant Key provided by PayU",
-                    "default": "JPM7Fg"
+                    "description": "Merchant key provided by PayU.",
+                    "example": "YOUR_KEY"
+                  },
+                  "command": {
+                    "type": "string",
+                    "const": "pre_debit_SI",
+                    "description": "Required form field. Send pre_debit_SI."
+                  },
+                  "hash": {
+                    "type": "string",
+                    "description": "sha512(key|command|var1|salt)"
                   },
                   "var1": {
                     "allOf": [
                       {
-                        "$ref": "#/components/schemas/var11"
-                      },
-                      {
-                        "description": "This variable is in JSON format as described in the JSON fields table."
+                        "$ref": "#/components/schemas/var1"
                       }
-                    ]
-                  },
-                  "hash": {
-                    "type": "string",
-                    "description": "It is used to avoid the possibility of transaction tampering. Hash formula: sha512(key|command|var1|salt)"
-                  },
-                  "command": {
-                    "const": "pre_debit_SI",
-                    "type": "string",
-                    "description": "The command name for this REST API call is pre_debit_SI."
+                    ],
+                    "description": "JSON request body, sent as a form field."
                   }
-                },
-                "contentMediaType": "application/x-www-form-urlencoded"
+                }
               }
             }
-          },
-          "required": false
+          }
         },
         "responses": {
           "200": {
-            "description": "",
-            "headers": {},
-            "content": {}
+            "description": "Processed. status 1 is success. status 0 is a failure. The HTTP status remains 200.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/preDebitResponse"
+                },
+                "examples": {
+                  "cardCreated": {
+                    "summary": "Card invoice created",
+                    "value": {
+                      "status": 1,
+                      "message": "Invoice Created Successfully",
+                      "action": "MANDATE_PRE_DEBIT",
+                      "invoiceid": "76323425",
+                      "approvedStatus": "na",
+                      "invoiceStatus": "unpaid",
+                      "amount": "100.00"
+                    }
+                  },
+                  "enachNotRequired": {
+                    "summary": "eNACH pre-debit is not required",
+                    "value": {
+                      "status": 1,
+                      "message": "Not required for ENACH transactions",
+                      "action": "MANDATE_PRE_DEBIT"
+                    }
+                  },
+                  "requestIdMissing": {
+                    "summary": "requestId is missing",
+                    "value": {
+                      "status": 0,
+                      "message": "requestId is mandatory",
+                      "action": "MANDATE_PRE_DEBIT"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "deprecated": false
-      },
-      "parameters": []
+      }
     }
   },
   "components": {
     "schemas": {
       "var1": {
         "title": "var1",
-        "required": [
-          "authpayuid",
-          "amount",
-          "txnid"
-        ],
         "type": "object",
-        "properties": {
-          "authpayuid": {
-            "type": "string",
-            "description": "The value of mihpayid returned in the payment response of Registration transaction when transaction is successfully completed."
-          },
-          "amount": {
-            "type": "string",
-            "description": "The transaction amount which will be deducted from the customer’s payment instrument."
-          },
-          "txnid": {
-            "type": "string",
-            "description": "This field is known as Transaction ID (or Order ID)."
-          },
-          "phone": {
-            "type": "string",
-            "description": "The phone number of the customer is specified in this parameter."
-          },
-          "email": {
-            "type": "string",
-            "description": "The email of the customer is specified in this parameter."
-          },
-          "invoiceDisplayNumber": {
-            "type": "string",
-            "description": "A unique display number by merchant for every subsequent invoice/recurring charge.  This is applicable only for cards."
-          },
-          "udf1": {
-            "type": "string",
-            "description": "This user defined field used to to pass any transactional information."
-          },
-          "udf2": {
-            "type": "string",
-            "description": "This user defined field used to to pass any transactional information."
-          },
-          "udf3": {
-            "type": "string",
-            "description": "This user defined field used to to pass any transactional information."
-          },
-          "udf4": {
-            "type": "string",
-            "description": "This user defined field used to to pass any transactional information."
-          },
-          "udf5": {
-            "type": "string",
-            "description": "This user defined field used to to pass any transactional information."
-          },
-          "Delete": {
-            "type": "string",
-            "description": "Delete the already generated pre debit (Only authpayuid and invoice display number are mandatory for this)"
-          }
-        },
-        "examples": [
-          {
-            "authpayuid": "{{payuid}}",
-            "amount": "10.00",
-            "txnid": "{{txnid}}",
-            "phone": "9599610045",
-            "email": ""
-          }
-        ]
-      },
-      "var11": {
-        "title": "var11",
         "required": [
           "authPayuId",
-          "requestId",
-          "debitDate",
-          "amount"
+          "requestId"
         ],
-        "type": "object",
         "properties": {
           "authPayuId": {
             "type": "string",
-            "description": "The value of mihpayid returned in the payment response of Registration transaction when transaction is successfully completed."
+            "description": "PayU payment id (mihpayid) from the registration transaction. authpayuid is accepted as an alias."
           },
           "requestId": {
             "type": "string",
-            "description": "Unique request value generated at merchant’s end to distinguish independent request call."
-          },
-          "debitDate": {
-            "type": "string",
-            "description": "This field contains the date of debit when the recurring would be charged by merchant.",
-            "examples": [
-              "2021-10-08"
-            ]
+            "description": "Unique id for this call, generated by the merchant."
           },
           "invoiceDisplayNumber": {
             "type": "string",
-            "description": "This field is required for cards. A unique display number by merchant for every subsequent invoice/recurring charge. This can be displayed on the merchant’s panel to the customer."
+            "description": "Required for a card mandate. Merchant display number for this invoice."
+          },
+          "debitDate": {
+            "type": "string",
+            "description": "Required when action is create, except an international SI mandate with a blank debitDate, which defaults to today in IST. Format YYYY-MM-DD.",
+            "example": "2026-03-20"
           },
           "amount": {
             "type": "string",
-            "description": "The transaction amount which will be deducted from the customer’s payment instrument."
+            "description": "Required when action is create. A missing, zero, or negative amount is rejected."
           },
           "action": {
             "type": "string",
-            "description": "Pass \"Retrieve\" or \"Delete\" according to the action need to be performed. For more information, refer to Additional Information table.."
+            "description": "create, retrieve, or delete. Matching is case-insensitive. A blank action defaults to create.",
+            "enum": [
+              "create",
+              "retrieve",
+              "delete"
+            ],
+            "default": "create"
+          },
+          "additionalCharges": {
+            "type": "string",
+            "description": "Optional card convenience fee. additional_charges is accepted as an alias. Example shape: CCSI:10,DCSI:20."
+          },
+          "percentageAdditionalCharges": {
+            "type": "string",
+            "description": "Optional percentage convenience fee. percentage_additional_charges is accepted as an alias."
+          },
+          "tavv": {
+            "type": "string",
+            "description": "Required for RuPay when the mandate requires it. Alphanumeric."
+          },
+          "mandateSeqNo": {
+            "type": "string",
+            "description": "Used when the UPI request is forwarded. The card processor does not read this field."
           }
         },
-        "examples": [
-          {
-            "authPayuId": "403993715524262603",
-            "requestId": "2021-09-29 16:33:52",
-            "debitDate": "2021-10-08",
-            "invoiceDisplayNumber": "edc9d0ded5de13378845",
-            "amount": "10.00"
-          }
-        ]
+        "example": {
+          "authPayuId": "403993715524262603",
+          "requestId": "REQ-2024-001",
+          "debitDate": "2026-03-20",
+          "invoiceDisplayNumber": "INV-12345",
+          "amount": "100.00"
+        }
       },
-      "command": {
-        "title": "command",
-        "const": "pre_debit_SI",
-        "type": "string",
-        "description": "The command name for this REST API call is pre_debit_SI.",
-        "examples": [
-          "pre_debit_SI"
-        ]
-      },
-      "form": {
-        "title": "form",
-        "const": 2,
-        "type": "integer",
-        "examples": [
-          2
-        ]
-      },
-      "key": {
-        "title": "key",
-        "type": "string",
-        "description": "This parameter is the unique Merchant Key provided by PayU",
-        "examples": [
-          "JPM7Fg"
+      "preDebitResponse": {
+        "type": "object",
+        "required": [
+          "status",
+          "action"
         ],
-        "default": "JPM7Fg"
+        "properties": {
+          "status": {
+            "type": "integer",
+            "description": "1 when the pre-debit succeeded. 0 when it failed."
+          },
+          "message": {
+            "type": "string",
+            "description": "Result text for a card or eNACH response."
+          },
+          "msg": {
+            "type": "string",
+            "description": "Result text when merchant validation fails. Business failures use message."
+          },
+          "action": {
+            "type": "string",
+            "description": "MANDATE_PRE_DEBIT",
+            "enum": [
+              "MANDATE_PRE_DEBIT"
+            ]
+          },
+          "invoiceid": {
+            "type": "string",
+            "description": "Hub request id for a card invoice. Omitted when absent."
+          },
+          "approvedStatus": {
+            "type": "string",
+            "description": "Card invoice approval status. Omitted when absent."
+          },
+          "invoiceStatus": {
+            "type": "string",
+            "description": "Card invoice status. Omitted when absent."
+          },
+          "amount": {
+            "type": "string",
+            "description": "Invoice amount. Omitted when absent."
+          }
+        }
       }
     }
   },

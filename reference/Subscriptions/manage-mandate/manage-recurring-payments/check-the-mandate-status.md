@@ -8,6 +8,7 @@ deprecated: false
 hidden: true
 metadata:
   robots: index
+updatedAt: 2026-12-02T14:15:00.000Z
 ---
 Use this endpoint to check the mandate status of the following payment methods:
 
@@ -25,71 +26,154 @@ Use this endpoint to check the mandate status of the following payment methods:
   </Card>
 </Cards>
 
-<GENERALAPIsEnvironment />
+***
+
+## Environment
+
+| **Environment**        | **URL**                                                      |
+| :--------------------- | :----------------------------------------------------------- |
+| Test Environment       | `https://test.payu.in/merchant/postservice.php?form=2`       |
+| Production Environment | `https://info.payu.in/merchant/postservice.php?form=2`       |
+
+***
 
 ## Sample Request
 
-<Accordion title="Request Payload" icon="fa-code">
-  ```curl
-  curl --location 'https://test.payu.in/merchant/postservice.php?form=2' \
-    --header 'Cookie: PHPSESSID=jp38t4gvop7ami1ksncksj398v; USERTXNINFO=68ed4df291d9b7.27710642' \
-    --form 'form="2"' \
-    --form 'key="BmTY3G"' \
-    --form 'command="check_mandate_status"' \
-    --form 'var1="{\"authPayuId\":\"25599222315\",\"requestId\":\"403993715532527858_check_3\",\"endDate\":\"2025-11-15\",\"amount\":\"1\"}"' \
-    --form 'hash="YOUR_HASH_VALUE"'
-  ```
-</Accordion>
+<Tabs>
+  <Tab title="Request Payload">
+    ```curl
+    curl -X POST "https://test.payu.in/merchant/postservice.php?form=2" \
+    --form "form=2" \
+    --form "key=smsplus" \
+    --form "command=check_mandate_status" \
+    --form 'var1={"authPayuId":"25599222315","requestId":"403993715532527858","endDate":"2025-11-15","amount":"1"}' \
+    --form "hash=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    ```
+    ```java
+    import java.net.URI;
+    import java.net.URLEncoder;
+    import java.net.http.HttpClient;
+    import java.net.http.HttpRequest;
+    import java.net.http.HttpResponse;
+    import java.nio.charset.StandardCharsets;
+    import java.util.LinkedHashMap;
+    import java.util.Map;
+    import java.util.stream.Collectors;
 
-## Sample Response
+    public class CheckMandateStatus {
+        public static void main(String[] args) throws Exception {
+            Map<String, String> form = new LinkedHashMap<>();
+            form.put("form", "2");
+            form.put("key", "smsplus");
+            form.put("command", "check_mandate_status");
+            form.put("var1", "{\"authPayuId\":\"25599222315\",\"requestId\":\"403993715532527858\",\"endDate\":\"2025-11-15\",\"amount\":\"1\"}");
+            form.put("hash", "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef");
+            String body = form.entrySet().stream()
+                .map(entry -> URLEncoder.encode(entry.getKey(), StandardCharsets.UTF_8) + "=" + URLEncoder.encode(entry.getValue(), StandardCharsets.UTF_8))
+                .collect(Collectors.joining("&"));
+            HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://test.payu.in/merchant/postservice.php?form=2"))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .POST(HttpRequest.BodyPublishers.ofString(body))
+                .build();
+            System.out.println(HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body());
+        }
+    }
+    ```
+    ```python
+    import requests
 
-<Accordion title="Response Payload" icon="fa-code">
-  ```json Cards - Success Response 
-  {
-    "status":"active",
-    "action":"check_mandate_status",
-    "authpayuid":25599222315,
-    "amount":"1",
-    "mandateStartDate":"2025-10-14",
-    "mandateEndDate":"2027-12-01"
-  }
-  ```
-  ```json NetBanking - Success Response
-  {
-  	"status": "SUCCESS", // INITIATED/SUCCESS/FAILED/CANCEL_INITIATED/CANCEL_PENDING/CANCEL_FAILED/CANCEL_INITIATION_FAILED
-  	"action": "NB_mandate_status",
-  	"authpayuid": "10731087875",
-  	"amount": "100.00",
-  	"mandateStartDate": "2022-07-19",
-  	"mandateEndDate": "2023-12-20"
-  }
-  ```
-  ```json UPI - Success Response
-  {
-      "status": "active",
-      "action": "MANDATE_STATUS",
-      "authpayuid": "25600438037",
-      "amount": "1.00",
-      "mandateStartDate": "2025-10-14 00:00:00",
-      "mandateEndDate": "2027-12-01 00:00:00"
-  }
-  ```
-</Accordion>
+    response = requests.post(
+        "https://test.payu.in/merchant/postservice.php?form=2",
+        data={
+            "form": "2",
+            "key": "smsplus",
+            "command": "check_mandate_status",
+            "var1": '{"authPayuId":"25599222315","requestId":"403993715532527858","endDate":"2025-11-15","amount":"1"}',
+            "hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        },
+    )
+    print(response.text)
+    ```
+    ```php
+    <?php
+    $curl = curl_init();
+    curl_setopt_array($curl, [
+        CURLOPT_URL => "https://test.payu.in/merchant/postservice.php?form=2",
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => [
+            "form" => "2",
+            "key" => "smsplus",
+            "command" => "check_mandate_status",
+            "var1" => '{"authPayuId":"25599222315","requestId":"403993715532527858","endDate":"2025-11-15","amount":"1"}',
+            "hash" => "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        ],
+        CURLOPT_RETURNTRANSFER => true,
+    ]);
+    echo curl_exec($curl);
+    curl_close($curl);
+    ```
+    ```javascript
+    const body = new URLSearchParams({
+      form: "2",
+      key: "smsplus",
+      command: "check_mandate_status",
+      var1: '{"authPayuId":"25599222315","requestId":"403993715532527858","endDate":"2025-11-15","amount":"1"}',
+      hash: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    });
+    const response = await fetch("https://test.payu.in/merchant/postservice.php?form=2", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body
+    });
+    console.log(await response.text());
+    ```
+    ```csharp
+    using var client = new HttpClient();
+    var form = new FormUrlEncodedContent(new Dictionary<string, string>
+    {
+        ["form"] = "2",
+        ["key"] = "smsplus",
+        ["command"] = "check_mandate_status",
+        ["var1"] = "{\"authPayuId\":\"25599222315\",\"requestId\":\"403993715532527858\",\"endDate\":\"2025-11-15\",\"amount\":\"1\"}",
+        ["hash"] = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    });
+    var response = await client.PostAsync("https://test.payu.in/merchant/postservice.php?form=2", form);
+    Console.WriteLine(await response.Content.ReadAsStringAsync());
+    ```
+    ```ruby
+    require "net/http"
+    require "uri"
 
-## Request Parameters
+    uri = URI("https://test.payu.in/merchant/postservice.php?form=2")
+    request = Net::HTTP::Post.new(uri)
+    request.set_form_data({
+      "form" => "2",
+      "key" => "smsplus",
+      "command" => "check_mandate_status",
+      "var1" => '{"authPayuId":"25599222315","requestId":"403993715532527858","endDate":"2025-11-15","amount":"1"}',
+      "hash" => "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    })
+    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) { |http| http.request(request) }
+    puts response.body
+    ```
+  </Tab>
 
-> 📘 **Mandatory Parameters**
->
->
+  <Tab title="Parameters and Description">
+    <Callout icon="fad fa-table" theme="success">
+      ### **Mandatory Parameters**
 
-| **Parameter**                    | **Description**                                                                                                                                                                                                                                     |
+      Parameters marked with <RequiredStar /> are mandatory.
+    </Callout>
+
+    | **Parameter**                    | **Description**                                                                                                                                                                                                                                     |
 | :------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | <RequiredStar param="key" />     | `varchar` The unique Merchant Key provided by PayU for your account.                                                                                                                                                                                |
 | <RequiredStar param="command" /> | `varchar` The command API follows. Possible values: <ul><li>**For Cards:** <code>check\_mandate\_status</code></li> <li>**For NetBanking (NB):** <code>NB\_mandate\_status</code></li> <li>**For UPI:** <code>upi\_mandate\_status</code></li></ul> |
 | `var1`                           | `JSON` The variable details. Parameter description are explained in the [`var1` Object Parameters](https://docs.payu.in/reference/check-the-mandate-status#var1-object-parameters) section.                                                         |
 | <RequiredStar param="hash" />    | `varchar` 512 SHA hash strings generated by encrypting request parameters so that any tampering can be avoided. The value is calculated using the following logic: `hash = sha512(key\|command\|var1\|SALT)`                                        |
 
-### `var1` Object Parameters
+    ### `var1` Object
 
 | **Parameter**                       | **Description**                                                                                                                                                                                                                                                                                                     |
 | :---------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -97,17 +181,40 @@ Use this endpoint to check the mandate status of the following payment methods:
 | <RequiredStar param="requestId" />  | `string` A unique request value generated at merchant’s end to distinguish independent request call.                                                                                                                                                                                                                |
 | `endDate`                           | `date` The end date of the mandate. For example, `2025-11-15`.                                                                                                                                                                                                                                                      |
 | `amount`                            | `integer` The mandate amount in INR. For example, `1`.                                                                                                                                                                                                                                                              |
+  </Tab>
+</Tabs>
 
-## Response Parameters
+***
 
-| **Parameter**      | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+## Sample Response
+
+<Tabs>
+  <Tab title="Response Payload">
+    ```json Cards - Success Response
+    {
+      "status": "active",
+      "action": "check_mandate_status",
+      "authpayuid": 25599222315,
+      "amount": "1",
+      "mandateStartDate": "2025-10-14",
+      "mandateEndDate": "2027-12-01"
+    }
+    ```
+  </Tab>
+
+  <Tab title="Parameters and Description">
+    | **Parameter**      | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `status`           | The mandate status. Possible values: <ul><li>**For Cards**: <code>active</code>, <code>cancelled</code>, <code>discarded, deleted</code>, <code>failed</code>, <code>expired</code>, and <code>paused</code></li> <li>**For NetBanking**: <code>INITIATED</code>, <code>SUCCESS</code>, <code>FAILED</code>, <code>CANCEL\_INITIATED</code>, <code>CANCEL\_PENDING</code>, <code>CANCEL\_SUCCESS</code>, <code>CANCEL\_FAILED</code>, and <code>CANCEL\_INITIATION\_FAILED</code></li> <li>**For UPI**: <code>active</code>, <code>cancelled</code>, <code>discarded, deleted</code>, <code>failed</code>, <code>expired</code>, and <code>paused</code></li></ul> |
-| `action`           | The type of action. Possible values: <ul><li>**For Cards:** <code>MANDATE\_STATUS</code></li> <li>**For NetBanking**: <code>NB\_mandate\_status</code></li> <li>**For UPI** <code>MANDATE\_STATUS</code></li></ul>                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `action`           | The command echoed in the response. Possible values: <ul><li>**For Cards:** <code>check_mandate_status</code></li> <li>**For NetBanking**: <code>NB_mandate_status</code></li> <li>**For UPI** <code>MANDATE_STATUS</code></li></ul>                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `authpayuid`       | The value of registration transaction ID sent in the request.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `amount`           | The billing amount as sent in the request.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `mandateStartDate` | The mandate start date as sent in the request.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `mandateEndDate`   | The mandate end date as sent in the request.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+  </Tab>
+</Tabs>
+
+***
 
 ## Errors
 
@@ -117,7 +224,7 @@ Below are the failure scenarios divided as per payment methods.
 
 Below are the errors associated to cards.
 
-<Accordion title="Mandate is Cancelled" icon="fa-bug">
+<Accordion title="Cancelled" icon="fa-bug">
   ```json Error Response
   {
     "status": "cancelled",
@@ -130,9 +237,11 @@ Below are the errors associated to cards.
   ```
 
   **Reason:** This error occurs when you try to check the status of a cancelled mandate.
+
+  **Recommended Fix:** Register a new mandate before checking status again.
 </Accordion>
 
-<Accordion title="SI is not Valid" icon="fa-calendar-times">
+<Accordion title="SI is not valid" icon="fa-bug">
   ```json Error Response
   {
     "status": 422,
@@ -143,9 +252,11 @@ Below are the errors associated to cards.
   ```
 
   **Reason:** This error occurs when the SI instructions of a mandate is invalid.
+
+  **Recommended Fix:** Confirm the mandate registration succeeded, then retry with that `authPayuId`.
 </Accordion>
 
-<Accordion title="Mandate is Discarded" icon="fa-trash-alt">
+<Accordion title="Discarded" icon="fa-bug">
   ```json Error Response
   {
     "status": "discarded",
@@ -158,9 +269,11 @@ Below are the errors associated to cards.
   ```
 
   **Reason:** This error occurs when you try to check the status of a discarded mandate.
+
+  **Recommended Fix:** Use the `authPayuId` of a mandate that was not discarded.
 </Accordion>
 
-<Accordion title="Consent is not Mandated" icon="fa-user-slash">
+<Accordion title="Consent is not mandated" icon="fa-bug">
   ```json Error Response
   {
     "status": 0,
@@ -170,9 +283,11 @@ Below are the errors associated to cards.
   ```
 
   **Reason:** This error occurs when the consent is not mandated.
+
+  **Recommended Fix:** Complete the consent transaction for this registration, then retry.
 </Accordion>
 
-<Accordion title="Mandate has Failed" icon="fa-exclamation-circle">
+<Accordion title="Failed" icon="fa-bug">
   ```json Error Response
   {
     "status": "failed",
@@ -185,9 +300,11 @@ Below are the errors associated to cards.
   ```
 
   **Reason:** This error occurs when you try to access the details of a failed mandate.
+
+  **Recommended Fix:** Register the mandate again and use the new `authPayuId`.
 </Accordion>
 
-<Accordion title="Deleted Mandate" icon="fa-trash">
+<Accordion title="Deleted" icon="fa-bug">
   ```json Error Response
   {
     "status": "deleted",
@@ -201,9 +318,11 @@ Below are the errors associated to cards.
   ```
 
   **Reason:** This error occurs when you try to access the details of a deleted mandate.
+
+  **Recommended Fix:** Use the `authPayuId` of a mandate that is still active.
 </Accordion>
 
-<Accordion title="Expired Mandate" icon="fa-hourglass-end">
+<Accordion title="Expired" icon="fa-bug">
   ```json Error Response
   {
     "status": "expired",
@@ -216,9 +335,11 @@ Below are the errors associated to cards.
   ```
 
   **Reason:** This error occurs when you try to access the details of a expired mandate.
+
+  **Recommended Fix:** Register a new mandate if the previous end date has passed.
 </Accordion>
 
-<Accordion title="authPayuId is Missing" icon="fa-key">
+<Accordion title="authPayuId is mandatory" icon="fa-bug">
   ```json Error Response
   {
     "status": 0,
@@ -229,10 +350,10 @@ Below are the errors associated to cards.
 
   **Reason:** This error occurs when you do not pass the `authPayuId` parameter.
 
-  **Solution:** Make sure to pass the `authPayuId` parameter as it is a mandatory parameter.
+  **Recommended Fix:** Include `authPayuId` in `var1` and retry.
 </Accordion>
 
-<Accordion title="Internal Error" icon="fa-server">
+<Accordion title="INTERNAL_ERROR" icon="fa-bug">
   ```json Error Response
   {
     "status": 422,
@@ -244,10 +365,10 @@ Below are the errors associated to cards.
 
   **Reason:** This error occurs when there is an internal error while polling the API .
 
-  **Solution:** Retry after sometime.
+  **Recommended Fix:** Retry the request.
 </Accordion>
 
-<Accordion title="Mandate is Paused" icon="fa-pause-circle">
+<Accordion title="Paused" icon="fa-bug">
   ```json Error Response
   {
     "status": "paused",
@@ -260,13 +381,15 @@ Below are the errors associated to cards.
   ```
 
   **Reason:** This error occurs when you try to access the details of a paused mandate.
+
+  **Recommended Fix:** Resume the mandate, or check a mandate that is not paused.
 </Accordion>
 
 ### NetBanking
 
 Below are the errors associated to NetBanking.
 
-<Accordion title="ENACH Mandate Entry not Found" icon="fa-search-minus">
+<Accordion title="ENACH Mandate entry not found" icon="fa-bug">
   ```json Error Response
   {
       "status": 0,
@@ -276,13 +399,15 @@ Below are the errors associated to NetBanking.
   ```
 
   **Reason:** This error occurs when you try to access the details of a unregistered ENACH mandate.
+
+  **Recommended Fix:** Send the `authPayuId` from a completed NetBanking registration.
 </Accordion>
 
 ### UPI
 
 Below are the errors associated to UPI.
 
-<Accordion title="Mandate Entry not Found" icon="fa-file-excel">
+<Accordion title="Mandate entry not found" icon="fa-bug">
   ```json Error Response
   {
       "status": 0,
@@ -292,6 +417,7 @@ Below are the errors associated to UPI.
   ```
 
   **Reason:** This error occurs when you try to access the details of a unregistered mandate.
+
+  **Recommended Fix:** Send the `authPayuId` from a completed UPI registration.
 </Accordion>
 
-<br />

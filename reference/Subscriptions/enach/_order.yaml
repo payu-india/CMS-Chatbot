@@ -1,0 +1,11 @@
+- get-enach-enabled-banks
+- get-enach-bank-verification-mode
+- initiate-enach-mandate
+- get-enach-mandate
+- cancel-enach-mandate
+- register-enach-payment
+- get-enach-payment
+- create-enach-merchant
+- get-enach-merchant
+- update-enach-merchant
+- modify-enach-merchant

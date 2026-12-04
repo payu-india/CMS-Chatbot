@@ -1,0 +1,12 @@
+- create-merchant-config
+- get-merchant-config
+- update-merchant-config
+- delete-merchant-config
+- get-merchant-card-flags
+- update-merchant-card-flags
+- get-subscription-settings
+- update-subscription-settings
+- get-payment-gateway-priority
+- get-invoice-payment-details
+- get-plan-audit-history
+- get-detailed-plan-audit
