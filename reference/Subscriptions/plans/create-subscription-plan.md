@@ -92,7 +92,7 @@ Use this endpoint to create a subscription plan and its first pricing version. A
     }
     ```
     ```python
-        import requests
+    import requests
 
     url = "https://test.payu.in/subscription_service/api/v1/plans"
     headers = {
