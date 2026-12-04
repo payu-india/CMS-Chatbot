@@ -1,8 +1,10 @@
 ---
 title: Create a Subscription Plan
-excerpt: Create a subscription plan and its first pricing version for the merchant identified by the MId header. A successful call returns HTTP 201.
-updatedAt: 2026-12-02T14:15:00.000Z
+excerpt: >-
+  Create a subscription plan and its first pricing version for the merchant
+  identified by the MId header. A successful call returns HTTP 201.
 hidden: true
+updatedAt: '2026-12-02T14:15:00.000Z'
 ---
 Use this endpoint to create a subscription plan and its first pricing version. A successful call returns HTTP 201.
 
@@ -32,7 +34,7 @@ Use this endpoint to create a subscription plan and its first pricing version. A
 <Tabs>
   <Tab title="Request Payload">
     ```curl
-        curl -X POST "https://test.payu.in/subscription_service/api/v1/plans" \
+    curl -X POST "https://test.payu.in/subscription_service/api/v1/plans" \
     -H "Content-Type: application/json" \
     -H "MId: 134220" \
     -d '{
@@ -239,29 +241,29 @@ Use this endpoint to create a subscription plan and its first pricing version. A
       Parameters marked with <RequiredStar /> are mandatory.
     </Callout>
 
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
-    | <RequiredStar param="MId" /> | `string` Header. Merchant ID. The service reads `MId` first and uses `mid` when `MId` is absent. |
-    | `mid` | `string` Header. Alternate merchant ID used only when `MId` is absent. |
-    | `merchantPlanId` | `string` Merchant-side identifier for the plan. |
-    | <RequiredStar param="planName" /> | `string` Plan name, from 4 to 100 characters. |
-    | <RequiredStar param="description" /> | `string` Description of the plan. |
-    | <RequiredStar param="planType" /> | `string` Plan type. Possible values: <ul><li><code>RECURRING</code></li><li><code>ONE_TIME</code></li><li><code>HYBRID</code></li></ul> |
-    | `currency` | `string` Three-letter currency code. Defaults to `INR` when omitted. |
-    | `notes` | `string` Free-text notes for the plan. |
-    | `planStatus` | `string` Plan status. Possible values: <ul><li><code>DRAFT</code></li><li><code>ACTIVE</code></li><li><code>INACTIVE</code></li><li><code>ARCHIVED</code></li></ul> |
-    | <RequiredStar param="pricing" /> | `JSON` Pricing for the first version. Parameter descriptions are explained in the [`pricing` Object Parameters](https://docs.payu.in/reference/create-subscription-plan#pricing-object-parameters) section. |
+    | **Parameter**                        | **Description**                                                                                                                                                                                             |
+    | :----------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+    | <RequiredStar param="MId" />         | `string` Header. Merchant ID. The service reads `MId` first and uses `mid` when `MId` is absent.                                                                                                            |
+    | `mid`                                | `string` Header. Alternate merchant ID used only when `MId` is absent.                                                                                                                                      |
+    | `merchantPlanId`                     | `string` Merchant-side identifier for the plan.                                                                                                                                                             |
+    | <RequiredStar param="planName" />    | `string` Plan name, from 4 to 100 characters.                                                                                                                                                               |
+    | <RequiredStar param="description" /> | `string` Description of the plan.                                                                                                                                                                           |
+    | <RequiredStar param="planType" />    | `string` Plan type. Possible values: <ul><li><code>RECURRING</code></li><li><code>ONE_TIME</code></li><li><code>HYBRID</code></li></ul>                                                                     |
+    | `currency`                           | `string` Three-letter currency code. Defaults to `INR` when omitted.                                                                                                                                        |
+    | `notes`                              | `string` Free-text notes for the plan.                                                                                                                                                                      |
+    | `planStatus`                         | `string` Plan status. Possible values: <ul><li><code>DRAFT</code></li><li><code>ACTIVE</code></li><li><code>INACTIVE</code></li><li><code>ARCHIVED</code></li></ul>                                         |
+    | <RequiredStar param="pricing" />     | `JSON` Pricing for the first version. Parameter descriptions are explained in the [`pricing` Object Parameters](https://docs.payu.in/reference/create-subscription-plan#pricing-object-parameters) section. |
 
     ### `pricing` Object
 
-    | **Parameter** | **Description** |
-    | :------------ | :-------------- |
+    | **Parameter**                             | **Description**                                                                                                                                                                                                                    |
+    | :---------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
     | <RequiredStar param="billingFrequency" /> | `string` How often the plan bills. Possible values: <ul><li><code>DAILY</code></li><li><code>WEEKLY</code></li><li><code>MONTHLY</code></li><li><code>ONCE</code></li><li><code>YEARLY</code></li><li><code>ADHOC</code></li></ul> |
-    | `setupAmount` | `float` Mandate amount. Zero or greater. |
-    | <RequiredStar param="autopayLimit" /> | `float` Maximum autopay amount. |
-    | `upfrontAmount` | `float` Amount collected up front. Zero or greater. |
-    | `billingInterval` | `integer` Whole number of billing periods, from 0 upward. |
-    | `freeTrialDays` | `integer` Free-trial length in days. Defaults to `0`. |
+    | `setupAmount`                             | `float` Mandate amount. Zero or greater.                                                                                                                                                                                           |
+    | <RequiredStar param="autopayLimit" />     | `float` Maximum autopay amount.                                                                                                                                                                                                    |
+    | `upfrontAmount`                           | `float` Amount collected up front. Zero or greater.                                                                                                                                                                                |
+    | `billingInterval`                         | `integer` Whole number of billing periods, from 0 upward.                                                                                                                                                                          |
+    | `freeTrialDays`                           | `integer` Free-trial length in days. Defaults to `0`.                                                                                                                                                                              |
   </Tab>
 </Tabs>
 
