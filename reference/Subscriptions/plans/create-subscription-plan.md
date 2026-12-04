@@ -55,7 +55,7 @@ Use this endpoint to create a subscription plan and its first pricing version. A
     }'
     ```
     ```java
-        import java.net.URI;
+    import java.net.URI;
     import java.net.http.HttpClient;
     import java.net.http.HttpRequest;
     import java.net.http.HttpResponse;
